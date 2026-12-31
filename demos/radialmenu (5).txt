@@ -1,0 +1,6227 @@
+// Oranges QwQ
+"RadialMenu"
+{
+	"Orders***"
+	{
+		"Center"
+		{
+			"command"		"vocalize SmartLook"
+			"text"		"Look"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerMoveOn"
+			"text"		"Let's go"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize PlayerLeadOn"
+			"text"		"Lead"
+		}
+		"East"
+		{
+			"command"		"vocalize PlayerHurryUp"
+			"text"		"Hurry"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"South"
+		{
+			"command"		"vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize PlayerFollowMe"
+			"text"		"Follow"
+		}
+		"West"
+		{
+			"command"		"vocalize PlayerAlertGiveItem"
+			"text"		"Take"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize PlayerStayTogether"
+			"text"		"Together"
+		}
+	}
+	//--------------------------------------------------------------
+	"Orders"
+	{
+		"Center"
+		{
+			"command"		"say_team look!;vocalize SmartLook"
+			"text"		"Look"
+		}
+		"North"
+		{
+			"command"		"say_team What?;"
+			"text"		"What?"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team lead the way;vocalize PlayerLeadOn"
+			"text"		"Lead"
+		}
+		"East"
+		{
+			"command"		"say_team Hurry up!φ(-ω-*);vocalize PlayerHurryUp"
+			"text"		"Hurry"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Run Run Run!(๑•̀ω•́)و;vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"South"
+		{
+			"command"		"say_team Wait!ฅ’ω’ฅ;vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team Follow me(＞_,＜);vocalize PlayerFollowMe"
+			"text"		"Follow"
+		}
+		"West"
+		{
+			"command"		"say_team Let me help you!(๑＞ڡ＜)☆;vocalize PlayerAlertGiveItem"
+			"text"		"Take"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Stick together!*(੭*ˊᵕˋ)੭*ଘ ;vocalize PlayerStayTogether"
+			"text"		"Together"
+		}
+	}
+	//--------------------------------------------------------------
+	"Orders*"
+	{
+		"Center"
+		{
+			"command"		"say_team 看这里!;vocalize SmartLook"
+			"text"		"看这里"
+		}
+		"North"
+		{
+			"command"		"say_team 什么?;"
+			"text"		"什么?"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team 你走前面;vocalize PlayerLeadOn"
+			"text"		"你带路"
+		}
+		"East"
+		{
+			"command"		"say_team 快点!φ(-ω-*);vocalize PlayerHurryUp"
+			"text"		"快点"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team 跑啊啊啊啊!(๑•̀ω•́)و;vocalize PlayerYellRun"
+			"text"		"跑"
+		}
+		"South"
+		{
+			"command"		"say_team 等一下!ฅ’ω’ฅ;vocalize PlayerWaitHere"
+			"text"		"等一下"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team 跟着我(＞_,＜);vocalize PlayerFollowMe"
+			"text"		"跟着我"
+		}
+		"West"
+		{
+			"command"		"say_team 我来帮你啦!(๑＞ڡ＜)☆;vocalize PlayerAlertGiveItem"
+			"text"		"我来帮你了"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team 待在一起！*(੭*ˊᵕˋ)੭*ଘ ;vocalize PlayerStayTogether"
+			"text"		"待在一起"
+		}
+	}
+	//--------------------------------------------------------------
+	"Orders**"
+	{
+		"Center"
+		{
+			"command"		"say_team look!;vocalize SmartLook"
+			"text"		"Look"
+		}
+		"North"
+		{
+			"command"		"say_team Back Back Back!;vocalize PlayerBackUp"
+			"text"		"Back"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team lead the way;vocalize PlayerLeadOn"
+			"text"		"Lead"
+		}
+		"East"
+		{
+			"command"		"say_team Hurry pls,Hurry up;vocalize PlayerHurryUp"
+			"text"		"Hurry"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Let's Run!;vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"South"
+		{
+			"command"		"say_team Wait!;vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team Follow me.;vocalize PlayerFollowMe"
+			"text"		"Follow"
+		}
+		"West"
+		{
+			"command"		"say_team Stop,a pill;vocalize PlayerAlertGiveItem"
+			"text"		"Take"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Stick together! ;vocalize PlayerStayTogether"
+			"text"		"Together"
+		}
+	}
+	//--------------------------------------------------------------
+	"QA***"
+	{
+		"Center"
+		{
+			"command"		"vocalize PlayerAskReady"
+			"text"		"Ready?"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerLaugh"
+			"text"		"Laugh"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize PlayerTaunt"
+			"text"		"Taunt"
+		}
+		"East"
+		{
+			"command"		"vocalize PlayerNegative"
+			"text"		"Argh"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize PlayerNo"
+			"text"		"No"
+		}
+		"South"
+		{
+			"command"		"vocalize PlayerSorry"
+			"text"		"Sorry"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize PlayerYes"
+			"text"		"Yes"
+		}
+		"West"
+		{
+			"command"		"vocalize PlayerHurrah"
+			"text"		"Hurrah"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize PlayerThanks"
+			"text"		"Thanks"
+		}
+	}
+	//--------------------------------------------------------------
+	"QA"
+	{
+		"Center"
+		{
+			"command"		"say_team Everyone ready?(๑•́ωก̀๑) ;vocalize PlayerAskReady"
+			"text"		"Ready?"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerLaugh"
+			"text"		"Laugh"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Fool,o(一︿一+)o;vocalize PlayerTaunt"
+			"text"		"Fool"
+		}
+		"East"
+		{
+			"command"		"say_team Dont shoot me!(╬￣皿￣)凸;vocalize PlayerFriendlyFire"
+			"text"		"Dont Shoot me!"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team No!(*￣︿￣);vocalize PlayerNo"
+			"text"		"No"
+		}
+		"South"
+		{
+			"command"		"say_team sorry!!（＞人＜；）;vocalize PlayerSorry"
+			"text"		"Sorry"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team yeapヾ(^▽^*));vocalize PlayerYes"
+			"text"		"Yes"
+		}
+		"West"
+		{
+			"command"		"say_team Hahahaヾ(≧▽≦*)o;vocalize PlayerHurrah"
+			"text"		"Hahaha"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Thanks!(*‘ v`*);vocalize PlayerThanks"
+			"text"		"Thanks"
+		}
+	}
+	//--------------------------------------------------------------
+	"QA*"
+	{
+		"Center"
+		{
+			"command"		"say_team 所有人都准备好了吗?(๑•́ωก̀๑) ;vocalize PlayerAskReady"
+			"text"		"准备好了吗?"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerLaugh"
+			"text"		"Laugh"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team 傻——逼,o(一︿一+)o;vocalize PlayerTaunt"
+			"text"		"傻"
+		}
+		"East"
+		{
+			"command"		"say_team 不要黑枪!(╬￣皿￣)凸;vocalize PlayerFriendlyFire"
+			"text"		"黑枪"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team 不要!(*￣︿￣);vocalize PlayerNo"
+			"text"		"不要"
+		}
+		"South"
+		{
+			"command"		"say_team 对不起!!（＞人＜；）;vocalize PlayerSorry"
+			"text"		"对不起"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team 对啊ヾ(^▽^*));vocalize PlayerYes"
+			"text"		"对"
+		}
+		"West"
+		{
+			"command"		"say_team 笑死我了ヾ(≧▽≦*)o;vocalize PlayerHurrah"
+			"text"		"笑"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team 谢谢!(*‘ v`*);vocalize PlayerThanks"
+			"text"		"谢谢"
+		}
+	}
+	//--------------------------------------------------------------
+	"QA**"
+	{
+		"Center"
+		{
+			"command"		"say_team r?;vocalize PlayerAskReady"
+			"text"		"Ready?"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerLaugh"
+			"text"		"Laugh"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Idiot;vocalize PlayerTaunt"
+			"text"		"Idiot"
+		}
+		"East"
+		{
+			"command"		"say_team Dont shoot each other pls!;vocalize PlayerFriendlyFire"
+			"text"		"Dont Shoot me!"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team No!;vocalize PlayerNo"
+			"text"		"No"
+		}
+		"South"
+		{
+			"command"		"say_team My bad,sorry!;vocalize PlayerSorry"
+			"text"		"Sorry"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team yes;vocalize PlayerYes"
+			"text"		"Yes"
+		}
+		"West"
+		{
+			"command"		"say_team Me black-white;vocalize iMT_PlayerGoingToDie"
+			"text"		"black-white"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Thanks;vocalize PlayerThanks"
+			"text"		"Thanks"
+		}
+	}
+	//--------------------------------------------------------------
+	"Reactions***"
+	{
+		"Center"
+		{
+			"command"		"vocalize PlayerLookOut"
+			"text"		"Look out"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerAnswerLostCall"
+			"text"		"Swear"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize PlayerFriendlyFire"
+			"text"		"Stop it"
+		}
+		"East"
+		{
+			"command"		"vocalize RelaxedSigh"
+			"text"		"Sigh"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize PlayerNiceJob"
+			"text"		"Nice job"
+		}
+		"South"
+		{
+			"command"		"vocalize PlayerYouAreWelcome"
+			"text"		"You're welcome"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize PlayerToTheRescue"
+			"text"		"Coming"
+		}
+		"West"
+		{
+			"command"		"vocalize PlayerWarnCareful"
+			"text"		"Careful"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize PlayerImWithYou"
+			"text"		"With you"
+		}
+	}
+	//--------------------------------------------------------------
+	"Reactions"
+	{
+		"Center"
+		{
+			"command"		"say_team Rock,Look out!( ºΔº );vocalize PlayerLookOut"
+			"text"		"Look out"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerAnswerLostCall"
+			"text"		"Swear"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Stop!;vocalize PlayerFriendlyFire"
+			"text"		"Stop it"
+		}
+		"East"
+		{
+			"command"		"say_team Give me pillฅ(๑*д*๑)ฅ!!;vocalize RelaxedSigh"
+			"text"		"Give me pill"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Nice shot!(^u^);vocalize PlayerNiceJob"
+			"text"		"Nice job"
+		}
+		"South"
+		{
+			"command"		"say_team you're welcome( •̀ω•́ );vocalize PlayerYouAreWelcome"
+			"text"		"You're welcome"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team I'm coming(●▼●);vocalize PlayerToTheRescue"
+			"text"		"Coming"
+		}
+		"West"
+		{
+			"command"		"say_team Be careful!( >﹏<。);vocalize PlayerWarnCareful"
+			"text"		"Careful"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team I follow you!(^_っ^);vocalize PlayerImWithYou"
+			"text"		"With you"
+		}
+	}
+	//--------------------------------------------------------------
+	"Reactions*"
+	{
+		"Center"
+		{
+			"command"		"say_team 注意石头！！( ºΔº );vocalize PlayerLookOut"
+			"text"		"注意石头"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerAnswerLostCall"
+			"text"		"Swear"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team 停下!;vocalize PlayerFriendlyFire"
+			"text"		"停下"
+		}
+		"East"
+		{
+			"command"		"say_team 请给我药ฅ(๑*д*๑)ฅ!!;vocalize RelaxedSigh"
+			"text"		"给我药"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team 好厉害の枪法;vocalize PlayerNiceJob"
+			"text"		"枪法"
+		}
+		"South"
+		{
+			"command"		"say_team 不用谢( •̀ω•́ );vocalize PlayerYouAreWelcome"
+			"text"		"不用谢"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team 正在路上(●▼●);vocalize PlayerToTheRescue"
+			"text"		"正在路上"
+		}
+		"West"
+		{
+			"command"		"say_team 小心呀!( >﹏<。);vocalize PlayerWarnCareful"
+			"text"		"小心"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team 我走后面！(▼_▼);vocalize PlayerImWithYou"
+			"text"		"跟着你"
+		}
+	}
+	//--------------------------------------------------------------
+	"Reactions**"
+	{
+		"Center"
+		{
+			"command"		"say_team Rock,Look out!;vocalize PlayerLookOut"
+			"text"		"Look out"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerAnswerLostCall"
+			"text"		"Swear"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Cover me!;vocalize PlayerCoverMe"
+			"text"		"Cover me"
+		}
+		"East"
+		{
+			"command"		"say_team Give me pill,pls;vocalize RelaxedSigh"
+			"text"		"Give me pill"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team pill here.;vocalize PlayerNiceJob"
+			"text"		"Pill here"
+		}
+		"South"
+		{
+			"command"		"say_team you're welcome;vocalize PlayerYouAreWelcome"
+			"text"		"You're welcome"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team Need ammo!;vocalize PlayerCoverMe"
+			"text"		"Need ammo"
+		}
+		"West"
+		{
+			"command"		"say_team Be careful!;vocalize PlayerWarnCareful"
+			"text"		"Careful"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Go,I follow you!;vocalize PlayerImWithYou"
+			"text"		"With you"
+		}
+	}
+	//--------------------------------------------------------------
+	"Enemies***"
+	{
+		"Center"
+		{
+			"command"		"vocalize PlayerHelp"
+			"text"		"Help"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerAlsoWarnTank"
+			"text"		"Tank"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize PlayerAlsoWarnBoomer"
+			"text"		"Boomer"
+		}
+		"East"
+		{
+			"command"		"vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize PlayerAlsoWarnSmoker"
+			"text"		"Smoker"
+		}
+		"South"
+		{
+			"command"		"vocalize PlayerAlsoWarnWitch"
+			"text"		"Witch"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize PlayerBackUp"
+			"text"		"Back up"
+		}
+		"West"
+		{
+			"command"		"vocalize PlayerIncoming"
+			"text"		"Horde"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize PlayerWatchOutBehind"
+			"text"		"Behind"
+		}
+	}
+	//--------------------------------------------------------------
+	"Enemies**"
+	{
+		"Center"
+		{
+			"command"		"+mouse_menu Tank**;"
+			"text"		"Tank menu"
+		}
+		"North"
+		{
+			"command"		"say_team Witch front;"
+			"text"		"Witch"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Hunter above!Hunter above!!!;"
+			"text"		"Hunter!"
+		}
+		"East"
+		{
+			"command"		"say_team Boomer spawn;"
+			"text"		"Boomer!"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Help!;"
+			"text"		"Help me pls"
+		}
+		"South"
+		{
+			"command"		"say_team Charger spawn!;"
+			"text"		"Charger"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team Jockey!;"
+			"text"		"Jockey"
+		}
+		"West"
+		{
+			"command"		"say_team Watch out!!!Spit!;"
+			"text"		"Spit!"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Smoker around!;"
+			"text"		"Smoker"
+		}
+	}
+	//--------------------------------------------------------------
+	"Enemies*"
+	{
+		"Center"
+		{
+			"command"		"+mouse_menu Tank*;"
+			"text"		"Tank menu"
+		}
+		"North"
+		{
+			"command"		"say_team 是妹子呀! (๑＞ڡ＜)☆;vocalize PlayerAlsoWarnWitch"
+			"text"		"妹子"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team H..Hunter!注意Σ( ° △ °|||)︴;vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter!"
+		}
+		"East"
+		{
+			"command"		"say_team 小心胖子嗷!( >﹏<。); vocalize PlayerAlsoWarnBoomer"
+			"text"		"胖子"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team 救救我啊!Σ( ° △ °|||)︴;vocalize PlayerHelp"
+			"text"		"求救"
+		}
+		"South"
+		{
+			"command"		"say_team 小心牛嗷!(∩•̀ω•́)-*;vocalize iMT_PlayerAlsoWarnCharger"
+			"text"		"牛"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team 小心猴子嗷!(ノ▼Д▼)ノ;vocalize iMT_PlayerAlsoWarnJockey"
+			"text"		"猴子"
+		}
+		"West"
+		{
+			"command"		"say_team 小心口水嗷!(ФwФ);vocalize iMT_PlayerAlsoWarnSpitter"
+			"text"		"口水!"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team 小心舌头嗷!(°ー°〃);vocalize PlayerAlsoWarnSmoker"
+			"text"		"舌头"
+		}
+	}
+	//--------------------------------------------------------------
+	"Enemies"
+	{
+		"Center"
+		{
+			"command"		"+mouse_menu Tank;"
+			"text"		"Tank menu"
+		}
+		"North"
+		{
+			"command"		"say_team Witch(๑＞ڡ＜)☆;vocalize PlayerAlsoWarnWitch"
+			"text"		"Witch"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team H..Hunter!Σ( ° △ °|||)︴;vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter!"
+		}
+		"East"
+		{
+			"command"		"say_team Boomer( >﹏<。); vocalize PlayerAlsoWarnBoomer"
+			"text"		"Boomer"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Help!Σ( ° △ °|||)︴;vocalize PlayerHelp"
+			"text"		"Help"
+		}
+		"South"
+		{
+			"command"		"say_team Charger!(∩•̀ω•́)-*;vocalize iMT_PlayerAlsoWarnCharger"
+			"text"		"charger"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team Jockey!(ノ▼Д▼)ノ;vocalize iMT_PlayerAlsoWarnJockey"
+			"text"		"jockey"
+		}
+		"West"
+		{
+			"command"		"say_team spit!(ФwФ);vocalize iMT_PlayerAlsoWarnSpitter"
+			"text"		"spit!"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team smoker!(°ー°〃);vocalize PlayerAlsoWarnSmoker"
+			"text"		"smoker"
+		}
+	}
+	//--------------------------------------------------------------
+	"Eventss"
+	{
+		"Center"
+		{
+			"command"		"+zhongwen2;alias -zhongwen2 -mouse_menu"
+			"text"		"Misc6"
+		}
+		"North"
+		{
+			"command"		"+zhongwen1;alias -zhongwen1 -mouse_menu"
+			"text"		"Mis4"
+		}
+		"NorthEast"
+		{
+			"command"		"+yuyan5;alias -yuyan5 -mouse_menu"
+			"text"		"Misc"
+		}
+		"East"
+		{
+			"command"		"+yuyan6;alias -yuyan6 -mouse_menu"
+			"text"		"Misc2"
+		}
+		"SouthEast"
+		{
+			"command"		"+yuyan7;alias -yuyan7 -mouse_menu"
+			"text"		"Misc3"
+		}
+		"South"
+		{
+			"command"		"+mouse_menu NPC"
+			"text"		"NPC"
+		}
+		"SouthWest"
+		{
+			"command"		"+zhongwen3;alias -zhongwen3 -mouse_menu"
+			"text"		"da1"
+		}
+		"West"
+		{
+			"command"		"+mouse_menu daily1"
+			"text"		"Da2"
+		}
+		"NorthWest"
+		{
+			"command"		"+mouse_menu zzz"
+			"text"		"Da3"
+		}
+	}
+	//--------------------------------------------------------------
+	"Events"
+	{
+		"Center"
+		{
+			"command"		"+mouse_menu mis1"
+			"text"		"mis1"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerVomitInFace"
+			"text"		"Vomited"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize PlayerLedgeHangStart"
+			"text"		"Slipped"
+		}
+		"East"
+		{
+			"command"		"vocalize PlayerLedgeHangMiddle"
+			"text"		"Hanging"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize PlayerLedgeHangEnd"
+			"text"		"Falling"
+		}
+		"South"
+		{
+			"command"		"vocalize PlayerChoke"
+			"text"		"Choked"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize ScreamWhilePounced"
+			"text"		"Pounced"
+		}
+		"West"
+		{
+			"command"		"vocalize PlayerTonguePullStart"
+			"text"		"Pulled"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize PlayerGroundPoundedByTank"
+			"text"		"Crushed"
+		}
+	}
+	//--------------------------------------------------------------
+	"Misc"
+	{
+		"Center"
+		{
+			"command"		"say_team Let's go!ヾ(≧▽≦*)ゝ;vocalize PlayerEmphaticGo"
+			"text"		"Go"
+		}
+		"North"
+		{
+			"command"		"say_team Dont make me sad(／‵Д′)／~ ╧╧;vocalize ResponseSoftDispleasureSwear"
+			"text"		"Displeasure"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Reloading!!(ÒωÓױ);vocalize PlayerHelp"
+			"text"		"RELODING"
+		}
+		"East"
+		{
+			"command"		"say_team I need Medkit(〃▽〃);vocalize AskForHealth2"
+			"text"		"Medkit?"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team I'm dying(☉д⊙);vocalize RevivedByDefibrillator"
+			"text"		"dying"
+		}
+		"South"
+		{
+			"command"		"say_team I'm readyΣ(*•̀ω•́)و;vocalize vocalize PlayerYes"
+			"text"		"Im Ready"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team Need Ammo!!Σ(っ °Д °)っ;vocalize PlayerSpotOtherWeapon"
+			"text"		"Ammo!"
+		}
+		"West"
+		{
+			"command"		"say_team No Danger！(;° ロ°) ヽ;vocalize PlayerAreaClear"
+			"text"		"No Danger"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Cover me!ヽ(*。>Д<)o゜;vocalize PlayerCoverMe"
+			"text"		"Cover me"
+		}
+	}
+	//--------------------------------------------------------------
+	"Misc*"
+	{
+		"Center"
+		{
+			"command"		"say_team 冲冲冲!ヾ(≧▽≦*)ゝ;vocalize PlayerEmphaticGo"
+			"text"		"冲"
+		}
+		"North"
+		{
+			"command"		"say_team 别让我失望(／‵Д′)／~ ╧╧;vocalize ResponseSoftDispleasureSwear"
+			"text"		"失望"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team 补子弹!!(ÒωÓױ);vocalize PlayerHelp"
+			"text"		"补子弹"
+		}
+		"East"
+		{
+			"command"		"say_team 需要医疗包(〃▽〃);vocalize AskForHealth2"
+			"text"		"医疗包?"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team 我快死了(☉д⊙);vocalize RevivedByDefibrillator"
+			"text"		"快死了"
+		}
+		"South"
+		{
+			"command"		"say_team 准备好了Σ(*•̀ω•́)و;vocalize vocalize PlayerYes"
+			"text"		"准备好了"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team 没子弹了!!Σ(っ °Д °)っ;vocalize PlayerSpotOtherWeapon"
+			"text"		"子弹"
+		}
+		"West"
+		{
+			"command"		"say_team 此地安全！(;° ロ°) ヽ;vocalize PlayerAreaClear"
+			"text"		"没有危险"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team 掩护我!ヽ(*。>Д<)o゜;vocalize PlayerCoverMe"
+			"text"		"掩护"
+		}
+	}
+	//--------------------------------------------------------------
+	"Misc2"
+	{
+		"Center"
+		{
+			"command"		"say_team My heart hurts(>_<、);vocalize ReviveFriendDown"
+			"text"		"Hurt"
+		}
+		"North"
+		{
+			"command"		"say_team Dont Leave me alone,pls(╥﹏╥); vocalize PlayerLostCall"
+			"text"		"Alone"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Hi!(≧v≦)ゞ;vocalize _C1M1_ElevatorHello"
+			"text"		"Hi"
+		}
+		"East"
+		{
+			"command"		"say_team Storm Coming!Σ( ° △ °);vocalize _C4_BigStormHits01"
+			"text"		"Storm"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Im Healing(●▼●);vocalize PlayerHealingOther"
+			"text"		"I'm Healing"
+		}
+		"South"
+		{
+			"command"		"say_team I need adrenaline_(:з」∠)_;vocalize UseAdrenaline"
+			"text"		"Give me Adrenaline"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team I'm down (/= _ =)/~┴┴;vocalize PlayerIncapacitated"
+			"text"		"I'm down"
+		}
+		"West"
+		{
+			"command"		"say_team Danger!!! щ(゜ロ゜щ);vocalize C5M3FirstInAlarmField"
+			"text"		"Danger!"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Woo!இwஇ;vocalize C2M1Falling"
+			"text"		"Wooooooo"
+		}
+	}
+	//--------------------------------------------------------------
+	"Misc2*"
+	{
+		"Center"
+		{
+			"command"		"say_team 心碎了(>_<、);vocalize ReviveFriendDown"
+			"text"		"心碎"
+		}
+		"North"
+		{
+			"command"		"say_team 别留下我一个人，我害怕ヽ(*>Д<)/; vocalize PlayerLostCall"
+			"text"		"孤单"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team 你好!(≧v≦)ゞ;vocalize _C1M1_ElevatorHello"
+			"text"		"你好"
+		}
+		"East"
+		{
+			"command"		"say_team 暴风雨来了!Σ( ° △ °);vocalize _C4_BigStormHits01"
+			"text"		"暴风雨"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team 治疗中(●▼●);vocalize PlayerHealingOther"
+			"text"		"治疗中"
+		}
+		"South"
+		{
+			"command"		"say_team 我要针_(:з」∠)_;vocalize UseAdrenaline"
+			"text"		"给我针"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team 我倒了(/= _ =)/~┴┴;vocalize PlayerIncapacitated"
+			"text"		"倒地"
+		}
+		"West"
+		{
+			"command"		"say_team 危险!!! щ(゜ロ゜щ);vocalize C5M3FirstInAlarmField"
+			"text"		"危险!"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team 呵呵இwஇ;vocalize C2M1Falling"
+			"text"		"呵呵"
+		}
+	}
+	//--------------------------------------------------------------
+	"Misc3"
+	{
+		"Center"
+		{
+			"command"		"say_team Good!(＾△＾);vocalize ReviveFriendDownFinal"
+			"text"		"Good"
+		}
+		"North"
+		{
+			"command"		"say_team GG;vocalize C6M1_IntotheparkNoHealth"
+			"text"		"GG"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Im Falling（┬＿┬）↘;vocalize CallForRescue"
+			"text"		"I'm Falling"
+		}
+		"East"
+		{
+			"command"		"say_team Jockey got meΣ(｀д′*ノ)ノ;vocalize SurvivorJockeyed"
+			"text"		"Jockey got me"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team We Need Defibrillator(๑´ڡ`๑);vocalize RevivedByDefibrillatorDelayed"
+			"text"		"We need Defibrillator"
+		}
+		"South"
+		{
+			"command"		"say_team WTF!?(๑• . •๑);vocalize c2m3SeeChopper"
+			"text"		"WTF"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team I will save you (ง •̀_•́)ง;vocalize PlayerLedgeSave"
+			"text"		"I will save you"
+		}
+		"West"
+		{
+			"command"		"say_team what?(ง •́ω•̀ )ง;vocalize PlayerReviveFriend"
+			"text"		"What?"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Are You OK?(●’.’●)ノ♥;vocalize PlayerReviveFriendCritical"
+			"text"		"Are You OK?"
+		}
+	}
+	//--------------------------------------------------------------
+	"Misc3*"
+	{
+		"Center"
+		{
+			"command"		"say_team 牛逼(￣口￣)!!;vocalize ReviveFriendDownFinal"
+			"text"		"牛逼"
+		}
+		"North"
+		{
+			"command"		"say_team GG;vocalize C6M1_IntotheparkNoHealth"
+			"text"		"GG"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize CallForRescue"
+			"text"		"呼叫"
+		}
+		"East"
+		{
+			"command"		"vocalize SurvivorJockeyed"
+			"text"		"被套"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team 找一下电击器(๑´ڡ`๑);vocalize RevivedByDefibrillatorDelayed"
+			"text"		"电击器"
+		}
+		"South"
+		{
+			"command"		"say_team 卧槽!?Σ( ° △ °|||)︴;vocalize c2m3SeeChopper"
+			"text"		"卧槽"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team 我会救你的 (ง •̀_•́)ง;vocalize PlayerLedgeSave"
+			"text"		"我会救你的"
+		}
+		"West"
+		{
+			"command"		"say_team 你在说宁吗呢?(ง •́ω•̀ )ง;vocalize PlayerReviveFriend"
+			"text"		"嗦牛子"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team 你还好吗?(●’_’●)ノ♥;vocalize PlayerReviveFriendCritical"
+			"text"		"你还好吗"
+		}
+	}
+	//--------------------------------------------------------------
+	"qa4"
+	{
+		"Center"
+		{
+			"command"		"say_team !!!!!;"
+			"text"		"dddd"
+		}
+		"North"
+		{
+			"command"		"say_team Heal yourself!(๑•́ ω•̀๑);vocalize iMT_PlayerSuggestHealth"
+			"text"		"Heal yourself"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team What a near thing it was(；′⌒`);vocalize iMT_PlayerTransition"
+			"text"		"Close one"
+		}
+		"East"
+		{
+			"command"		"say_team A zoobies follow you( ºΔº );vocalize iMT_OtherPlayerWasPounced"
+			"text"		"A zoobies follow you"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Nice!(•̀ᴗ•́)و ;vocalize iMT_PlayerNiceShot"
+			"text"		"Nice"
+		}
+		"South"
+		{
+			"command"		"say_team Back up!(๑ŐдŐ)b;vocalize PlayerBackUp"
+			"text"		"Back up!"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team They're coming(/≥▽≤)/~┴┴;vocalize PlayerIncoming"
+			"text"		"Here They Come"
+		}
+		"West"
+		{
+			"command"		"say_team I cant see(๑>m<๑) ;Vocalize PlayerVomitInFace"
+			"text"		"Cant see"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Charger got me!!(▼ _ ▼) ;Vocalize ChargerPound"
+			"text"		"Charged"
+		}
+	}
+	//--------------------------------------------------------------
+	"qa4*"
+	{
+		"Center"
+		{
+			"command"		"vocalize PlayerAnswerLostCall"
+			"text"		"%"
+		}
+		"North"
+		{
+			"command"		"say_team 快打包!(๑•́ ω•̀๑);vocalize iMT_PlayerSuggestHealth"
+			"text"		"打包"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team 差点死了(；′⌒`);vocalize iMT_PlayerTransition"
+			"text"		"差点"
+		}
+		"East"
+		{
+			"command"		"say_team 小僵尸在你后面( ºΔº );vocalize iMT_OtherPlayerWasPounced"
+			"text"		"小僵尸跟着"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team 大佬!(•̀ᴗ•́)و ;vocalize iMT_PlayerNiceShot"
+			"text"		"大佬"
+		}
+		"South"
+		{
+			"command"		"say_team 撤退撤退!(๑ŐдŐ)b;vocalize PlayerBackUp"
+			"text"		"撤退!"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team 一大波尸潮正在过来(/≥▽≤)/~┴┴;vocalize PlayerIncoming"
+			"text"		"尸潮"
+		}
+		"West"
+		{
+			"command"		"say_team 我看不见了(๑>m<๑) ;Vocalize PlayerVomitInFace"
+			"text"		"看不见"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team 牛撞中我了!!(▼ _ ▼);Vocalize ChargerPound"
+			"text"		"被撞"
+		}
+	}
+	//--------------------------------------------------------------
+	"Misc4"
+	{
+		"Center"
+		{
+			"command"		"+attack;wait 5;lastinv;wait 5;lastinv;-attack;vocalize PlayerAlsoWarnMe"
+			"text"		"Speedcut"
+		}
+		"North"
+		{
+			"command"		"+mouse_menu gongju"
+			"text"		"tool"
+		}
+		"NorthEast"
+		{
+			"command"		"+jump;wait 5;vocalize PlayerAlsoWarnMe"
+			"text"		"jump"
+		}
+		"East"
+		{
+			"command"		"+ceiling;vocalize"
+			"text"		"auto shooting"
+		}
+		"SouthEast"
+		{
+			"command"		""
+			"text"		""
+		}
+		"South"
+		{
+			"command"		"+mouse_menu Here"
+			"text"		"Here menu"
+		}
+		"SouthWest"
+		{
+			"command"		""
+			"text"		""
+		}
+		"West"
+		{
+			"command"		"-ceiling;vocalize"
+			"text"		"stop shooting"
+		}
+		"NorthWest"
+		{
+			"command"		"-jump;vocalize PlayerAlsoWarnMe"
+			"text"		"stop"
+		}
+	}
+	//--------------------------------------------------------------
+	"Misc5,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_PlayerGoingToDie"
+			"text"		"Dying"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_PlayerMourn"
+			"text"		"Mourn"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_PlayerIncapacitatedHurt"
+			"text"		"Pain scream"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_PlayerWitchChasing"
+			"text"		"Chasing"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_PlayerBreathing"
+			"text"		"Breathing"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_BattleCry"
+			"text"		"Rampage"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_PlayerTeamKill"
+			"text"		"Team killer"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_WitchGettingAngry"
+			"text"		"Angry"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_PlayerDeathScream"
+			"text"		"Fall scream"
+		}
+	}
+	//--------------------------------------------------------------
+	"Misc6"
+	{
+		"Center"
+		{
+			"command"		"say_team tanks on both sides(→_→);vocalize PlayerAlsoWarnTank"
+			"text"		"Tank both side"
+		}
+		"North"
+		{
+			"command"		"say_team Tank down！(→_→)+;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank down!"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Boomer Around!(´Ａ｀。);vocalize iMT_PlayerHeardBoomer"
+			"text"		"Hear Boomer"
+		}
+		"East"
+		{
+			"command"		"say_team I hear Hunter!⁄(⁄ ⁄•⁄ω⁄•⁄ ⁄)⁄.;vocalize iMT_PlayerHeardHunter"
+			"text"		"Hear Hunter"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team More Than one Smoker!୧(๑•̀ω•́๑)૭;vocalize iMT_PlayerHeardSmoker"
+			"text"		"Hear Smoker"
+		}
+		"South"
+		{
+			"command"		"say_team I hear Witch(๑>؂<๑）;vocalize iMT_PlayerHeardWitch"
+			"text"		"Hear Witch"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team Spitter Around!ฅ( ̳•ω• ̳)ฅ;vocalize iMT_PlayerHeardSpitter"
+			"text"		"Hear Spitter"
+		}
+		"West"
+		{
+			"command"		"say_team Jockey Ahead!┬—┬ ノ( ' - 'ノ);vocalize iMT_PlayerHeardJockey"
+			"text"		"Hear Jockey"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Charger ahead!ヾ（′▽｀*）ゝ;vocalize iMT_PlayerHeardCharger"
+			"text"		"Hear Charger"
+		}
+	}
+	//--------------------------------------------------------------
+	"Misc6*"
+	{
+		"Center"
+		{
+			"command"		"say_team 两边都有坦克(←_→);vocalize PlayerAlsoWarnTank"
+			"text"		"两边坦克"
+		}
+		"North"
+		{
+			"command"		"say_team 坦克在下方！(↓_↓)+;vocalize PlayerAlsoWarnTank"
+			"text"		"坦克下方!"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team 附近有胖子!(´Ａ｀。);vocalize iMT_PlayerHeardBoomer"
+			"text"		"附近胖子"
+		}
+		"East"
+		{
+			"command"		"say_team Hunter在附近!⁄(⁄ ⁄•⁄ω⁄•⁄ ⁄)⁄.;vocalize iMT_PlayerHeardHunter"
+			"text"		"附近Hunter"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team 不止一个舌头!୧(๑•̀ω•́๑)૭;vocalize iMT_PlayerHeardSmoker"
+			"text"		"多个舌头"
+		}
+		"South"
+		{
+			"command"		"say_team Witch在附近(๑>؂<๑）;vocalize iMT_PlayerHeardWitch"
+			"text"		"附近Witch"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team 口水在附近!ฅ( ̳•ω• ̳)ฅ;vocalize iMT_PlayerHeardSpitter"
+			"text"		"附近口水"
+		}
+		"West"
+		{
+			"command"		"say_team 猴子在头顶!!┬—┬ ノ( ' - 'ノ);vocalize iMT_PlayerHeardJockey"
+			"text"		"头顶猴子"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team 牛在头顶!ヾ（′▽｀*）ゝ;vocalize iMT_PlayerHeardCharger"
+			"text"		"头顶牛"
+		}
+	}
+	//--------------------------------------------------------------
+	"NPC,Survivor"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_Virgil"
+			"text"		"Virgil"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_Moustachio"
+			"text"		"Moustachio"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_ChopperPilot"
+			"text"		"Chopper pilot"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_Whitaker"
+			"text"		"Whitaker"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_PlanePilot"
+			"text"		"Plane pilot"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_Boatman"
+			"text"		"John Slater"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_Rescue9"
+			"text"		"Military"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_Soldiers"
+			"text"		"Soldiers"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_ChurchGuy"
+			"text"		"Church guy"
+		}
+	}
+	//--------------------------------------------------------------
+	"Z1,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize ConceptBlock035"
+			"text"		"What?"
+		}
+		"North"
+		{
+			"command"		"vocalize ConceptBlock585"
+			"text"		"Hello"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C7M3_saferoom016c"
+			"text"		"Lotion"
+		}
+		"East"
+		{
+			"command"		"vocalize CrashCourseR12"
+			"text"		"Steam"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize TakeShotgunGroovyZoey"
+			"text"		"Groovy"
+		}
+		"South"
+		{
+			"command"		"vocalize ConceptBlock647"
+			"text"		"Game over"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize ConceptBlock037"
+			"text"		"Dick"
+		}
+		"West"
+		{
+			"command"		"vocalize CrashFinaleGenerator2Speak"
+			"text"		"Generator"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize ConceptBlock032"
+			"text"		"Open"
+		}
+	}
+	//--------------------------------------------------------------
+	"Z2,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C7M3_saferoom004b"
+			"text"		"Boo"
+		}
+		"North"
+		{
+			"command"		"vocalize CrashCourseR06"
+			"text"		"Canada"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize ConceptBlock654"
+			"text"		"Yeah"
+		}
+		"East"
+		{
+			"command"		"vocalize BounceReaction"
+			"text"		"Bounce"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C6M1Intro_22b"
+			"text"		"Feeling"
+		}
+		"South"
+		{
+			"command"		"vocalize C6M1Intro_15b"
+			"text"		"Boo-hoo"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C7M3_saferoom005"
+			"text"		"Movies"
+		}
+		"West"
+		{
+			"command"		"vocalize CrashCourseR01"
+			"text"		"Birds"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize CrashCourseR03"
+			"text"		"Zombie"
+		}
+	}
+	//--------------------------------------------------------------
+	"Z3,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize ConceptBlock643"
+			"text"		"Oops"
+		}
+		"North"
+		{
+			"command"		"vocalize IntroCrashR39"
+			"text"		"Optimist"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C7M1_saferoom23"
+			"text"		"Leave them"
+		}
+		"East"
+		{
+			"command"		"vocalize C7M1_saferoom18"
+			"text"		"Island"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize CrashCourseR11"
+			"text"		"Lasagna"
+		}
+		"South"
+		{
+			"command"		"vocalize c6m3_outroL4D109a"
+			"text"		"Sure"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C7M3_saferoom006c"
+			"text"		"Human race"
+		}
+		"West"
+		{
+			"command"		"vocalize CrashCourseR10"
+			"text"		"Nice"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize InfoReminfo_powerboat4"
+			"text"		"Sailboat"
+		}
+	}
+	//--------------------------------------------------------------
+	"Z4,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C7M1_saferoom09b"
+			"text"		"Whatever"
+		}
+		"North"
+		{
+			"command"		"vocalize C7M2_saferoom01b"
+			"text"		"Not ready"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize IntroCrashR01"
+			"text"		"Hate them"
+		}
+		"East"
+		{
+			"command"		"vocalize C7M2_saferoom05b"
+			"text"		"Because"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize c6m3_outroL4D104a"
+			"text"		"Still have"
+		}
+		"South"
+		{
+			"command"		"vocalize c6m3_outroL4D105a"
+			"text"		"Mall"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C7M1_saferoom19a"
+			"text"		"Understand"
+		}
+		"West"
+		{
+			"command"		"vocalize IntroCrashR10"
+			"text"		"Walking"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize C6M1Intro_15d"
+			"text"		"Shoot you"
+		}
+	}
+	//--------------------------------------------------------------
+	"Z5,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize CrashFinaleGeneratorUnPressSpeak"
+			"text"		"Shit"
+		}
+		"North"
+		{
+			"command"		"vocalize IntroCrashR09"
+			"text"		"Seconded"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize c6m3_outroL4D107a"
+			"text"		"10 minutes"
+		}
+		"East"
+		{
+			"command"		"vocalize WorldC6M3_ByBridge01Ellis"
+			"text"		"Car"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize c6m3_outroL4D102b"
+			"text"		"Not last"
+		}
+		"South"
+		{
+			"command"		"vocalize PlaneCrashResponse"
+			"text"		"Holy shit"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize c6m3_outroL4D103a"
+			"text"		"Hard enough"
+		}
+		"West"
+		{
+			"command"		"vocalize C7M1_saferoom02"
+			"text"		"Leave"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize c6m3_outroL4D101a"
+			"text"		"Us three"
+		}
+	}
+	//--------------------------------------------------------------
+	"Z6,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C6M1Intro_23a"
+			"text"		"Umm"
+		}
+		"North"
+		{
+			"command"		"vocalize C7M1_saferoom11"
+			"text"		"Dead people"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize IntroCrashR11"
+			"text"		"Pilot store"
+		}
+		"East"
+		{
+			"command"		"vocalize C7M3_saferoom007b"
+			"text"		"Safe"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize IntroHospital02"
+			"text"		"Hospital"
+		}
+		"South"
+		{
+			"command"		"vocalize elevator_conversation"
+			"text"		"Conversation"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize airport04_08b"
+			"text"		"Infection"
+		}
+		"West"
+		{
+			"command"		"vocalize IntroCrashR07"
+			"text"		"Concern"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize IntroCrashR35"
+			"text"		"Safety tip"
+		}
+	}
+	//--------------------------------------------------------------
+	"Z7,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_Yoink"
+			"text"		"Yoink"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_NervousHumming"
+			"text"		"Humming"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_MyBuddyEllis"
+			"text"		"Buddy Ellis"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_GodDamnYou"
+			"text"		"Maniacs"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_SoylentGreen"
+			"text"		"Soylent green"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_PilotLicense"
+			"text"		"License"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_Chickenshits"
+			"text"		"Chickenshits"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_ProclaimLiberty"
+			"text"		"Liberty"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_SexyBrunette"
+			"text"		"Sexy brunette"
+		}
+	}
+	//--------------------------------------------------------------
+	"Z8,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_Mama"
+			"text"		"Mama"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_MetalSupply"
+			"text"		"Metal supply"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_5000Lawyers"
+			"text"		"5000 lawyers"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_Parking"
+			"text"		"Parking"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_CopyPaper"
+			"text"		"Copy paper"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_GodIsDead"
+			"text"		"God   dead"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_PassingGas"
+			"text"		"Passing gas"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_Shoes"
+			"text"		"Shoes"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_LatestIssue"
+			"text"		"Latest issue"
+		}
+	}
+	//--------------------------------------------------------------
+	"F1,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize ConceptBlock049"
+			"text"		"What?"
+		}
+		"North"
+		{
+			"command"		"vocalize ConceptBlock517"
+			"text"		"Hello"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize ConceptBlock629"
+			"text"		"Prof Monster"
+		}
+		"East"
+		{
+			"command"		"vocalize CrashFinaleGenerator2Speak"
+			"text"		"Generator"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize CrashCourseR09"
+			"text"		"Die"
+		}
+		"South"
+		{
+			"command"		"vocalize Smalltown04_path05a"
+			"text"		"Beard"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize ConceptBlock527"
+			"text"		"Boat"
+		}
+		"West"
+		{
+			"command"		"vocalize ConceptBlock596"
+			"text"		"Army"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize ConceptBlock009"
+			"text"		"Open"
+		}
+	}
+	//--------------------------------------------------------------
+	"F2,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C7M3_saferoom004b"
+			"text"		"Nerd"
+		}
+		"North"
+		{
+			"command"		"vocalize CrashCourseR07"
+			"text"		"Hate Canada"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize airport04_vana"
+			"text"		"Hate vans"
+		}
+		"East"
+		{
+			"command"		"vocalize C7M1_saferoom17"
+			"text"		"Hate islands"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C7M3_saferoom002"
+			"text"		"Hate feelings"
+		}
+		"South"
+		{
+			"command"		"vocalize C7M1_saferoom21a"
+			"text"		"Hate boats"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C7M3_saferoom001"
+			"text"		"Solo"
+		}
+		"West"
+		{
+			"command"		"vocalize C7M3_saferoom016c"
+			"text"		"Mental"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize IntroCrashR06"
+			"text"		"Plan"
+		}
+	}
+	//--------------------------------------------------------------
+	"F3,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize ConceptBlock697"
+			"text"		"Whatever"
+		}
+		"North"
+		{
+			"command"		"vocalize CrashCourseR08"
+			"text"		"Doubt it"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize ConceptBlock558"
+			"text"		"Old man"
+		}
+		"East"
+		{
+			"command"		"vocalize ConceptBlock044"
+			"text"		"Asshole"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize ConceptBlock637"
+			"text"		"Mouth"
+		}
+		"South"
+		{
+			"command"		"vocalize ConceptBlock721"
+			"text"		"Hell"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize ConceptBlock635"
+			"text"		"Handsome"
+		}
+		"West"
+		{
+			"command"		"vocalize InfoRemc7m1_tankcar01"
+			"text"		"Tanks"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize CrashYerKidding"
+			"text"		"Kidding"
+		}
+	}
+	//--------------------------------------------------------------
+	"F4,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C6M1Intro_01b"
+			"text"		"Nope"
+		}
+		"North"
+		{
+			"command"		"vocalize airport04_08a"
+			"text"		"I said"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C6M1Intro_10a"
+			"text"		"Bite me"
+		}
+		"East"
+		{
+			"command"		"vocalize hospital03_path08a2"
+			"text"		"Hey"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize InfoReminfo_powerboat4a"
+			"text"		"Quiet"
+		}
+		"South"
+		{
+			"command"		"vocalize C7M1_saferoom21"
+			"text"		"Captain"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize NeedsHelpResponseLouisB2"
+			"text"		"Approve"
+		}
+		"West"
+		{
+			"command"		"vocalize CrashCourseR10"
+			"text"		"Nice"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize c6m3_outroL4D108a"
+			"text"		"Not heard"
+		}
+	}
+	//--------------------------------------------------------------
+	"F5,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize CrashFinaleGeneratorUnPressSpeak"
+			"text"		"Damn"
+		}
+		"North"
+		{
+			"command"		"vocalize TrainUnhookedBiker"
+			"text"		"Train"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize ConceptBlock712"
+			"text"		"Don't hate"
+		}
+		"East"
+		{
+			"command"		"vocalize CrashCourseR13"
+			"text"		"Steam"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C6M1Intro_14b"
+			"text"		"You four"
+		}
+		"South"
+		{
+			"command"		"vocalize C7M1_saferoom13"
+			"text"		"Tears"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize hospital04_path04a"
+			"text"		"Elevator"
+		}
+		"West"
+		{
+			"command"		"vocalize ConceptNuttier"
+			"text"		"Threat"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize SmallTown02_path01c"
+			"text"		"Don't care"
+		}
+	}
+	//--------------------------------------------------------------
+	"F6,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C6M1Intro_05d"
+			"text"		"Ma'am"
+		}
+		"North"
+		{
+			"command"		"vocalize C7M1_saferoom15b"
+			"text"		"Hang out"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C6M1Intro_09c"
+			"text"		"Lady"
+		}
+		"East"
+		{
+			"command"		"vocalize C7M1_saferoom18a"
+			"text"		"Vote"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C7M1_saferoom14a"
+			"text"		"Driving"
+		}
+		"South"
+		{
+			"command"		"vocalize elevator_conversation"
+			"text"		"Conversation"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C6M1Intro_20e"
+			"text"		"Vampires"
+		}
+		"West"
+		{
+			"command"		"vocalize WorldC6M3_ByBridge01Ellis"
+			"text"		"Hat"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize NamVetWhoAreYou"
+			"text"		"Francis"
+		}
+	}
+	//--------------------------------------------------------------
+	"F7,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_Hero"
+			"text"		"Hero"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_Recycle"
+			"text"		"Recycle"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_FrozenBeard"
+			"text"		"Frozen"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_Hersch"
+			"text"		"Hersch"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_NotDriving"
+			"text"		"Not driving"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_Waterworks"
+			"text"		"Waterworks"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_Lasagna"
+			"text"		"Lasagna"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_Brave"
+			"text"		"Brave"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_Sailboat"
+			"text"		"Sailboat"
+		}
+	}
+	//--------------------------------------------------------------
+	"F8,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_Hate"
+			"text"		"Hate"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_Dog"
+			"text"		"Dog"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_Camping"
+			"text"		"Camping"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_Deer"
+			"text"		"Deer"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_Groovy"
+			"text"		"Groovy"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_GodIsDead"
+			"text"		"God   dead"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_NotManyLeft"
+			"text"		"Few left"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_Shit"
+			"text"		"Shit"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_Predict"
+			"text"		"Predict"
+		}
+	}
+	//--------------------------------------------------------------
+	"L1,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize ConceptBlock050"
+			"text"		"What?"
+		}
+		"North"
+		{
+			"command"		"vocalize ConceptBlock521"
+			"text"		"Hello"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize ConceptBlock717"
+			"text"		"Bad"
+		}
+		"East"
+		{
+			"command"		"vocalize InfoRemc7m1_pretank02"
+			"text"		"Me?"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize CrashFinaleGenerator2OnSpk"
+			"text"		"Sweet"
+		}
+		"South"
+		{
+			"command"		"vocalize airport04_08b"
+			"text"		"Joking"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C7M3_saferoom003a"
+			"text"		"How old"
+		}
+		"West"
+		{
+			"command"		"vocalize C7M1_saferoom12"
+			"text"		"Pissed"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize ConceptBlock019"
+			"text"		"Mister"
+		}
+	}
+	//--------------------------------------------------------------
+	"L2,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize ConceptBlock652"
+			"text"		"Whistle"
+		}
+		"North"
+		{
+			"command"		"vocalize CrashCourseR06"
+			"text"		"Canada"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C7M3_saferoom004"
+			"text"		"Firewall"
+		}
+		"East"
+		{
+			"command"		"vocalize ConceptBlock645"
+			"text"		"Dying"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize ConceptBlock658"
+			"text"		"Unstoppable"
+		}
+		"South"
+		{
+			"command"		"vocalize C7M3_saferoom017g"
+			"text"		"Island"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize IntroCrashR24"
+			"text"		"Parade"
+		}
+		"West"
+		{
+			"command"		"vocalize CrashCourseR04"
+			"text"		"Read"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize ConceptBlock628"
+			"text"		"Zombies"
+		}
+	}
+	//--------------------------------------------------------------
+	"L3,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize TakeShotgunGroovyLouis"
+			"text"		"Giggle"
+		}
+		"North"
+		{
+			"command"		"vocalize ConceptBlock619"
+			"text"		"Humanity"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize IntroCrashR09"
+			"text"		"Agreement"
+		}
+		"East"
+		{
+			"command"		"vocalize IntroCrashWalkingB"
+			"text"		"Feeling"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize IntroCrashR22"
+			"text"		"Flying"
+		}
+		"South"
+		{
+			"command"		"vocalize C7M2_saferoom02d"
+			"text"		"Bill-san"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C7M3_saferoom006b"
+			"text"		"No more"
+		}
+		"West"
+		{
+			"command"		"vocalize C7M2_saferoom02"
+			"text"		"Taki"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize Farm01_path03a"
+			"text"		"Trailer"
+		}
+	}
+	//--------------------------------------------------------------
+	"L4,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C7M3_saferoom009a"
+			"text"		"Sound"
+		}
+		"North"
+		{
+			"command"		"vocalize SmallTown02_path01b"
+			"text"		"Story"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize IntroCrashR13"
+			"text"		"Off/On"
+		}
+		"East"
+		{
+			"command"		"vocalize C7M3_saferoom016d"
+			"text"		"Skin"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize hospital04_path02a"
+			"text"		"Stairs"
+		}
+		"South"
+		{
+			"command"		"vocalize C7M3_saferoom016b"
+			"text"		"Good mood"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C7M3_saferoom007c"
+			"text"		"Feels like"
+		}
+		"West"
+		{
+			"command"		"vocalize C7M1_saferoom05a"
+			"text"		"Mad"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize IntroCrashR31"
+			"text"		"Scenery"
+		}
+	}
+	//--------------------------------------------------------------
+	"L5,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize CrashFinaleGeneratorUnPressSpeak"
+			"text"		"Damn"
+		}
+		"North"
+		{
+			"command"		"vocalize C7M1_saferoom21"
+			"text"		"Hate boats"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C7M1_saferoom22a"
+			"text"		"Trying"
+		}
+		"East"
+		{
+			"command"		"vocalize IntroCrashR17"
+			"text"		"Doomed"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C7M3_saferoom015a"
+			"text"		"Optimist"
+		}
+		"South"
+		{
+			"command"		"vocalize c6m3_outroL4D102a"
+			"text"		"Normal people"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize hospital04_path04a"
+			"text"		"Elevator"
+		}
+		"West"
+		{
+			"command"		"vocalize C7M3_saferoom013c"
+			"text"		"Long"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize C7M1_saferoom24"
+			"text"		"Cardio"
+		}
+	}
+	//--------------------------------------------------------------
+	"L6,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C7M1_saferoom15c"
+			"text"		"Thanks"
+		}
+		"North"
+		{
+			"command"		"vocalize ConceptBlock640"
+			"text"		"Affirmative"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize IntroCrashR03"
+			"text"		"Walk away"
+		}
+		"East"
+		{
+			"command"		"vocalize IntroCrashR37"
+			"text"		"Excited"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize Smalltown04_Path07A"
+			"text"		"Nice town"
+		}
+		"South"
+		{
+			"command"		"vocalize C7M2_saferoom04"
+			"text"		"Only chance"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize c6m3_outroL4D106a"
+			"text"		"Go Ellis"
+		}
+		"West"
+		{
+			"command"		"vocalize C7M2_saferoom05c"
+			"text"		"Note"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize C7M1_saferoom08a"
+			"text"		"See too"
+		}
+	}
+	//--------------------------------------------------------------
+	"L7,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_Belch"
+			"text"		"Belch"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_RifleRange"
+			"text"		"Rifle range"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_WallStreet"
+			"text"		"Wall Street"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_IT"
+			"text"		"I.T."
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_Farting"
+			"text"		"Farting"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_TeamBuilding"
+			"text"		"Team building"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_Gross"
+			"text"		"Gross"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_BackToNormal"
+			"text"		"Jobs"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_CubScouts"
+			"text"		"Cub Scouts"
+		}
+	}
+	//--------------------------------------------------------------
+	"L8,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_TankFactory"
+			"text"		"Joke"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_GordonFreeman"
+			"text"		"Freeman"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_Hero"
+			"text"		"Abused"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_Prison"
+			"text"		"Prison"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_IdiotToo"
+			"text"		"Idiot too"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_CounterStrike"
+			"text"		"Counter-Strike"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_WarmUp"
+			"text"		"Warm up"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_Alley"
+			"text"		"Alley"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_Recycle"
+			"text"		"Recycle"
+		}
+	}
+	//--------------------------------------------------------------
+	"B1,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize ConceptBlock051"
+			"text"		"What?"
+		}
+		"North"
+		{
+			"command"		"vocalize ConceptBlock515"
+			"text"		"Hello"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C7M3_saferoom003c"
+			"text"		"Electricity"
+		}
+		"East"
+		{
+			"command"		"vocalize C7M3_saferoom003"
+			"text"		"Emails"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize CrashFinaleGeneratorSpeakN"
+			"text"		"Too old"
+		}
+		"South"
+		{
+			"command"		"vocalize ConceptBlock663"
+			"text"		"Whoa-ho-ho"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize ConceptBlock611"
+			"text"		"War"
+		}
+		"West"
+		{
+			"command"		"vocalize ConceptBlock639"
+			"text"		"Rant"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize ConceptBlock025"
+			"text"		"Open"
+		}
+	}
+	//--------------------------------------------------------------
+	"B2,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize ConceptBlock556"
+			"text"		"Hey"
+		}
+		"North"
+		{
+			"command"		"vocalize C7M1_saferoom06b"
+			"text"		"On fire"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize InfoReminfo_carnotboat"
+			"text"		"Car"
+		}
+		"East"
+		{
+			"command"		"vocalize InfoRemc7m2_seebarge01"
+			"text"		"Pilot"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C7M3_saferoom010b"
+			"text"		"Pro"
+		}
+		"South"
+		{
+			"command"		"vocalize C7M1_saferoom16a"
+			"text"		"Tired"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C7M1_saferoom13a"
+			"text"		"Cry"
+		}
+		"West"
+		{
+			"command"		"vocalize ConceptBlock608"
+			"text"		"Tease"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize ConceptBlock696"
+			"text"		"Zombies"
+		}
+	}
+	//--------------------------------------------------------------
+	"B3,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize ConceptBlock715"
+			"text"		"Chuckle"
+		}
+		"North"
+		{
+			"command"		"vocalize C7M1_saferoom25a"
+			"text"		"Out here"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C7M1_saferoom21b"
+			"text"		"Plank"
+		}
+		"East"
+		{
+			"command"		"vocalize airport04_08c"
+			"text"		"Christ"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C7M1_saferoom01a"
+			"text"		"Shut up"
+		}
+		"South"
+		{
+			"command"		"vocalize C7M1_saferoom24a"
+			"text"		"Health nut"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize InfoReminfo_trailerboatruck"
+			"text"		"Horseshit"
+		}
+		"West"
+		{
+			"command"		"vocalize C7M1_saferoom22"
+			"text"		"Good"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize InfoReminfo_trailerboat"
+			"text"		"Trailer"
+		}
+	}
+	//--------------------------------------------------------------
+	"B4,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C7M3_saferoom012f"
+			"text"		"Noted"
+		}
+		"North"
+		{
+			"command"		"vocalize CrashFinaleGenerator2OnSpk"
+			"text"		"Outstanding"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C7M2_saferoom07"
+			"text"		"Find it"
+		}
+		"East"
+		{
+			"command"		"vocalize hospital04_path01a"
+			"text"		"Smell"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C7M1_saferoom08b"
+			"text"		"Shut up both"
+		}
+		"South"
+		{
+			"command"		"vocalize airport04_08a"
+			"text"		"Stop people"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C7M1_saferoom12b"
+			"text"		"Move out"
+		}
+		"West"
+		{
+			"command"		"vocalize InfoRemc7m1_harborblocked01"
+			"text"		"Ocean"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize C7M1_saferoom04b"
+			"text"		"Idiots"
+		}
+	}
+	//--------------------------------------------------------------
+	"B5,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize CrashFinaleGeneratorUnPressSpeak"
+			"text"		"Shit"
+		}
+		"North"
+		{
+			"command"		"vocalize ConceptBlock653"
+			"text"		"Humming"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize ConceptBlock711"
+			"text"		"Don't hate"
+		}
+		"East"
+		{
+			"command"		"vocalize C7M2_saferoom05b"
+			"text"		"Idea"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize NeedsHelpResponseLouisC2"
+			"text"		"Get him"
+		}
+		"South"
+		{
+			"command"		"vocalize C7M1_saferoom20b"
+			"text"		"Can't"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize hospital04_path04a"
+			"text"		"Elevator"
+		}
+		"West"
+		{
+			"command"		"vocalize ConceptNuttier"
+			"text"		"Nuttier"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize InfoRemInfo_powerboat"
+			"text"		"Sailboat"
+		}
+	}
+	//--------------------------------------------------------------
+	"B6,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize TrainUnhookedNamVet"
+			"text"		"Aboard"
+		}
+		"North"
+		{
+			"command"		"vocalize ResponseWeCanStill"
+			"text"		"Straight"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize hospital02_path03c1"
+			"text"		"Top side"
+		}
+		"East"
+		{
+			"command"		"vocalize Farm05_Path09C"
+			"text"		"Military"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C7M1_saferoom23a"
+			"text"		"Not leaving"
+		}
+		"South"
+		{
+			"command"		"vocalize elevator_conversation"
+			"text"		"Conversation"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C7M1_saferoom10b"
+			"text"		"Not easy"
+		}
+		"West"
+		{
+			"command"		"vocalize IntroAirport01bb"
+			"text"		"C-130"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize InfoReminfo_sunkboatthere01"
+			"text"		"Underwater"
+		}
+	}
+	//--------------------------------------------------------------
+	"B7,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_MaryJosef"
+			"text"		"Jesus"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_PrettyGood"
+			"text"		"Pretty good"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_NoLove"
+			"text"		"No love"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_Stink"
+			"text"		"Stink"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_Hallelujah"
+			"text"		"Hallelujah"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_GoodEnough"
+			"text"		"Good enough"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_Idiot"
+			"text"		"Being idiot"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_Home"
+			"text"		"Home"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_Family"
+			"text"		"Family"
+		}
+	}
+	//--------------------------------------------------------------
+	"B8,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_Cold"
+			"text"		"Cold"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_10Miles"
+			"text"		"10 miles"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_BigMouth"
+			"text"		"Big mouth"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_Phone"
+			"text"		"Phone"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_Wheel"
+			"text"		"Wheel"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_KnowingLouis"
+			"text"		"Knowing Louis"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_Lonely"
+			"text"		"Lonely"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_Woods"
+			"text"		"Woods"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_LastFight"
+			"text"		"Get some"
+		}
+	}
+	//--------------------------------------------------------------
+	"R1,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C6M1Intro_22a"
+			"text"		"Woman"
+		}
+		"North"
+		{
+			"command"		"vocalize WorldC6M1_PostWedding02a"
+			"text"		"Your brain"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo20a"
+			"text"		"Great shape"
+		}
+		"East"
+		{
+			"command"		"vocalize C1M3SafeRoom2d"
+			"text"		"Amen"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo08f"
+			"text"		"Better looking"
+		}
+		"South"
+		{
+			"command"		"vocalize _C4M5_FinaleStart01"
+			"text"		"Virgil"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C6M1Intro_10e"
+			"text"		"Being nice"
+		}
+		"West"
+		{
+			"command"		"vocalize C6M1Intro_18b"
+			"text"		"Asshole"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize C6M1Intro_14d"
+			"text"		"Con man"
+		}
+	}
+	//--------------------------------------------------------------
+	"R2,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C6M1Intro_06d"
+			"text"		"Date"
+		}
+		"North"
+		{
+			"command"		"vocalize _C2M2_Kiddie02"
+			"text"		"Kiddie Land"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo19a"
+			"text"		"Sexy Coach"
+		}
+		"East"
+		{
+			"command"		"vocalize WorldSignReportSick3"
+			"text"		"Sick"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C6M1Intro_22f"
+			"text"		"Gotta do"
+		}
+		"South"
+		{
+			"command"		"vocalize WorldC6M2_OnTourWalk101a"
+			"text"		"Shithole"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C3M2SafeRoom2d"
+			"text"		"White suit"
+		}
+		"West"
+		{
+			"command"		"vocalize C2M4PenSmell001"
+			"text"		"Smell"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize C6M1Intro_20d"
+			"text"		"Vampires"
+		}
+	}
+	//--------------------------------------------------------------
+	"R3,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C6M1Intro_17d"
+			"text"		"Shit"
+		}
+		"North"
+		{
+			"command"		"vocalize C2M5_PlanWorked"
+			"text"		"Smartest man"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize InfoRemC3M2Bathtub3"
+			"text"		"Fair enough"
+		}
+		"East"
+		{
+			"command"		"vocalize C1M2SafeRoomd2"
+			"text"		"Agree"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize InfoRemC3M3Bodies3"
+			"text"		"Better safe"
+		}
+		"South"
+		{
+			"command"		"vocalize _C2M2_Kiddie05"
+			"text"		"Situation"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize WorldC6M2_TourEntrance01a"
+			"text"		"Kidding"
+		}
+		"West"
+		{
+			"command"		"vocalize WorldC6M2_InSewer202a"
+			"text"		"Carl"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize WorldC6M1_WeddingWarn03b"
+			"text"		"Shut up"
+		}
+	}
+	//--------------------------------------------------------------
+	"R4,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C3M3SafeRoom2e2"
+			"text"		"Dead"
+		}
+		"North"
+		{
+			"command"		"vocalize C1M2SafeRoomd2a"
+			"text"		"Gun store"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C6M1Intro_20g"
+			"text"		"Cleveland"
+		}
+		"East"
+		{
+			"command"		"vocalize _C4M5_Intro04"
+			"text"		"Plan"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo03c"
+			"text"		"Calm down"
+		}
+		"South"
+		{
+			"command"		"vocalize C6M1Intro_05c"
+			"text"		"Stranger"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize _c1m4startelevator3c"
+			"text"		"On mind"
+		}
+		"West"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo17b"
+			"text"		"Vote"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo06a"
+			"text"		"Memories"
+		}
+	}
+	//--------------------------------------------------------------
+	"R5,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize WorldIntroC31a4"
+			"text"		"Where?"
+		}
+		"North"
+		{
+			"command"		"vocalize C1M4NearFinale02b"
+			"text"		"Strong vibe"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo14e"
+			"text"		"Hey Nick"
+		}
+		"East"
+		{
+			"command"		"vocalize WorldC6M2_InSewer101a"
+			"text"		"Sewage"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo01a"
+			"text"		"Nicer"
+		}
+		"South"
+		{
+			"command"		"vocalize HistoricTour02b"
+			"text"		"Thanks Coach"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize WeddingWitchDead01"
+			"text"		"Scary Nick"
+		}
+		"West"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo07a"
+			"text"		"Crazy"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize WorldC6M2_OnTourWalk102b"
+			"text"		"Shut up Nick"
+		}
+	}
+	//--------------------------------------------------------------
+	"R6,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize c5m3Jets2"
+			"text"		"Yell"
+		}
+		"North"
+		{
+			"command"		"vocalize C6M1Intro_18d"
+			"text"		"Other side"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize WeddingWitchDead04"
+			"text"		"Get out"
+		}
+		"East"
+		{
+			"command"		"vocalize C6M1Intro_19b"
+			"text"		"Simple"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C5M4BombInt01A"
+			"text"		"Survivors"
+		}
+		"South"
+		{
+			"command"		"vocalize C3M3SafeRoom2a3"
+			"text"		"Swamp people"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C1M4SafeRoom2b2"
+			"text"		"Jimmy Gibbs"
+		}
+		"West"
+		{
+			"command"		"vocalize C1M3AlarmOffa"
+			"text"		"Annoying"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo04a"
+			"text"		"Creepy"
+		}
+	}
+	//--------------------------------------------------------------
+	"R7,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize DLC1_C6M3_SafeRoomConvo09b"
+			"text"		"Lucky"
+		}
+		"North"
+		{
+			"command"		"vocalize C2M3SafeIntro003"
+			"text"		"Baby blue"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize c1m4escape"
+			"text"		"Escape"
+		}
+		"East"
+		{
+			"command"		"vocalize DLC1_C6M3_SafeRoomConvo06a"
+			"text"		"Crush"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingE01"
+			"text"		"Farmers"
+		}
+		"South"
+		{
+			"command"		"vocalize C2M3SafeIntro002"
+			"text"		"Relaxing"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingD01"
+			"text"		"Kill us"
+		}
+		"West"
+		{
+			"command"		"vocalize DLC1_C6M3_SafeRoomConvo04d"
+			"text"		"Jealous"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingC04"
+			"text"		"Right"
+		}
+	}
+	//--------------------------------------------------------------
+	"R8,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_Tits"
+			"text"		"Tits"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_NoNoNo"
+			"text"		"No no no"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_Charming"
+			"text"		"Charming"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_Monster"
+			"text"		"Monster"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_Wedding"
+			"text"		"Wedding"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_GunStore"
+			"text"		"Guns"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_Popcorn"
+			"text"		"Popcorn"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_Aliens"
+			"text"		"Aliens"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_Heart"
+			"text"		"Heart"
+		}
+	}
+	//--------------------------------------------------------------
+	"N1,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize InfoRemC3M3Unsanitarya2"
+			"text"		"What?"
+		}
+		"North"
+		{
+			"command"		"vocalize C5M3OnBridge"
+			"text"		"Bridge"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize _C2M2_Steak01"
+			"text"		"Deep fry"
+		}
+		"East"
+		{
+			"command"		"vocalize RemWorldC6M1_WeddingWarn02"
+			"text"		"Cake"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C1M3SafeRoom2a"
+			"text"		"Men   store"
+		}
+		"South"
+		{
+			"command"		"vocalize _C4M5_BoatComing01"
+			"text"		"Virgil"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo14f"
+			"text"		"Yeah no"
+		}
+		"West"
+		{
+			"command"		"vocalize C6M1Intro_15a"
+			"text"		"Cupcake"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize C6M1Intro_16a"
+			"text"		"Big ape"
+		}
+	}
+	//--------------------------------------------------------------
+	"N2,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C6M1Intro_09a"
+			"text"		"Hey"
+		}
+		"North"
+		{
+			"command"		"vocalize _C2M2_Kiddie01"
+			"text"		"5 year old"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize WeddingWitchDead03"
+			"text"		"Nice Coach"
+		}
+		"East"
+		{
+			"command"		"vocalize C5M2Horse001"
+			"text"		"Nice Ellis"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo07a"
+			"text"		"Better chance"
+		}
+		"South"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo01b"
+			"text"		"Hell"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize WorldC6M2_InSewer201a"
+			"text"		"Don't dare"
+		}
+		"West"
+		{
+			"command"		"vocalize WorldC6M2_OnTourWalk101a"
+			"text"		"Shithole"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize WorldC502SmellBath3"
+			"text"		"Messed up"
+		}
+	}
+	//--------------------------------------------------------------
+	"N3,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C5M3Jets2"
+			"text"		"Cmon"
+		}
+		"North"
+		{
+			"command"		"vocalize C5M3AlarmFieldNags02"
+			"text"		"Mom   car"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C6M1Intro_15e"
+			"text"		"Lighten up"
+		}
+		"East"
+		{
+			"command"		"vocalize C1M4NearFinale02a"
+			"text"		"Screwed"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C5M3Bodies04"
+			"text"		"Not good"
+		}
+		"South"
+		{
+			"command"		"vocalize WorldC6M2_InSewer101c"
+			"text"		"Need this"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C1M4SafeRoom2a4"
+			"text"		"Asshole"
+		}
+		"West"
+		{
+			"command"		"vocalize WorldC6M1_WeddingWarn05a"
+			"text"		"Women"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize _c4m2_seestation03"
+			"text"		"Farmer Joe"
+		}
+	}
+	//--------------------------------------------------------------
+	"N4,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C5M3manhole01"
+			"text"		"Sewer"
+		}
+		"North"
+		{
+			"command"		"vocalize C1M3SafeRoom2b"
+			"text"		"Hate malls"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize _C2M1abandoned02"
+			"text"		"Theory"
+		}
+		"East"
+		{
+			"command"		"vocalize WorldC502Horse2"
+			"text"		"Horse"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo08a"
+			"text"		"Tease"
+		}
+		"South"
+		{
+			"command"		"vocalize WorldC6M2_FinalWater01a"
+			"text"		"Hate Ellis"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize WorldIntroC31b1"
+			"text"		"Friendly"
+		}
+		"West"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo09b"
+			"text"		"Germ"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize WorldC6M1_PostWedding02a"
+			"text"		"Marrying"
+		}
+	}
+	//--------------------------------------------------------------
+	"N5,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize WorldC6M2_InSewer202a"
+			"text"		"Ugh"
+		}
+		"North"
+		{
+			"command"		"vocalize C1M1_ElevatorHello01_03CM6"
+			"text"		"Was it Ellis?"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C6M2_OpenGate1a"
+			"text"		"What did?"
+		}
+		"East"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo11b"
+			"text"		"League"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo06a"
+			"text"		"Boiled nuts"
+		}
+		"South"
+		{
+			"command"		"vocalize C2M5_PlanWorked"
+			"text"		"Plan worked"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize WorldIntroC3f2"
+			"text"		"Can't believe"
+		}
+		"West"
+		{
+			"command"		"vocalize WorldC6M2_AfterGate201a"
+			"text"		"Not now"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo02b"
+			"text"		"Leaving"
+		}
+	}
+	//--------------------------------------------------------------
+	"N6,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C5M3GraveNags02"
+			"text"		"Huh"
+		}
+		"North"
+		{
+			"command"		"vocalize _C2M2_ThisTall01"
+			"text"		"Lots of tanks"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize HistoricTour01a"
+			"text"		"Won't be"
+		}
+		"East"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo10d"
+			"text"		"Under"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize _c4m1Intro23"
+			"text"		"Gun bag"
+		}
+		"South"
+		{
+			"command"		"vocalize _C2M2_SeeSafehouse01"
+			"text"		"Tunnel of love"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C3M2SafeRoomb2"
+			"text"		"Cesspool"
+		}
+		"West"
+		{
+			"command"		"vocalize C1M3AlarmOffa"
+			"text"		"Noise"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize C6M1Intro_11d"
+			"text"		"All right"
+		}
+	}
+	//--------------------------------------------------------------
+	"N7,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C2M3SafeIntro013"
+			"text"		"Close"
+		}
+		"North"
+		{
+			"command"		"vocalize DLC1_C6M3_SafeRoomConvo05d"
+			"text"		"Handsome"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize WorldSignRestrictedArea2"
+			"text"		"Restricted"
+		}
+		"East"
+		{
+			"command"		"vocalize DLC1_C6M3_SafeRoomConvo02d"
+			"text"		"Scumbag"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingE03"
+			"text"		"Bad enough"
+		}
+		"South"
+		{
+			"command"		"vocalize C2M3SafeIntro001"
+			"text"		"Relaxing"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingG02"
+			"text"		"Uplifting"
+		}
+		"West"
+		{
+			"command"		"vocalize C2M3SafeIntro007"
+			"text"		"Cousins"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingD03"
+			"text"		"Each other"
+		}
+	}
+	//--------------------------------------------------------------
+	"N8,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_Trust"
+			"text"		"Trust"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_Feeling"
+			"text"		"Feeling"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_Fantasy"
+			"text"		"Fantasy"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_Angel"
+			"text"		"Angel"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_ShitAir"
+			"text"		"Shit air"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_FourRiders"
+			"text"		"Four riders"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_Honeymoon"
+			"text"		"Honeymoon"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_Fish"
+			"text"		"Fish"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_NotDie"
+			"text"		"Not die"
+		}
+	}
+	//--------------------------------------------------------------
+	"C1,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C5M3Jets2"
+			"text"		"Motherf-"
+		}
+		"North"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo18c"
+			"text"		"Girl"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C1M3SafeRoom2"
+			"text"		"Pray"
+		}
+		"East"
+		{
+			"command"		"vocalize C1M4SafeRoom2b5"
+			"text"		"Amen"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize WorldSignStayInGroup2"
+			"text"		"Sayin'"
+		}
+		"South"
+		{
+			"command"		"vocalize _C4M5_BoatComing01"
+			"text"		"Virgil"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize c4m1_InBurgerTank01"
+			"text"		"Burger"
+		}
+		"West"
+		{
+			"command"		"vocalize _C4M3_FLOODED01"
+			"text"		"Sugar"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize _C2M2_CottonCandy01"
+			"text"		"Cotton candy"
+		}
+	}
+	//--------------------------------------------------------------
+	"C2,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize WorldSignsInfectedDetected2"
+			"text"		"No shit"
+		}
+		"North"
+		{
+			"command"		"vocalize WorldC6M2_InSewer101a"
+			"text"		"Deep shit"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C1M4SafeRoom2a5"
+			"text"		"Move Nick"
+		}
+		"East"
+		{
+			"command"		"vocalize _c2m3_coaster05"
+			"text"		"Not cool"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize WeddingWitchDead01"
+			"text"		"Got problems"
+		}
+		"South"
+		{
+			"command"		"vocalize WorldC6M2_OnTourWalk101c"
+			"text"		"Shithole"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize _C2M2_Kiddie01"
+			"text"		"Babysitting"
+		}
+		"West"
+		{
+			"command"		"vocalize C6M1Intro_13b"
+			"text"		"Flirt"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize C6M1Intro_21d"
+			"text"		"Vampires"
+		}
+	}
+	//--------------------------------------------------------------
+	"C3,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize WorldC6M2_InSewer202a"
+			"text"		"Jesus"
+		}
+		"North"
+		{
+			"command"		"vocalize C5M1_intro008"
+			"text"		"Other side"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C6M1Intro_21g"
+			"text"		"Savannah"
+		}
+		"East"
+		{
+			"command"		"vocalize WorldC6M2_OnTourWalk103a"
+			"text"		"Shut up"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo13d"
+			"text"		"Positive"
+		}
+		"South"
+		{
+			"command"		"vocalize WorldC6M2_InSewer102a"
+			"text"		"Piggy back"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo01a"
+			"text"		"Priority"
+		}
+		"West"
+		{
+			"command"		"vocalize WorldC6M1_WeddingWarn03a"
+			"text"		"Not now"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize C1M2SafeRoomb2"
+			"text"		"Attitude"
+		}
+	}
+	//--------------------------------------------------------------
+	"C4,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize WeddingWitchDead02"
+			"text"		"Creeps"
+		}
+		"North"
+		{
+			"command"		"vocalize _c4m2_ElevatorHere01"
+			"text"		"Elevator"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize WorldC502Smell2"
+			"text"		"Smell"
+		}
+		"East"
+		{
+			"command"		"vocalize C2M5_Button2Yell"
+			"text"		"Song"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize WorldC6M1_PostWedding01a"
+			"text"		"No Ellis"
+		}
+		"South"
+		{
+			"command"		"vocalize WorldC6M1_WeddingWarn04a"
+			"text"		"Tuxedo"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C6M1TakeSubMachineGun01"
+			"text"		"No Nick"
+		}
+		"West"
+		{
+			"command"		"vocalize _c4m2_Witchville05"
+			"text"		"Rain"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo09a"
+			"text"		"Dirt"
+		}
+	}
+	//--------------------------------------------------------------
+	"C5,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C5M2_signcontagious01"
+			"text"		"Sure"
+		}
+		"North"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo12d"
+			"text"		"Historical"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize WorldIntroC31e3"
+			"text"		"Cookout"
+		}
+		"East"
+		{
+			"command"		"vocalize C3M3SafeRoom2b2"
+			"text"		"Sad"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C6M1Intro_13e"
+			"text"		"Embarrass"
+		}
+		"South"
+		{
+			"command"		"vocalize C2M5_PlanWorked"
+			"text"		"Saved"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize WorldIntroC3e1"
+			"text"		"Warning"
+		}
+		"West"
+		{
+			"command"		"vocalize InfoRemc3m2_parachutist2"
+			"text"		"Jump"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize _C1M1_ElevatorHello05c"
+			"text"		"Together"
+		}
+	}
+	//--------------------------------------------------------------
+	"C6,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize WorldC502NotZombies3b"
+			"text"		"True"
+		}
+		"North"
+		{
+			"command"		"vocalize _C2M1_Fall04"
+			"text"		"Funny"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C5M3Bodies01"
+			"text"		"So right"
+		}
+		"East"
+		{
+			"command"		"vocalize WorldSignWhereIsCEDA2"
+			"text"		"CEDA"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo15b"
+			"text"		"Hoping"
+		}
+		"South"
+		{
+			"command"		"vocalize C5M3Bodies03"
+			"text"		"Don't know"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize Player.CoverMeC1RCoach2"
+			"text"		"Never done"
+		}
+		"West"
+		{
+			"command"		"vocalize _c4m2_waterpool02"
+			"text"		"Flood"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize _C2M1_Fall01"
+			"text"		"Too old"
+		}
+	}
+	//--------------------------------------------------------------
+	"C7,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C2M3SafeIntro009"
+			"text"		"World"
+		}
+		"North"
+		{
+			"command"		"vocalize C5M5_saferoom005"
+			"text"		"New life"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingI03"
+			"text"		"Gives back"
+		}
+		"East"
+		{
+			"command"		"vocalize DLC1_C6M3_SafeRoomConvo02e"
+			"text"		"Faith"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingA01"
+			"text"		"Swamps"
+		}
+		"South"
+		{
+			"command"		"vocalize C2M3SafeIntro011"
+			"text"		"Experienced"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingG01"
+			"text"		"Valley"
+		}
+		"West"
+		{
+			"command"		"vocalize c2m5_intro023"
+			"text"		"Rock"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingD02"
+			"text"		"Wisdom"
+		}
+	}
+	//--------------------------------------------------------------
+	"C8,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_What"
+			"text"		"What?"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_Singing"
+			"text"		"Singing"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_Dreaming"
+			"text"		"Dreaming"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_Hungry"
+			"text"		"Hungry"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_Apocalypse"
+			"text"		"Apocalypse"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_Neighborhood"
+			"text"		"Neighborhood"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_CrazyMan"
+			"text"		"Crazy man"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_Ride"
+			"text"		"Ride"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_Teaching"
+			"text"		"Teaching"
+		}
+	}
+	//--------------------------------------------------------------
+	"E1,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C6M2_OpenGate1b"
+			"text"		"Hey"
+		}
+		"North"
+		{
+			"command"		"vocalize _c2m3_coaster03"
+			"text"		"Christmas"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C1M2SafeRooma2"
+			"text"		"Not bad"
+		}
+		"East"
+		{
+			"command"		"vocalize C1M3SafeRoom2d"
+			"text"		"Amen"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize _c2m3_coollight01"
+			"text"		"Awesome"
+		}
+		"South"
+		{
+			"command"		"vocalize _C4M5_BoatComing01"
+			"text"		"Virgil"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C1M4SafeRoom2b3"
+			"text"		"My hero"
+		}
+		"West"
+		{
+			"command"		"vocalize C6M1Intro_01c"
+			"text"		"Cmon"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize C2M1Intro_402"
+			"text"		"Love you"
+		}
+	}
+	//--------------------------------------------------------------
+	"E2,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C2M1Intro_408"
+			"text"		"Good"
+		}
+		"North"
+		{
+			"command"		"vocalize C5M5_Button2205"
+			"text"		"Machines"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo16f"
+			"text"		"OK Coach"
+		}
+		"East"
+		{
+			"command"		"vocalize C5M3SeeGraveyard06"
+			"text"		"Ghost"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize InfoRemC3M2Bathtub2"
+			"text"		"Smell yourself"
+		}
+		"South"
+		{
+			"command"		"vocalize WorldC502Smell2"
+			"text"		"Smells nice"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C2M4PenSmell001"
+			"text"		"Smell dead"
+		}
+		"West"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo03b"
+			"text"		"Rant"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo16d"
+			"text"		"OK Rochelle"
+		}
+	}
+	//--------------------------------------------------------------
+	"E3,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize C3M2SafeRooma2"
+			"text"		"Mud"
+		}
+		"North"
+		{
+			"command"		"vocalize C5M3Bodies01"
+			"text"		"Creeps"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize WorldSignC5AlarmWillSound3d"
+			"text"		"Get it"
+		}
+		"East"
+		{
+			"command"		"vocalize C2M5_Button2Yell"
+			"text"		"Song"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize WorldC6M1_WeddingWarn03a"
+			"text"		"Shut up"
+		}
+		"South"
+		{
+			"command"		"vocalize _C2M2_Peanut01"
+			"text"		"Lil Peanut"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C2M1Intro009"
+			"text"		"Not cool"
+		}
+		"West"
+		{
+			"command"		"vocalize _c4m2_Witchville05"
+			"text"		"Cryin'"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize _C2M2_ThisTall02"
+			"text"		"Comedian"
+		}
+	}
+	//--------------------------------------------------------------
+	"E4,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingJ3"
+			"text"		"Buff"
+		}
+		"North"
+		{
+			"command"		"vocalize C3M3SafeRoom2c3"
+			"text"		"No sense"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize _C4M4_FLOODED01"
+			"text"		"Atlantis"
+		}
+		"East"
+		{
+			"command"		"vocalize DLC1_C6M3_SafeRoomConvo01c"
+			"text"		"Crush"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo21b"
+			"text"		"Movies"
+		}
+		"South"
+		{
+			"command"		"vocalize C3M2SafeRoomb3"
+			"text"		"Point"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize DLC1_C6M2_SafeRoomConvo19e"
+			"text"		"Jogging"
+		}
+		"West"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingk3"
+			"text"		"Gross"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize C6M1Intro_23b"
+			"text"		"Password"
+		}
+	}
+	//--------------------------------------------------------------
+	"E5,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize EllisStoryReac01"
+			"text"		"Okay"
+		}
+		"North"
+		{
+			"command"		"vocalize C1M2SafeRoomc1"
+			"text"		"Savannah"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize Player.CoverMeC1R"
+			"text"		"I see"
+		}
+		"East"
+		{
+			"command"		"vocalize WorldC6M2_OnTourWalk102b"
+			"text"		"Picking"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C6M1Intro_13f"
+			"text"		"Ashamed"
+		}
+		"South"
+		{
+			"command"		"vocalize WorldIntroC31c1"
+			"text"		"Action man"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize _c1m4startelevator3"
+			"text"		"Generous"
+		}
+		"West"
+		{
+			"command"		"vocalize C6M1Intro_13c"
+			"text"		"Angel"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize C6M1Intro_24e"
+			"text"		"Gotcha"
+		}
+	}
+	//--------------------------------------------------------------
+	"E6,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize _C1M1_ElevatorHello03a"
+			"text"		"El"
+		}
+		"North"
+		{
+			"command"		"vocalize WorldIntroC31d2"
+			"text"		"Soft crash"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize _C2M2_Slide01"
+			"text"		"No rush"
+		}
+		"East"
+		{
+			"command"		"vocalize WorldC502Horse3"
+			"text"		"Horses"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize RemWorldC6M1_WeddingWarn02"
+			"text"		"Ain't seen"
+		}
+		"South"
+		{
+			"command"		"vocalize WeddingWitchDead04"
+			"text"		"Uncomfortable"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize WorldSignPhotography2"
+			"text"		"Picture"
+		}
+		"West"
+		{
+			"command"		"vocalize C5M3Bodies02"
+			"text"		"People"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize WorldC502BusStory2b"
+			"text"		"Graceland"
+		}
+	}
+	//--------------------------------------------------------------
+	"E7,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize DLC1_C6M3_SafeRoomConvo07c"
+			"text"		"Gravy"
+		}
+		"North"
+		{
+			"command"		"vocalize DLC1_C6M3_SafeRoomConvo08c"
+			"text"		"Dead man"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize c1m4escape"
+			"text"		"Escape"
+		}
+		"East"
+		{
+			"command"		"vocalize DLC1_C6M3_SafeRoomConvo03c"
+			"text"		"Turd"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingE02"
+			"text"		"Farmers"
+		}
+		"South"
+		{
+			"command"		"vocalize C2M3SafeIntro006"
+			"text"		"Make out"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingG02"
+			"text"		"Biblical"
+		}
+		"West"
+		{
+			"command"		"vocalize DLC1_C6M3_SafeRoomConvo01a"
+			"text"		"Kissing"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize WorldC3M1FerryCrossingB01"
+			"text"		"Badass"
+		}
+	}
+	//--------------------------------------------------------------
+	"E8,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize iMT_EllisStories"
+			"text"		"Story"
+		}
+		"North"
+		{
+			"command"		"vocalize iMT_Singing"
+			"text"		"Singing"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize iMT_AllAboard"
+			"text"		"Aboard"
+		}
+		"East"
+		{
+			"command"		"vocalize iMT_SayingZoey"
+			"text"		"Zoey"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize iMT_Marriage"
+			"text"		"Marriage"
+		}
+		"South"
+		{
+			"command"		"vocalize iMT_TeamFortress2"
+			"text"		"Team Fortress 2"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize iMT_Tattoos"
+			"text"		"Tattoos"
+		}
+		"West"
+		{
+			"command"		"vocalize iMT_Candy"
+			"text"		"Candy"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize iMT_CaCaw"
+			"text"		"Ca caw"
+		}
+	}
+	//--------------------------------------------------------------
+	"Characters"
+	{
+		"Center"
+		{
+			"command"		"+mouse_menu xuanzeyuyan"
+			"text"		"Choose"
+		}
+		"North"
+		{
+			"command"		"alias +ch1 +mouse_menu Z1; alias +ch2 +mouse_menu Z2; alias +ch3 +mouse_menu Z3; alias +ch4 +mouse_menu Z4; alias +ch5 +mouse_menu Z5; alias +ch6 +mouse_menu Z6; alias +ch7 +mouse_menu Z7; alias +ch8 +mouse_menu Z8"
+			"text"		"Zoey"
+		}
+		"NorthEast"
+		{
+			"command"		"alias +ch1 +mouse_menu E1; alias +ch2 +mouse_menu E2; alias +ch3 +mouse_menu E3; alias +ch4 +mouse_menu E4; alias +ch5 +mouse_menu E5; alias +ch6 +mouse_menu E6; alias +ch7 +mouse_menu E7; alias +ch8 +mouse_menu E8"
+			"text"		"Ellis"
+		}
+		"East"
+		{
+			"command"		"alias +ch1 +mouse_menu C1; alias +ch2 +mouse_menu C2; alias +ch3 +mouse_menu C3; alias +ch4 +mouse_menu C4; alias +ch5 +mouse_menu C5; alias +ch6 +mouse_menu C6; alias +ch7 +mouse_menu C7; alias +ch8 +mouse_menu C8"
+			"text"		"Coach"
+		}
+		"SouthEast"
+		{
+			"command"		"alias +ch1 +mouse_menu N1; alias +ch2 +mouse_menu N2; alias +ch3 +mouse_menu N3; alias +ch4 +mouse_menu N4; alias +ch5 +mouse_menu N5; alias +ch6 +mouse_menu N6; alias +ch7 +mouse_menu N7; alias +ch8 +mouse_menu N8"
+			"text"		"Nick"
+		}
+		"South"
+		{
+			"command"		"alias +ch1 +mouse_menu R1; alias +ch2 +mouse_menu R2; alias +ch3 +mouse_menu R3; alias +ch4 +mouse_menu R4; alias +ch5 +mouse_menu R5; alias +ch6 +mouse_menu R6; alias +ch7 +mouse_menu R7; alias +ch8 +mouse_menu R8"
+			"text"		"Rochelle"
+		}
+		"SouthWest"
+		{
+			"command"		"alias +ch1 +mouse_menu B1; alias +ch2 +mouse_menu B2; alias +ch3 +mouse_menu B3; alias +ch4 +mouse_menu B4; alias +ch5 +mouse_menu B5; alias +ch6 +mouse_menu B6; alias +ch7 +mouse_menu B7; alias +ch8 +mouse_menu B8"
+			"text"		"Bill"
+		}
+		"West"
+		{
+			"command"		"alias +ch1 +mouse_menu L1; alias +ch2 +mouse_menu L2; alias +ch3 +mouse_menu L3; alias +ch4 +mouse_menu L4; alias +ch5 +mouse_menu L5; alias +ch6 +mouse_menu L6; alias +ch7 +mouse_menu L7; alias +ch8 +mouse_menu L8"
+			"text"		"Louis"
+		}
+		"NorthWest"
+		{
+			"command"		"alias +ch1 +mouse_menu F1; alias +ch2 +mouse_menu F2; alias +ch3 +mouse_menu F3; alias +ch4 +mouse_menu F4; alias +ch5 +mouse_menu F5; alias +ch6 +mouse_menu F6; alias +ch7 +mouse_menu F7; alias +ch8 +mouse_menu F8"
+			"text"		"Francis"
+		}
+	}
+	//--------------------------------------------------------------
+	"Characters,Survivor,Dead"
+	{
+		"Center"
+		{
+			"command"		"-mouse_menu"
+			"text"		""
+		}
+		"North"
+		{
+			"command"		"alias +ch1 +mouse_menu Z1; alias +ch2 +mouse_menu Z2; alias +ch3 +mouse_menu Z3; alias +ch4 +mouse_menu Z4; alias +ch5 +mouse_menu Z5; alias +ch6 +mouse_menu Z6; alias +ch7 +mouse_menu Z7; alias +ch8 +mouse_menu Z8"
+			"text"		"Zoey"
+		}
+		"NorthEast"
+		{
+			"command"		"alias +ch1 +mouse_menu E1; alias +ch2 +mouse_menu E2; alias +ch3 +mouse_menu E3; alias +ch4 +mouse_menu E4; alias +ch5 +mouse_menu E5; alias +ch6 +mouse_menu E6; alias +ch7 +mouse_menu E7; alias +ch8 +mouse_menu E8"
+			"text"		"Ellis"
+		}
+		"East"
+		{
+			"command"		"alias +ch1 +mouse_menu C1; alias +ch2 +mouse_menu C2; alias +ch3 +mouse_menu C3; alias +ch4 +mouse_menu C4; alias +ch5 +mouse_menu C5; alias +ch6 +mouse_menu C6; alias +ch7 +mouse_menu C7; alias +ch8 +mouse_menu C8"
+			"text"		"Coach"
+		}
+		"SouthEast"
+		{
+			"command"		"alias +ch1 +mouse_menu N1; alias +ch2 +mouse_menu N2; alias +ch3 +mouse_menu N3; alias +ch4 +mouse_menu N4; alias +ch5 +mouse_menu N5; alias +ch6 +mouse_menu N6; alias +ch7 +mouse_menu N7; alias +ch8 +mouse_menu N8"
+			"text"		"Nick"
+		}
+		"South"
+		{
+			"command"		"alias +ch1 +mouse_menu R1; alias +ch2 +mouse_menu R2; alias +ch3 +mouse_menu R3; alias +ch4 +mouse_menu R4; alias +ch5 +mouse_menu R5; alias +ch6 +mouse_menu R6; alias +ch7 +mouse_menu R7; alias +ch8 +mouse_menu R8"
+			"text"		"Rochelle"
+		}
+		"SouthWest"
+		{
+			"command"		"alias +ch1 +mouse_menu B1; alias +ch2 +mouse_menu B2; alias +ch3 +mouse_menu B3; alias +ch4 +mouse_menu B4; alias +ch5 +mouse_menu B5; alias +ch6 +mouse_menu B6; alias +ch7 +mouse_menu B7; alias +ch8 +mouse_menu B8"
+			"text"		"Bill"
+		}
+		"West"
+		{
+			"command"		"alias +ch1 +mouse_menu L1; alias +ch2 +mouse_menu L2; alias +ch3 +mouse_menu L3; alias +ch4 +mouse_menu L4; alias +ch5 +mouse_menu L5; alias +ch6 +mouse_menu L6; alias +ch7 +mouse_menu L7; alias +ch8 +mouse_menu L8"
+			"text"		"Louis"
+		}
+		"NorthWest"
+		{
+			"command"		"alias +ch1 +mouse_menu F1; alias +ch2 +mouse_menu F2; alias +ch3 +mouse_menu F3; alias +ch4 +mouse_menu F4; alias +ch5 +mouse_menu F5; alias +ch6 +mouse_menu F6; alias +ch7 +mouse_menu F7; alias +ch8 +mouse_menu F8"
+			"text"		"Francis"
+		}
+	}
+	//--------------------------------------------------------------
+	"Characters,Spectator"
+	{
+		"Center"
+		{
+			"command"		"-mouse_menu"
+			"text"		""
+		}
+		"North"
+		{
+			"command"		"alias +ch1 +mouse_menu Z1; alias +ch2 +mouse_menu Z2; alias +ch3 +mouse_menu Z3; alias +ch4 +mouse_menu Z4; alias +ch5 +mouse_menu Z5; alias +ch6 +mouse_menu Z6; alias +ch7 +mouse_menu Z7; alias +ch8 +mouse_menu Z8; jointeam 2 zoey; radialmenu none"
+			"text"		"Zoey"
+		}
+		"NorthEast"
+		{
+			"command"		"alias +ch1 +mouse_menu E1; alias +ch2 +mouse_menu E2; alias +ch3 +mouse_menu E3; alias +ch4 +mouse_menu E4; alias +ch5 +mouse_menu E5; alias +ch6 +mouse_menu E6; alias +ch7 +mouse_menu E7; alias +ch8 +mouse_menu E8; jointeam 2 ellis; radialmenu none"
+			"text"		"Ellis"
+		}
+		"East"
+		{
+			"command"		"alias +ch1 +mouse_menu C1; alias +ch2 +mouse_menu C2; alias +ch3 +mouse_menu C3; alias +ch4 +mouse_menu C4; alias +ch5 +mouse_menu C5; alias +ch6 +mouse_menu C6; alias +ch7 +mouse_menu C7; alias +ch8 +mouse_menu C8; jointeam 2 coach; radialmenu none"
+			"text"		"Coach"
+		}
+		"SouthEast"
+		{
+			"command"		"alias +ch1 +mouse_menu N1; alias +ch2 +mouse_menu N2; alias +ch3 +mouse_menu N3; alias +ch4 +mouse_menu N4; alias +ch5 +mouse_menu N5; alias +ch6 +mouse_menu N6; alias +ch7 +mouse_menu N7; alias +ch8 +mouse_menu N8; jointeam 2 nick; radialmenu none"
+			"text"		"Nick"
+		}
+		"South"
+		{
+			"command"		"alias +ch1 +mouse_menu R1; alias +ch2 +mouse_menu R2; alias +ch3 +mouse_menu R3; alias +ch4 +mouse_menu R4; alias +ch5 +mouse_menu R5; alias +ch6 +mouse_menu R6; alias +ch7 +mouse_menu R7; alias +ch8 +mouse_menu R8; jointeam 2 rochelle; radialmenu none"
+			"text"		"Rochelle"
+		}
+		"SouthWest"
+		{
+			"command"		"alias +ch1 +mouse_menu B1; alias +ch2 +mouse_menu B2; alias +ch3 +mouse_menu B3; alias +ch4 +mouse_menu B4; alias +ch5 +mouse_menu B5; alias +ch6 +mouse_menu B6; alias +ch7 +mouse_menu B7; alias +ch8 +mouse_menu B8; jointeam 2 bill; radialmenu none"
+			"text"		"Bill"
+		}
+		"West"
+		{
+			"command"		"alias +ch1 +mouse_menu L1; alias +ch2 +mouse_menu L2; alias +ch3 +mouse_menu L3; alias +ch4 +mouse_menu L4; alias +ch5 +mouse_menu L5; alias +ch6 +mouse_menu L6; alias +ch7 +mouse_menu L7; alias +ch8 +mouse_menu L8; jointeam 2 louis; radialmenu none"
+			"text"		"Louis"
+		}
+		"NorthWest"
+		{
+			"command"		"alias +ch1 +mouse_menu F1; alias +ch2 +mouse_menu F2; alias +ch3 +mouse_menu F3; alias +ch4 +mouse_menu F4; alias +ch5 +mouse_menu F5; alias +ch6 +mouse_menu F6; alias +ch7 +mouse_menu F7; alias +ch8 +mouse_menu F8; jointeam 2 francis; radialmenu none"
+			"text"		"Francis"
+		}
+	}
+	//--------------------------------------------------------------
+	"Tank,Survivor"
+	{
+		"Center"
+		{
+			"command"		"say_team Tank Climbing!( ＿ ＿)ノ｜;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank Climbing"
+		}
+		"North"
+		{
+			"command"		"say_team Tank above!ε≡٩(๑>▽<)۶;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank above!"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Double Tanks incoming! ( ´_ゝ`);vocalize PlayerAlsoWarnTank"
+			"text"		"2TANK"
+		}
+		"East"
+		{
+			"command"		"say_team Tank right!╮/(＞▽<)╭;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank right"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Tank Incoming!;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank coming"
+		}
+		"South"
+		{
+			"command"		"say_team Tank behind─=≡Σ((( つ•̀ω•́)=c＜一ω<)) ;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank behind"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team Tank saferoom!ΩДΩ;vocalize PlayerAlsoWarnTank"
+			"text"		"tank saferoom!"
+		}
+		"West"
+		{
+			"command"		"say_team Tank left!( *︾▽︾);vocalize PlayerAlsoWarnTank"
+			"text"		"Tank left!"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Tank quick left!۶(๑｜ヮ｜๑);vocalize PlayerAlsoWarnTank"
+			"text"		"Tank quick left!"
+		}
+	}
+	//--------------------------------------------------------------
+	"Tank*,Survivor"
+	{
+		"Center"
+		{
+			"command"		"say_team 坦克在爬楼梯!( ＿ ＿)ノ｜;vocalize PlayerAlsoWarnTank"
+			"text"		"爬楼梯"
+		}
+		"North"
+		{
+			"command"		"say_team 坦克在上面!ε≡٩(๑>▽<)۶;vocalize PlayerAlsoWarnTank"
+			"text"		"上面!"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team 两只坦克过来了! ( ´_ゝ`);vocalize PlayerAlsoWarnTank"
+			"text"		"2只"
+		}
+		"East"
+		{
+			"command"		"say_team 坦克在右边!╮/(＞▽<)人(>▽＜)╭;vocalize PlayerAlsoWarnTank"
+			"text"		"右边"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team 前面有坦克!(∩´﹏`∩);vocalize PlayerAlsoWarnTank"
+			"text"		"坦克在前面"
+		}
+		"South"
+		{
+			"command"		"say_team 坦克在后面─=≡Σ((( つ•̀ω•́)=c＜一ω<)) ;vocalize PlayerAlsoWarnTank"
+			"text"		"坦克在后面"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team 坦克在安全室!ΩДΩ;vocalize PlayerAlsoWarnTank"
+			"text"		"安全室!"
+		}
+		"West"
+		{
+			"command"		"say_team 坦克在左边!( *︾▽︾);vocalize PlayerAlsoWarnTank"
+			"text"		"左边!"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team 坦克在左边复活！!۶(๑｜ヮ｜๑);vocalize PlayerAlsoWarnTank"
+			"text"		"左边复活!"
+		}
+	}
+	//--------------------------------------------------------------
+	"Tank**"
+	{
+		"Center"
+		{
+			"command"		"say_team Tank!!!!Tank!!!!Tank!!!!;"
+			"text"		"Tank Tank Tank"
+		}
+		"North"
+		{
+			"command"		"say_team Shoot the Rock pls,Shoot the rock!;"
+			"text"		"Shoot rock!"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Who want to play tank?( ´_ゝ`);"
+			"text"		"Who want tank"
+		}
+		"East"
+		{
+			"command"		"say_team Tank spawn front!Back!;"
+			"text"		"Tank spawn"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Tank Incoming!!!;"
+			"text"		"Tank coming"
+		}
+		"South"
+		{
+			"command"		"say_team Shoot Tank!Shoot Tank!;"
+			"text"		"Shoot tank"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team !cur;"
+			"text"		"!cur"
+		}
+		"West"
+		{
+			"command"		"say_team Watch out the car!;"
+			"text"		"CAR!"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team !tank;"
+			"text"		"!tank"
+		}
+	}
+	//--------------------------------------------------------------
+	"Here,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"say Pill here! (๑´ڡ`๑);vocalize SmartLook"
+			"text"		"Pill"
+		}
+		"North"
+		{
+			"command"		"say pipe bomb here!(๑´ڡ`๑);vocalize SmartLook"
+			"text"		"Pipe bomb"
+		}
+		"NorthEast"
+		{
+			"command"		"say boomer bile here(๑´ڡ`๑);vocalize SmartLook"
+			"text"		"boomer bile"
+		}
+		"East"
+		{
+			"command"		"say adrenaline here(๑´ڡ`๑);vocalize SmartLook"
+			"text"		"adrenaline"
+		}
+		"SouthEast"
+		{
+			"command"		"say molotov here(๑´ڡ`๑);vocalize SmartLook"
+			"text"		"molotov"
+		}
+		"South"
+		{
+			"command"		"say kit here!(๑´ڡ`๑);vocalize SmartLook"
+			"text"		"kit"
+		}
+		"SouthWest"
+		{
+			"command"		"say leaser here(๑´ڡ`๑);vocalize SmartLook"
+			"text"		"Leaser"
+		}
+		"West"
+		{
+			"command"		"say Alarm car!(๑´ڡ`๑);vocalize SmartLook"
+			"text"		"Alarm car"
+		}
+		"NorthWest"
+		{
+			"command"		"say defibrillator here!(๑´ڡ`๑);vocalize SmartLook"
+			"text"		"defib"
+		}
+	}
+	//--------------------------------------------------------------
+	"allvoice"
+	{
+		"Center"
+		{
+			"command"		""
+			"text"		""
+		}
+		"North"
+		{
+			"command"		"+ch1; alias -ch1 -mouse_menu"
+			"text"		"1"
+		}
+		"NorthEast"
+		{
+			"command"		"+ch2; alias -ch2 -mouse_menu"
+			"text"		"2"
+		}
+		"East"
+		{
+			"command"		"+ch3; alias -ch3 -mouse_menu"
+			"text"		"3"
+		}
+		"SouthEast"
+		{
+			"command"		"+ch4; alias -ch4 -mouse_menu"
+			"text"		"4"
+		}
+		"South"
+		{
+			"command"		"+ch5; alias -ch5 -mouse_menu"
+			"text"		"5"
+		}
+		"SouthWest"
+		{
+			"command"		"+ch6; alias -ch6 -mouse_menu"
+			"text"		"6"
+		}
+		"West"
+		{
+			"command"		"+ch7; alias -ch7 -mouse_menu"
+			"text"		"7"
+		}
+		"NorthWest"
+		{
+			"command"		"+ch8; alias -ch8 -mouse_menu"
+			"text"		"8"
+		}
+	}
+	//--------------------------------------------------------------
+	"daily"
+	{
+		"Center"
+		{
+			"command"		"say_team I still love you(●'ڡ'●)ノ♥;"
+			"text"		"Love you"
+		}
+		"North"
+		{
+			"command"		"say_team Thank you very much!(●'ڡ'●)ノ♥;vocalize C6M1Intro_10e"
+			"text"		"Ty very much"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team How old are you?(๑＞ڡ＜)☆;"
+			"text"		"Ask age"
+		}
+		"East"
+		{
+			"command"		"say_team what are you doing!(/= _ =)/~┴┴;"
+			"text"		"Ask doing"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Fuck you ;"
+			"text"		"Fk you"
+		}
+		"South"
+		{
+			"command"		"say_team wait me a second, pls!_(:з」∠)_;"
+			"text"		"wait me,pls"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team wocaonima;"
+			"text"		"Caonima"
+		}
+		"West"
+		{
+			"command"		"say_team No problem,Its ok( Φ ω Φ );"
+			"text"		"Np"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team We are a good team!!!!(゜- ゜)つロ;"
+			"text"		"Good team"
+		}
+	}
+	//--------------------------------------------------------------
+	"daily*"
+	{
+		"Center"
+		{
+			"command"		"say_team 没关系(●'ڡ'●)ノ♥;"
+			"text"		"没关系"
+		}
+		"North"
+		{
+			"command"		"say_team 非常感谢!(●'ڡ'●)ノ♥;vocalize C6M1Intro_10e"
+			"text"		"非常感谢"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team 你把大伙整乐了(๑＞ڡ＜)☆;"
+			"text"		"逗乐"
+		}
+		"East"
+		{
+			"command"		"say_team 你tm到底在干吗！？(/= _ =)/~┴┴;"
+			"text"		"干吗"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team 我现在只想弄死你;"
+			"text"		"弄死"
+		}
+		"South"
+		{
+			"command"		"say_team 等我一下，就一下!_(:з」∠)_;"
+			"text"		"等一下"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team 为什么每次都是我挨打(´இωஇ｀);"
+			"text"		"挨打"
+		}
+		"West"
+		{
+			"command"		"say_team 没事( Φ ω Φ );"
+			"text"		"没事"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team 通关了!!!!(゜- ゜)つロ;"
+			"text"		"通关"
+		}
+	}
+	//--------------------------------------------------------------
+	"admin"
+	{
+		"Center"
+		{
+			"command"		"sm_find defib;sm_find medkit;sm_find pills;sm_find adrenaline;sm_find molotov;sm_find pipe;sm_find bile;sm_find gascan;"
+			"text"		"<Count>"
+		}
+		"North"
+		{
+			"command"		"sm_find medkit spawn;sm_find defib spawn;"
+			"text"		"Medkits+Defibs"
+		}
+		"NorthEast"
+		{
+			"command"		"sm_find molotov spawn;"
+			"text"		"Molotovs"
+		}
+		"East"
+		{
+			"command"		"sm_find pipe spawn;"
+			"text"		"Pipe Bombs"
+		}
+		"SouthEast"
+		{
+			"command"		"sm_find fireaxe spawn;"
+			"text"		"Axe"
+		}
+		"South"
+		{
+			"command"		"sm_find adrenaline spawn;sm_find pills spawn;"
+			"text"		"Pills+Adrenaline"
+		}
+		"SouthWest"
+		{
+			"command"		"sm_find bile spawn;"
+			"text"		"Bile Jars"
+		}
+		"West"
+		{
+			"command"		"sm_find gascan spawn;sm_find fireworks spawn;sm_find propane spawn;"
+			"text"		"Gascans etc"
+		}
+		"NorthWest"
+		{
+			"command"		"sm_find incendiary_ammo spawn;sm_find explosive_ammo spawn;"
+			"text"		"Special Ammo"
+		}
+	}
+	//--------------------------------------------------------------
+	"zhunxing"
+	{
+		"Center"
+		{
+			"command"		"cl_crosshair_red 138;cl_crosshair_green 43;cl_crosshair_blue 226;"
+			"text"		"Violet"
+		}
+		"North"
+		{
+			"command"		"cl_crosshair_red 65;cl_crosshair_green 105;cl_crosshair_blue 225;"
+			"text"		"Blue"
+		}
+		"NorthEast"
+		{
+			"command"		"cl_crosshair_red 64;cl_crosshair_green 224;cl_crosshair_blue 208;"
+			"text"		"Cyan green"
+		}
+		"East"
+		{
+			"command"		"cl_crosshair_red 0;cl_crosshair_green 0;cl_crosshair_blue 0;"
+			"text"		"Black"
+		}
+		"SouthEast"
+		{
+			"command"		"cl_crosshair_red 255;cl_crosshair_green 255;cl_crosshair_blue 255;"
+			"text"		"White"
+		}
+		"South"
+		{
+			"command"		"cl_crosshair_red 255;cl_crosshair_green 97;cl_crosshair_blue 0;"
+			"text"		"Orangeღ"
+		}
+		"SouthWest"
+		{
+			"command"		"cl_crosshair_red 210;cl_crosshair_green 105;cl_crosshair_blue 30;"
+			"text"		"Chocolate!"
+		}
+		"West"
+		{
+			"command"		"cl_crosshair_red 135;cl_crosshair_green 38;cl_crosshair_blue 87;"
+			"text"		"Strawberry"
+		}
+		"NorthWest"
+		{
+			"command"		"cl_crosshair_red 218;cl_crosshair_green 112;cl_crosshair_blue 214;"
+			"text"		"Lavender"
+		}
+	}
+	//--------------------------------------------------------------
+	"daily1"
+	{
+		"Center"
+		{
+			"command"		"say_team My bad(/≧▽≦)/;"
+			"text"		"Mb"
+		}
+		"North"
+		{
+			"command"		"say_team What happened?( • 3•)y▂ξ;"
+			"text"		"what happened"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Bad ping( ～'ω')～;"
+			"text"		"Bad ping"
+		}
+		"East"
+		{
+			"command"		"say_team You?(╬☉д⊙);"
+			"text"		"You?"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Are you sure?( • ̀ω•́ );"
+			"text"		"Sure?"
+		}
+		"South"
+		{
+			"command"		"say_team Fuck off,(#‵)3′)▂▂▂▃▄▅～～～;"
+			"text"		"Fuck off"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team ╭∩╮( ͡ ͜ʖ ͡)╭∩╮;"
+			"text"		"Fool"
+		}
+		"West"
+		{
+			"command"		"say_team Don't waste my time(`へ´≠);"
+			"text"		"Waste"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team 傻————逼！(╬▼д▼)▄︻┻┳═一;"
+			"text"		"shabi"
+		}
+	}
+	//--------------------------------------------------------------
+	"zzz"
+	{
+		"Center"
+		{
+			"command"		"say_team Stay here( ºωº );"
+			"text"		"Stay"
+		}
+		"North"
+		{
+			"command"		"say_team ?;"
+			"text"		"?"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team I'm not ready... to die...♡o(╥﹏╥)o ♥♡;"
+			"text"		"Ready die"
+		}
+		"East"
+		{
+			"command"		"say_team Chocolate!( “ω”)っ■;"
+			"text"		"Chocolate"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team We are the king of the world!!!(=^-ω-^=);"
+			"text"		"King"
+		}
+		"South"
+		{
+			"command"		"say_team Do you like me?ฅ( ̳• ω • ̳)ฅ♥♡;"
+			"text"		"Like me"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team Calm down,pls（｀へ´）;"
+			"text"		"Calm down"
+		}
+		"West"
+		{
+			"command"		"say_team Can you disappear in front of me right away?ヽ(｀⌒´メ)ノ;"
+			"text"		"Hate"
+		}
+		"NorthWest"
+		{
+			"command"		"+mouse_menu zz"
+			"text"		"Call other man"
+		}
+	}
+	//--------------------------------------------------------------
+	"zz"
+	{
+		"Center"
+		{
+			"command"		"say Fuck;wait 2;say you;vocalize PlayerAlsoWarnMe"
+			"text"		"><"
+		}
+		"North"
+		{
+			"command"		"say Nick!;"
+			"text"		"Nick"
+		}
+		"NorthEast"
+		{
+			"command"		"say Bill!;"
+			"text"		"Bill"
+		}
+		"East"
+		{
+			"command"		"say Ellis!;"
+			"text"		"Ellis"
+		}
+		"SouthEast"
+		{
+			"command"		"say Louis!;"
+			"text"		"louis"
+		}
+		"South"
+		{
+			"command"		"say Rochelle!;"
+			"text"		"Rochelle"
+		}
+		"SouthWest"
+		{
+			"command"		"say Francis!;"
+			"text"		"Francis"
+		}
+		"West"
+		{
+			"command"		"say Zoey!;"
+			"text"		"zoey"
+		}
+		"NorthWest"
+		{
+			"command"		"say Coach!;"
+			"text"		"Coach"
+		}
+	}
+	//--------------------------------------------------------------
+	"Here"
+	{
+		"Center"
+		{
+			"command"		"say_team Pill here!;vocalize SmartLook"
+			"text"		"Pill"
+		}
+		"North"
+		{
+			"command"		"say_team pipe bomb here!;vocalize SmartLook"
+			"text"		"Pipe bomb"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team boomer bile here!;vocalize SmartLook"
+			"text"		"boomer bile"
+		}
+		"East"
+		{
+			"command"		"say_team adrenaline here!;vocalize SmartLook"
+			"text"		"adrenaline"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team molotov here!;vocalize SmartLook"
+			"text"		"molotov"
+		}
+		"South"
+		{
+			"command"		"say_team kit here!;vocalize SmartLook"
+			"text"		"kit"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team leaser here!;vocalize SmartLook"
+			"text"		"Leaser"
+		}
+		"West"
+		{
+			"command"		"say_team Alarm car!;vocalize SmartLook"
+			"text"		"Alarm car"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team defibrillator here!;vocalize SmartLook"
+			"text"		"defib"
+		}
+	}
+	//--------------------------------------------------------------
+	"mis1"
+	{
+		"Center"
+		{
+			"command"		"Vocalize PlayerDeath"
+			"text"		"scream"
+		}
+		"North"
+		{
+			"command"		"say_team Heal yourself!(๑•́ ₃•̀๑);vocalize iMT_PlayerSuggestHealth"
+			"text"		"Heal yourself"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team What a near thing it was(；′⌒`);vocalize iMT_PlayerTransition"
+			"text"		"Close one"
+		}
+		"East"
+		{
+			"command"		"say_team A zoobies follow youᕕ( ᐛ )ᕗ;vocalize iMT_OtherPlayerWasPounced"
+			"text"		"A zoobies follow you"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Nice!(•̀ᴗ•́)و ̑̑;vocalize iMT_PlayerNiceShot"
+			"text"		"Nice"
+		}
+		"South"
+		{
+			"command"		"say_team Back up!(๑ŐдŐ)b;vocalize PlayerBackUp"
+			"text"		"Back up!"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team They're coming(/≥▽≤)/~┴┴;vocalize PlayerIncoming"
+			"text"		"Here They Come"
+		}
+		"West"
+		{
+			"command"		"say_team I cant see(๑>m<๑) ;Vocalize PlayerVomitInFace"
+			"text"		"Cant see"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Charger got me!!(▼ _ ▼) ;Vocalize ChargerPound"
+			"text"		"Charged"
+		}
+	}
+	//--------------------------------------------------------------
+	"admin1"
+	{
+		"Center"
+		{
+			"command"		"sm_find defib;sm_find medkit;sm_find pills;sm_find adrenaline;sm_find molotov;sm_find pipe;sm_find bile;sm_find gascan;"
+			"text"		"<Count>"
+		}
+		"North"
+		{
+			"command"		"sm_find medkit spawn;sm_find defib spawn;"
+			"text"		"Medkits+Defibs"
+		}
+		"NorthEast"
+		{
+			"command"		"sm_find molotov spawn;"
+			"text"		"Molotovs"
+		}
+		"East"
+		{
+			"command"		"sm_find pipe spawn;"
+			"text"		"Pipe Bombs"
+		}
+		"SouthEast"
+		{
+			"command"		"sm_find fireaxe spawn;"
+			"text"		"Axe"
+		}
+		"South"
+		{
+			"command"		"sm_find adrenaline spawn;sm_find pills spawn;"
+			"text"		"Pills+Adrenaline"
+		}
+		"SouthWest"
+		{
+			"command"		"sm_find bile spawn;"
+			"text"		"Bile Jars"
+		}
+		"West"
+		{
+			"command"		"sm_find gascan spawn;"
+			"text"		"Gascans etc"
+		}
+		"NorthWest"
+		{
+			"command"		"sm_find incendiary_ammo spawn;sm_find explosive_ammo spawn;"
+			"text"		"Special Ammo"
+		}
+	}
+	//--------------------------------------------------------------
+	"xuanzeyuyan"
+	{
+		"Center"
+		{
+			"command"		"go_away_from_keyboard; radialmenu none"
+			"text"		"IDLE"
+		}
+		"North"
+		{
+			"command"		"+mouse_menu admin"
+			"text"		"Cheat menu"
+		}
+		"NorthEast"
+		{
+			"command"		"alias +yuyan1 +mouse_menu orders***;alias +yuyan2 +mouse_menu QA***;alias +yuyan3 +mouse_menu Reactions***;alias +yuyan4 +mouse_menu Enemies***;"
+			"text"		"Remove"
+		}
+		"East"
+		{
+			"command"		"alias +yuyan1 +mouse_menu orders*;alias +yuyan2 +mouse_menu QA*;alias +yuyan3 +mouse_menu Reactions*;alias +yuyan4 +mouse_menu Enemies*;alias +yuyan5 +mouse_menu Misc*;alias +yuyan6 +mouse_menu Misc2*;alias +yuyan7 +mouse_menu Misc3*"
+			"text"		"中文"
+		}
+		"SouthEast"
+		{
+			"command"		"alias +zhongwen1 +mouse_menu qa4*;alias +zhongwen2 +mouse_menu daily*;alias +zhongwen3 +mouse_menu Misc6*;"
+			"text"		"中文②"
+		}
+		"South"
+		{
+			"command"		"+mouse_menu zhunxing"
+			"text"		"Change colour"
+		}
+		"SouthWest"
+		{
+			"command"		"alias +zhongwen1 +mouse_menu qa4;alias +zhongwen2 +mouse_menu daily;alias +zhongwen3 +mouse_menu Misc6"
+			"text"		"English2"
+		}
+		"West"
+		{
+			"command"		"alias +yuyan1 +mouse_menu orders;alias +yuyan2 +mouse_menu QA;alias +yuyan3 +mouse_menu Reactions;alias +yuyan4 +mouse_menu Enemies;alias +yuyan5 +mouse_menu Misc;alias +yuyan6 +mouse_menu Misc2;alias +yuyan7 +mouse_menu Misc3;"
+			"text"		"English"
+		}
+		"NorthWest"
+		{
+			"command"		"alias +yuyan1 +mouse_menu orders**;alias +yuyan2 +mouse_menu QA**;alias +yuyan3 +mouse_menu Reactions**;alias +yuyan4 +mouse_menu Enemies**;"
+			"text"		"For Versus"
+		}
+	}
+	//--------------------------------------------------------------
+	"gongju"
+	{
+		"Center"
+		{
+			"command"		"thirdpersonshoulder;"
+			"text"		"TPS/FPS"
+		}
+		"North"
+		{
+			"command"		"say !hp;"
+			"text"		"health"
+		}
+		"NorthEast"
+		{
+			"command"		"toggle_duck;"
+			"text"		"Toggle crouch"
+		}
+		"East"
+		{
+			"command"		"execa"
+			"text"		"Restart autoexec"
+		}
+		"SouthEast"
+		{
+			"command"		"toggle god;"
+			"text"		"Toggle god [x]"
+		}
+		"South"
+		{
+			"command"		"+mouse_menu lerp"
+			"text"		"lerp"
+		}
+		"SouthWest"
+		{
+			"command"		"say !nc;"
+			"text"		"Noclip [x]"
+		}
+		"West"
+		{
+			"command"		"+mouse_menu shoubichangdu"
+			"text"		"Arm length"
+		}
+		"NorthWest"
+		{
+			"command"		"toggle sv_cheats;"
+			"text"		"Toggle sv_cheats [x]"
+		}
+	}
+	//--------------------------------------------------------------
+	"shoubichangdu"
+	{
+		"Center"
+		{
+			"command"		"cl_viewmodelfovsurvivor 65; "
+			"text"		"65"
+		}
+		"North"
+		{
+			"command"		"cl_viewmodelfovsurvivor 70; "
+			"text"		"70"
+		}
+		"NorthEast"
+		{
+			"command"		"cl_viewmodelfovsurvivor 75; "
+			"text"		"75"
+		}
+		"East"
+		{
+			"command"		"cl_viewmodelfovsurvivor 80; "
+			"text"		"80"
+		}
+		"SouthEast"
+		{
+			"command"		"cl_viewmodelfovsurvivor 85; "
+			"text"		"85"
+		}
+		"South"
+		{
+			"command"		"cl_viewmodelfovsurvivor 90; "
+			"text"		"90"
+		}
+		"SouthWest"
+		{
+			"command"		"cl_viewmodelfovsurvivor 95; "
+			"text"		"95"
+		}
+		"West"
+		{
+			"command"		"cl_viewmodelfovsurvivor 100; "
+			"text"		"100"
+		}
+		"NorthWest"
+		{
+			"command"		"cl_viewmodelfovsurvivor 110; "
+			"text"		"110"
+		}
+	}
+	//--------------------------------------------------------------
+	"lerp"
+	{
+		"Center"
+		{
+			"command"		"cl_interp_ratio 1;cl_interp 0.05;vocalize PlayerChoke"
+			"text"		"50"
+		}
+		"North"
+		{
+			"command"		"cl_interp_ratio 0;cl_interp 0.04;vocalize PlayerChoke"
+			"text"		"40"
+		}
+		"NorthEast"
+		{
+			"command"		"cl_interp_ratio 0;cl_interp 0.03;vocalize PlayerChoke"
+			"text"		"30"
+		}
+		"East"
+		{
+			"command"		"cl_interp_ratio 0;cl_interp 0.02;vocalize PlayerChoke"
+			"text"		"20"
+		}
+		"SouthEast"
+		{
+			"command"		"cl_interp_ratio 0;cl_interp 0.01;vocalize PlayerChoke"
+			"text"		"10"
+		}
+		"South"
+		{
+			"command"		"cl_interp_ratio 0;cl_interp 0.00;vocalize PlayerChoke"
+			"text"		"0"
+		}
+		"SouthWest"
+		{
+			"command"		"cl_interp_ratio 1;cl_interp 0.06;vocalize PlayerChoke "
+			"text"		"60"
+		}
+		"West"
+		{
+			"command"		"cl_interp_ratio 1;cl_interp 0.07;vocalize PlayerChoke "
+			"text"		"70"
+		}
+		"NorthWest"
+		{
+			"command"		"cl_interp_ratio 0;cl_interp 0.033;vocalize PlayerChoke"
+			"text"		"33"
+		}
+	}
+	//--------------------------------------------------------------
+	"yanwenzi"
+	{
+		"Center"
+		{
+			"command"		"+mouse_menu xiaobenben"
+			"text"		"By YeMaoZi"
+		}
+		"North"
+		{
+			"command"		"+mouse_menu Funny1*"
+			"text"		"1"
+		}
+		"NorthEast"
+		{
+			"command"		"+mouse_menu Funny2*"
+			"text"		"2"
+		}
+		"East"
+		{
+			"command"		"+mouse_menu Funny3*"
+			"text"		"3"
+		}
+		"SouthEast"
+		{
+			"command"		"+mouse_menu Funny4*"
+			"text"		"4"
+		}
+		"South"
+		{
+			"command"		"+mouse_menu Funny5*"
+			"text"		"5"
+		}
+		"SouthWest"
+		{
+			"command"		"+mouse_menu Funny6*"
+			"text"		"6"
+		}
+		"West"
+		{
+			"command"		"+mouse_menu Funny7*"
+			"text"		"7"
+		}
+		"NorthWest"
+		{
+			"command"		"+mouse_menu Funny8*"
+			"text"		"8"
+		}
+	}
+	//--------------------------------------------------------------
+	"xiaobenben,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"say_team 谁吃饼谁撒币;"
+			"text"		"吃饼"
+		}
+		"North"
+		{
+			"command"		"say_team 你的克...还不够细节;"
+			"text"		"吐槽坦克"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team 我太菜了，带不动你。;"
+			"text"		"吐槽实力"
+		}
+		"East"
+		{
+			"command"		"say_team 不知道为什么每次克局都是我丢人;"
+			"text"		"吐槽克局"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team 冲冲冲！！！;"
+			"text"		"冲冲冲"
+		}
+		"South"
+		{
+			"command"		"say_team 你Tm到底在干吗！？;"
+			"text"		"质问"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team 谁吸铁谁撒币;"
+			"text"		"吸铁"
+		}
+		"West"
+		{
+			"command"		"say_team 我可不想窝囊的输,安全门我来啦！;"
+			"text"		"冲!"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team 对不起打扰了!;"
+			"text"		"打扰了"
+		}
+	}
+	//--------------------------------------------------------------
+	"Funny1*"
+	{
+		"Center"
+		{
+			"command"		"say_team ;"
+			"text"		"ヾ(^ω^*)"
+		}
+		"North"
+		{
+			"command"		"say_team ☆(≧ω≦*)ノ;"
+			"text"		"☆(≧ω≦*)ノ"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team (p≧w≦q);"
+			"text"		"(p≧w≦q)"
+		}
+		"East"
+		{
+			"command"		"say_team (〃＞目＜)/;"
+			"text"		"(〃＞目＜)/"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team ヽ(*Ő౪Ő*)/;"
+			"text"		"ヽ(*Ő౪Ő*)/"
+		}
+		"South"
+		{
+			"command"		"say_team (○'ー'○)ノ;"
+			"text"		"(○'ー'○)ノ"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team (*≧▽≦);"
+			"text"		"(*≧▽≦)"
+		}
+		"West"
+		{
+			"command"		"say_team （≧▽≦●）★;"
+			"text"		"（≧▽≦●）★"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team (≧д≦）ノ;"
+			"text"		"(≧д≦）ノ"
+		}
+	}
+	//--------------------------------------------------------------
+	"Funny2*"
+	{
+		"Center"
+		{
+			"command"		"say_team ＼(>ε<)／;"
+			"text"		"＼(>ε<)／"
+		}
+		"North"
+		{
+			"command"		"say_team (TωT)ノ;"
+			"text"		"(TωT)ノ"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team ヽ(≧▽≦*)おじゃまします;"
+			"text"		"ヽ(≧▽≦*)"
+		}
+		"East"
+		{
+			"command"		"say_team （■Д■*）／∥;"
+			"text"		"（■Д■*）／∥"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team 【'ω'*/】参上;"
+			"text"		"【'ω'*/】参上"
+		}
+		"South"
+		{
+			"command"		"say_team （*＾ワ＾*）;"
+			"text"		"（*＾ワ＾*）"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team ヾ(*ΦωΦ);"
+			"text"		"ヾ(*ΦωΦ)"
+		}
+		"West"
+		{
+			"command"		"say_team ｖ(⌒ｏ⌒)ｖ;"
+			"text"		"ｖ(⌒ｏ⌒)ｖ"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team ｄ（＊￣o￣);"
+			"text"		"ｄ（＊￣o￣)"
+		}
+	}
+	//--------------------------------------------------------------
+	"Funny3*"
+	{
+		"Center"
+		{
+			"command"		"say_team （´ω`*）;"
+			"text"		"（´ω`*）"
+		}
+		"North"
+		{
+			"command"		"say_team ｖ（＞ｗ＜＊）ィエイ;"
+			"text"		"ｖ（＞ｗ＜＊）ィエイ"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team (〃＾ｗ＾)ぇ∧∧∧っ;"
+			"text"		"(〃＾ｗ＾)ぇ∧∧∧っ"
+		}
+		"East"
+		{
+			"command"		"say_team ♥（＞ω<)ノ;"
+			"text"		"♥（＞ω<)ノ "
+		}
+		"SouthEast"
+		{
+			"command"		"say_team (´＿｀。)グスン;"
+			"text"		"(´＿｀。)グスン"
+		}
+		"South"
+		{
+			"command"		"say_team (´Ａ｀。)グスン;"
+			"text"		"(´Ａ｀。)グスン"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team o(TヘTo) くぅ;"
+			"text"		"o(TヘTo) くぅ"
+		}
+		"West"
+		{
+			"command"		"say_team (/ω＼*)→… (/ω-＼*);"
+			"text"		"(/ω＼*)→… (/ω-＼*)"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team (　；▽；);"
+			"text"		"(　；▽；)"
+		}
+	}
+	//--------------------------------------------------------------
+	"Funny4*"
+	{
+		"Center"
+		{
+			"command"		"say_team （＞д＜）;"
+			"text"		"（＞д＜）"
+		}
+		"North"
+		{
+			"command"		"say_team ＼( ｀ロ´)／イジメルナ！！;"
+			"text"		"＼( ｀ロ´)／"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team ρ(-ω-、);"
+			"text"		"ρ(-ω-、)"
+		}
+		"East"
+		{
+			"command"		"say_team (*′皿`艸);"
+			"text"		"(*′皿`艸)"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team (ｏ´_｀ｏ);"
+			"text"		"(ｏ´_｀ｏ)"
+		}
+		"South"
+		{
+			"command"		"say_team (* _ω_)...;"
+			"text"		"(* _ω_)..."
+		}
+		"SouthWest"
+		{
+			"command"		"say_team ▄█▀█●;"
+			"text"		"▄█▀█●"
+		}
+		"West"
+		{
+			"command"		"say_team _|￣|○;"
+			"text"		"_|￣|○"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team ( ◢д◣);"
+			"text"		"( ◢д◣)"
+		}
+	}
+	//--------------------------------------------------------------
+	"Funny5*"
+	{
+		"Center"
+		{
+			"command"		"say_team ρ(`O´*);"
+			"text"		"ρ(`O´*)"
+		}
+		"North"
+		{
+			"command"		"say_team (ｏ　＞＜）ｏもぉぉぉ～っ！！;"
+			"text"		"(ｏ　＞＜）ｏ"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team (＞0＜);"
+			"text"		"(＞0＜)"
+		}
+		"East"
+		{
+			"command"		"say_team (*'へ'*)ぷんぷん;"
+			"text"		"(*'へ'*)"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team o(▼皿▼メ)o;"
+			"text"		"o(▼皿▼メ)o"
+		}
+		"South"
+		{
+			"command"		"say_team (>皿<);"
+			"text"		"(>皿<)"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team ( ▼皿▼);"
+			"text"		"( ▼皿▼)"
+		}
+		"West"
+		{
+			"command"		"say_team ~l(≧∇≦)l~;"
+			"text"		"~l(≧∇≦)l~"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team ∑(#｀皿´ノ)ノ;"
+			"text"		"∑(#｀皿´ノ)ノ"
+		}
+	}
+	//--------------------------------------------------------------
+	"Funny6*"
+	{
+		"Center"
+		{
+			"command"		"say_team ミヽ（。＞＜）ノ　まて～;"
+			"text"		"ミヽ（。＞＜）ノ"
+		}
+		"North"
+		{
+			"command"		"say_team (o_ _)o ドテッ!;"
+			"text"		"(o_ _)o"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team ε=(/*~▽)/;"
+			"text"		"ε=(/*~▽)/"
+		}
+		"East"
+		{
+			"command"		"say_team ヾ( ￣▽)ゞ;"
+			"text"		"ヾ( ￣▽)ゞ"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team (^^)/;"
+			"text"		"(^^)/"
+		}
+		"South"
+		{
+			"command"		"say_team （●’▽’）ノ;"
+			"text"		"（●’▽’）ノ"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team デ━d(ゝω’*)b━ス!!;"
+			"text"		"━d(ゝω’*)b"
+		}
+		"West"
+		{
+			"command"		"say_team ((≧(≧∇(≧∇≦(≧∇≦)≧∇≦)∇≦)≦)));"
+			"text"		"((≧(≧∇(≧∇≦(≧∇≦)≧∇≦)∇≦)≦)))"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team (((￣(￣(￣(￣ー￣)￣)￣)￣)))フッ;"
+			"text"		"(((￣(￣(￣(￣ー￣)￣)￣)￣)))フッ"
+		}
+	}
+	//--------------------------------------------------------------
+	"Funny7*"
+	{
+		"Center"
+		{
+			"command"		"say_team ( ｀皿´)｡/)≡≡≡≡≡≡≡>十○;"
+			"text"		"≡≡≡≡≡>十○"
+		}
+		"North"
+		{
+			"command"		"say_team 魔貫光殺砲(｀Д´)σ━00000000000━●;"
+			"text"		"000000━●"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team 手裏剣百花繚乱('ω´)ノ卍卍卍卍卍卍;"
+			"text"		"卍卍卍"
+		}
+		"East"
+		{
+			"command"		"say_team -=≡∠(メ☼д☼)／疾風迅雷！！;"
+			"text"		"疾風迅雷"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team ⊂（；＾＾）≡〕 =Σ□＞=Σ□＞=Σ□＞=Σ□＞=Σ□;＞"
+			"text"		"Σ□＞=Σ□＞"
+		}
+		"South"
+		{
+			"command"		"say_team 昇o（#-_-)龍(　#-）o拳(　　)ノ☆;"
+			"text"		"昇龍拳"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team  (゜Д゜)ノ#####←網;"
+			"text"		"##←網"
+		}
+		"West"
+		{
+			"command"		"say_team 怒 (ノ｀ー´)ノ~~┻━┻;"
+			"text"		"怒 (ノ｀ー´)ノ~~┻━┻"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team ォォー炎炎炎炎＞(◇´＝ )(＝｀◇)＜炎炎炎炎ブォォー;"
+			"text"		"炎炎"
+		}
+	}
+	//--------------------------------------------------------------
+	"Funny8*"
+	{
+		"Center"
+		{
+			"command"		"say_team \(▔□▔)/\(▔□▔)/\(▔□▔)/;"
+			"text"		"\(▔□▔)/"
+		}
+		"North"
+		{
+			"command"		"say_team ( *’ω’)/╰ひ╯;"
+			"text"		"( *’ω’)/╰ひ╯"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team ლ(•̀ _ •́ ლ);"
+			"text"		"ლ(•̀ _ •́ ლ)"
+		}
+		"East"
+		{
+			"command"		""
+			"text"		""
+		}
+		"SouthEast"
+		{
+			"command"		"say_team ε=ε=ε=ε=ε=ε=┌(；￣◇￣)┘;"
+			"text"		"ε=ε=ε=ε=ε=ε=┌(￣◇￣)┘"
+		}
+		"South"
+		{
+			"command"		"say_team ( ˘•ω•˘ )ง˙³˙;"
+			"text"		"( ˘•ω•˘ )ง˙³˙"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team （¯﹃¯）;"
+			"text"		"（¯﹃¯）"
+		}
+		"West"
+		{
+			"command"		"say_team （￣︶￣）↗;"
+			"text"		"（￣︶￣）↗"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team (．． )…;"
+			"text"		"(．． )…"
+		}
+	}
+	//--------------------------------------------------------------
+}

@@ -1,0 +1,199 @@
+"RadialMenu"
+{
+	"Tank"
+	{
+		"Center"
+		{
+			"command"		"say TAAANK!!!;vocalize PlayerAlsoWarnTank"
+			"text"		"TANK!"
+		}
+		"North"
+		{
+			"command"		"say TANK AHEAD!;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank ahead!"
+		}
+		"NorthEast"
+		{
+			"command"		"say Tank on the top right!;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank top right!"
+		}
+		"East"
+		{
+			"command"		"say Tank's on our right!;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank Right!"
+		}
+		"SouthEast"
+		{
+			"command"		"say Takedown!;vocalize PlayerHurrah"
+			"text"		"Takedown!"
+		}
+		"South"
+		{
+			"command"		"say TANK BEHIND US!!;vocalize PlayerWatchOutBehind"
+			"text"		"Tank behind!"
+		}
+		"SouthWest"
+		{
+			"command"		"say 2 BIG UGLY FUCKERS INCOMING!;vocalize PlayerAlsoWarnTank"
+			"text"		"2 Tanks!"
+		}
+		"West"
+		{
+			"command"		"say Tank's on our left!!;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank left!"
+		}
+		"NorthWest"
+		{
+			"command"		"say Tank on the top left!;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank top left!"
+		}
+	}
+	//--------------------------------------------------------------
+	"Commands"
+	{
+		"Center"
+		{
+			"command"		"say Hey, watch out!;vocalize PlayerLookOut"
+			"text"		"Watch out!"
+		}
+		"North"
+		{
+			"command"		"say Run!!;vocalize PlayerYellRun"
+			"text"		"Run!"
+		}
+		"NorthEast"
+		{
+			"command"		"say We need to hurry up!;vocalize PlayerHurryUp"
+			"text"		"Faster!"
+		}
+		"East"
+		{
+			"command"		"say I need some help!!;vocalize PlayerHelp"
+			"text"		"Help me!"
+		}
+		"SouthEast"
+		{
+			"command"		"say Shit, back up!;vocalize PlayerBackUp"
+			"text"		"Back up!"
+		}
+		"South"
+		{
+			"command"		"say Wait, hold up!;vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+		"SouthWest"
+		{
+			"command"		"say ROCK INCOMING!;vocalize PlayerLookOut"
+			"text"		"Rock!"
+		}
+		"West"
+		{
+			"command"		"say I need some cover!;vocalize iMT_PlayerGoingToDie"
+			"text"		"Cover me!"
+		}
+		"NorthWest"
+		{
+			"command"		"say ACID INCOMING!;vocalize GooedBySpitter"
+			"text"		"Acid!"
+		}
+	}
+	//--------------------------------------------------------------
+	"Callouts"
+	{
+		"Center"
+		{
+			"command"		"vocalize SmartLook"
+			"text"		"Look"
+		}
+		"North"
+		{
+			"command"		"say I need some ammo!;vocalize PlayerSpotAmmo"
+			"text"		"Ammo!"
+		}
+		"NorthEast"
+		{
+			"command"		"say Everyone ready?;vocalize PlayerAskReady"
+			"text"		"Ready?"
+		}
+		"East"
+		{
+			"command"		"say Denied.;vocalize PlayerTaunt"
+			"text"		"Denied"
+		}
+		"SouthEast"
+		{
+			"command"		"say Nice one!;vocalize iMT_PlayerNiceShot"
+			"text"		"Compliment"
+		}
+		"South"
+		{
+			"command"		"say I gotta reload!;vocalize iMT_PlayerBreathing"
+			"text"		"Reloading!"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize PlayerNegative"
+			"text"		"Swear"
+		}
+		"West"
+		{
+			"command"		"say Thanks!;vocalize PlayerThanks"
+			"text"		"Thanks!"
+		}
+		"NorthWest"
+		{
+			"command"		"say I'm ready.;vocalize iMT_PlayerAnswerReady"
+			"text"		"I'm ready"
+		}
+	}
+	//--------------------------------------------------------------
+	"Infected"
+	{
+		"Center"
+		{
+			"command"		"say There's stuck SI!;vocalize PlayerLookOut"
+			"text"		"SI Stuck"
+		}
+		"North"
+		{
+			"command"		"say Jockey!;vocalize iMT_PlayerAlsoWarnJockey"
+			"text"		"Jockey"
+		}
+		"NorthEast"
+		{
+			"command"		"say Boomer!;vocalize PlayerAlsoWarnBoomer"
+			"text"		"Boomer"
+		}
+		"East"
+		{
+			"command"		"say Hunter!;vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter"
+		}
+		"SouthEast"
+		{
+			"command"		"say Smoker!;vocalize PlayerAlsoWarnSmoker"
+			"text"		"Smoker"
+		}
+		"South"
+		{
+			"command"		"say Charger!;vocalize iMT_PlayerAlsoWarnCharger"
+			"text"		"Charger"
+		}
+		"SouthWest"
+		{
+			"command"		"say Spitter!;vocalize iMT_PlayerAlsoWarnSpitter"
+			"text"		"Spitter"
+		}
+		"West"
+		{
+			"command"		"say Quiet, there's a witch!;vocalize iMT_WitchGettingAngry"
+			"text"		"Witch"
+		}
+		"NorthWest"
+		{
+			"command"		"say Fallen survivor!! Take his medkit!!;vocalize PlayerWarnCareful"
+			"text"		"Fallen survivor"
+		}
+	}
+	//--------------------------------------------------------------
+}

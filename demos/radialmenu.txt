@@ -1,0 +1,199 @@
+"RadialMenu"
+{
+	"Orders,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize PlayerAnswerLostCall"
+			"text"		"OMGOT"
+		}
+		"North"
+		{
+			"command"		"vocalize Playerlaugh"
+			"text"		"Laugh"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize PlayerDeath"
+			"text"		"Scream"
+		}
+		"East"
+		{
+			"command"		"vocalize _C4_BigStormHits01"
+			"text"		"Storm"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize Playerwatchoutbehind"
+			"text"		"Behind"
+		}
+		"South"
+		{
+			"command"		"vocalize c2m3SeeChopper"
+			"text"		"Helicopter"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C3M4Button201"
+			"text"		"Plantation"
+		}
+		"West"
+		{
+			"command"		"vocalize PLayerStayTogether"
+			"text"		"Stay Close"
+		}
+		"NorthWest"
+		{
+			"command"		"Vocalize PlayerTaunt"
+			"text"		"Taunt"
+		}
+	}
+	//--------------------------------------------------------------
+	"QA,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"North"
+		{
+			"command"		"Vocalize Playeralsowarntank"
+			"text"		"Tank"
+		}
+		"NorthEast"
+		{
+			"command"		"Vocalize Playeralsowarnsmoker"
+			"text"		"Smoker"
+		}
+		"East"
+		{
+			"command"		"Vocalize Playeralsowarnhunter"
+			"text"		"Hunter"
+		}
+		"SouthEast"
+		{
+			"command"		"Vocalize Playeralsowarnboomer"
+			"text"		"Boomer"
+		}
+		"South"
+		{
+			"command"		"vocalize PlayerLedgeHangEnd"
+			"text"		"Ledge"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize ScreamWhilePounced"
+			"text"		"Pounced"
+		}
+		"West"
+		{
+			"command"		"vocalize PlayerGroundPoundedByTank"
+			"text"		"Ouch"
+		}
+		"NorthWest"
+		{
+			"command"		"Vocalize SurvivorJockeyed"
+			"text"		"Jockeyed"
+		}
+	}
+	//--------------------------------------------------------------
+	"Survivors"
+	{
+		"Center"
+		{
+			"command"		"vocalize RelaxedSigh"
+			"text"		"Relax"
+		}
+		"North"
+		{
+			"command"		"vocalize ConceptBlock037"
+			"text"		"Zoey"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize C6M1Intro_16a"
+			"text"		"Nick"
+		}
+		"East"
+		{
+			"command"		"vocalize ConceptBlock044"
+			"text"		"Francis"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize C2M1Intro_402"
+			"text"		"Ellis"
+		}
+		"South"
+		{
+			"command"		"vocalize c7m3_saferoom017f"
+			"text"		"Louis"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize C6M1Intro_13b"
+			"text"		"Coach"
+		}
+		"West"
+		{
+			"command"		"vocalize WorldC6M2_OnTourWalk101a"
+			"text"		"Rochelle"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize ConceptBlock653"
+			"text"		"Bill"
+		}
+	}
+	//--------------------------------------------------------------
+	"Crosshairs,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"cl_crosshair_blue 220; cl_crosshair_green 182; cl_crosshair_red 138; cl_crosshair_alpha 255; cl_crosshair_thickness 2; cl_crosshair_dynamic 1; cl_colorblind 0"
+			"text"		"Default"
+		}
+		"North"
+		{
+			"command"		"cl_crosshair_blue 255; cl_crosshair_green 255; cl_crosshair_red 255; cl_crosshair_alpha 255; cl_crosshair_thickness 4; cl_crosshair_dynamic 0; cl_colorblind 0"
+			"text"		"White"
+		}
+		"NorthEast"
+		{
+			"command"		"cl_crosshair_blue 0; cl_crosshair_green 90; cl_crosshair_red 255; cl_crosshair_alpha 255; cl_crosshair_thickness 4; cl_crosshair_dynamic 0; cl_colorblind 0"
+			"text"		"Orange"
+		}
+		"East"
+		{
+			"command"		"cl_crosshair_blue 255; cl_crosshair_green 0; cl_crosshair_red 0; cl_crosshair_alpha 255; cl_crosshair_thickness 4; cl_crosshair_dynamic 0; cl_colorblind 0"
+			"text"		"Blue"
+		}
+		"SouthEast"
+		{
+			"command"		"cl_crosshair_blue 125; cl_crosshair_green 0; cl_crosshair_red 125; cl_crosshair_alpha 255; cl_crosshair_thickness 4; cl_crosshair_dynamic 0; cl_colorblind 0"
+			"text"		"Purple"
+		}
+		"South"
+		{
+			"command"		"cl_crosshair_blue 0; cl_crosshair_green 0; cl_crosshair_red 255; cl_crosshair_alpha 255; cl_crosshair_thickness 4; cl_crosshair_dynamic 0; cl_colorblind 0"
+			"text"		"Red"
+		}
+		"SouthWest"
+		{
+			"command"		"cl_crosshair_blue 0; cl_crosshair_green 255; cl_crosshair_red 255; cl_crosshair_alpha 255; cl_crosshair_thickness 4; cl_crosshair_dynamic 0; cl_colorblind 0"
+			"text"		"Yellow"
+		}
+		"West"
+		{
+			"command"		"cl_crosshair_blue 0; cl_crosshair_green 255; cl_crosshair_red 0; cl_crosshair_alpha 255; cl_crosshair_thickness 4; cl_crosshair_dynamic 0; cl_colorblind 0"
+			"text"		"Green"
+		}
+		"NorthWest"
+		{
+			"command"		"cl_crosshair_blue 0; cl_crosshair_green 0; cl_crosshair_red 0; cl_crosshair_alpha 255; cl_crosshair_thickness 4; cl_crosshair_dynamic 0; cl_colorblind 0"
+			"text"		"Black"
+		}
+	}
+	//--------------------------------------------------------------
+}

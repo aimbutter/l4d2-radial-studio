@@ -1,0 +1,1571 @@
+"RadialMenu"
+{
+	"SI-izR"
+	{
+		"Center"
+		{
+			"command"		"say ***** T A N K ! T A N K ! T A N K ! *****;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank"
+		}
+		"North"
+		{
+			"command"		"say ***** C H A R G E R *****;vocalize PlayerAlsoWarnCharger"
+			"text"		"Charger"
+		}
+		"NorthEast"
+		{
+			"command"		"say ***** S P I T T E R *****;vocalize PlayerAlsoWarnSpitter"
+			"text"		"Spitter"
+		}
+		"East"
+		{
+			"command"		"say ***** S M O K E R *****;vocalize PlayerAlsoWarnSmoker"
+			"text"		"Smoker"
+		}
+		"SouthEast"
+		{
+			"command"		"say ***** S U R V I V O R Z O M B I E *****;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"South"
+		{
+			"command"		"say ***** J O C K E Y *****;vocalize PlayerAlsoWarnJockey"
+			"text"		"Jockey"
+		}
+		"SouthWest"
+		{
+			"command"		"say ***** S U R V I V O R Z O M B I E *****;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"West"
+		{
+			"command"		"say ***** H U N T E R *****;vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter"
+		}
+		"NorthWest"
+		{
+			"command"		"say ***** B O O M E R *****;vocalize PlayerAlsoWarnBoomer"
+			"text"		"Boomer"
+		}
+	}
+	//--------------------------------------------------------------
+	"Direction-izR"
+	{
+		"Center"
+		{
+			"command"		"say ***** D A N G E R *****;vocalize PlayerDeath"
+			"text"		"Danger"
+		}
+		"North"
+		{
+			"command"		"say ***** I N F R O N T *****;vocalize PlayerWarnCareful"
+			"text"		"Infront"
+		}
+		"NorthEast"
+		{
+			"command"		"say ***** F A R - R I G H T *****;vocalize PlayerWarnCareful"
+			"text"		"F-Right"
+		}
+		"East"
+		{
+			"command"		"say ***** R I G H T *****;vocalize PlayerWarnCareful"
+			"text"		"Right"
+		}
+		"SouthEast"
+		{
+			"command"		"say ***** S A F E R O O M *****;vocalize PlayerWarnCareful"
+			"text"		"Saferoom"
+		}
+		"South"
+		{
+			"command"		"say ***** B E H I N D *****;vocalize PlayerWatchOutBehind"
+			"text"		"Behind"
+		}
+		"SouthWest"
+		{
+			"command"		"say ***** S T A I R *****;vocalize PlayerWarnCareful"
+			"text"		"Stair"
+		}
+		"West"
+		{
+			"command"		"say ***** L E F T *****;vocalize PlayerWarnCareful"
+			"text"		"Left"
+		}
+		"NorthWest"
+		{
+			"command"		"say ***** F A R - L E F T *****;vocalize PlayerWarnCareful"
+			"text"		"F-Left"
+		}
+	}
+	//--------------------------------------------------------------
+	"Command-izR"
+	{
+		"Center"
+		{
+			"command"		"say ***** A M M O *****;vocalize PlayerHelp"
+			"text"		"Ammo"
+		}
+		"North"
+		{
+			"command"		"say ***** G O ! G O ! G O ! *****;vocalize PlayerMoveOn"
+			"text"		"Go"
+		}
+		"NorthEast"
+		{
+			"command"		"say ***** H U R R Y U P *****;vocalize PlayerHurryUp"
+			"text"		"Hurryup"
+		}
+		"East"
+		{
+			"command"		"say ***** R U N ! R U N ! R U N ! *****;vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"SouthEast"
+		{
+			"command"		"say ***** S T O N E ! S T O N E ! S T O N E ! *****;vocalize PlayerWarnCareful"
+			"text"		"Stone"
+		}
+		"South"
+		{
+			"command"		"say ***** B A C K ! B A C K ! B A C K ! *****;vocalize PlayerBackUp"
+			"text"		"Back"
+		}
+		"SouthWest"
+		{
+			"command"		"say ***** S P I T ! S P I T ! S P I T ! *****;vocalize PlayerWarnCareful"
+			"text"		"Spit"
+		}
+		"West"
+		{
+			"command"		"say ***** F O L L O W M E *****;vocalize PlayerThisWay"
+			"text"		"Followme"
+		}
+		"NorthWest"
+		{
+			"command"		"say ***** W A I T *****;vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+	}
+	//--------------------------------------------------------------
+	"SI-izR-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team ***** T A N K ! T A N K ! T A N K ! *****;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank"
+		}
+		"North"
+		{
+			"command"		"say_team ***** C H A R G E R *****;vocalize PlayerAlsoWarnCharger"
+			"text"		"Charger"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team ***** S P I T T E R *****;vocalize PlayerAlsoWarnSpitter"
+			"text"		"Spitter"
+		}
+		"East"
+		{
+			"command"		"say_team ***** S M O K E R *****;vocalize PlayerAlsoWarnSmoker"
+			"text"		"Smoker"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team ***** S U R V I V O R Z O M B I E *****;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"South"
+		{
+			"command"		"say_team ***** J O C K E Y *****;vocalize PlayerAlsoWarnJockey"
+			"text"		"Jockey"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team ***** S U R V I V O R Z O M B I E *****;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"West"
+		{
+			"command"		"say_team ***** H U N T E R *****;vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team ***** B O O M E R *****;vocalize PlayerAlsoWarnBoomer"
+			"text"		"Boomer"
+		}
+	}
+	//--------------------------------------------------------------
+	"Direction-izR-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team ***** D A N G E R *****;vocalize PlayerDeath"
+			"text"		"Danger"
+		}
+		"North"
+		{
+			"command"		"say_team ***** I N F R O N T *****;vocalize PlayerWarnCareful"
+			"text"		"Infront"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team ***** F A R - R I G H T *****;vocalize PlayerWarnCareful"
+			"text"		"F-Right"
+		}
+		"East"
+		{
+			"command"		"say_team ***** R I G H T *****;vocalize PlayerWarnCareful"
+			"text"		"Right"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team ***** S A F E R O O M *****;vocalize PlayerWarnCareful"
+			"text"		"Saferoom"
+		}
+		"South"
+		{
+			"command"		"say_team ***** B E H I N D *****;vocalize PlayerWatchOutBehind"
+			"text"		"Behind"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team ***** S T A I R *****;vocalize PlayerWarnCareful"
+			"text"		"Stair"
+		}
+		"West"
+		{
+			"command"		"say_team ***** L E F T *****;vocalize PlayerWarnCareful"
+			"text"		"Left"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team ***** F A R - L E F T *****;vocalize PlayerWarnCareful"
+			"text"		"F-Left"
+		}
+	}
+	//--------------------------------------------------------------
+	"Command-izR-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team ***** A M M O *****;vocalize PlayerHelp"
+			"text"		"Ammo"
+		}
+		"North"
+		{
+			"command"		"say_team ***** G O ! G O ! G O ! *****;vocalize PlayerMoveOn"
+			"text"		"Go"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team ***** H U R R Y U P *****;vocalize PlayerHurryUp"
+			"text"		"Hurryup"
+		}
+		"East"
+		{
+			"command"		"say_team ***** R U N ! R U N ! R U N ! *****;vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team ***** S T O N E ! S T O N E ! S T O N E ! *****;vocalize PlayerWarnCareful"
+			"text"		"Stone"
+		}
+		"South"
+		{
+			"command"		"say_team ***** B A C K ! B A C K ! B A C K ! *****;vocalize PlayerBackUp"
+			"text"		"Back"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team ***** S P I T ! S P I T ! S P I T ! *****;vocalize PlayerWarnCareful"
+			"text"		"Spit"
+		}
+		"West"
+		{
+			"command"		"say_team ***** F O L L O W M E *****;vocalize PlayerThisWay"
+			"text"		"Followme"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team ***** W A I T *****;vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+	}
+	//--------------------------------------------------------------
+	"SI"
+	{
+		"Center"
+		{
+			"command"		"say * T A N K ! T A N K ! T A N K ! *;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank"
+		}
+		"North"
+		{
+			"command"		"say * C H A R G E R *;vocalize PlayerAlsoWarnCharger"
+			"text"		"Charger"
+		}
+		"NorthEast"
+		{
+			"command"		"say * S P I T T E R *;vocalize PlayerAlsoWarnSpitter"
+			"text"		"Spitter"
+		}
+		"East"
+		{
+			"command"		"say * S M O K E R *;vocalize PlayerAlsoWarnSmoker"
+			"text"		"Smoker"
+		}
+		"SouthEast"
+		{
+			"command"		"say * S U R V I V O R Z O M B I E *;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"South"
+		{
+			"command"		"say * J O C K E Y *;vocalize PlayerAlsoWarnJockey"
+			"text"		"Jockey"
+		}
+		"SouthWest"
+		{
+			"command"		"say * S U R V I V O R Z O M B I E *;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"West"
+		{
+			"command"		"say * H U N T E R *;vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter"
+		}
+		"NorthWest"
+		{
+			"command"		"say * B O O M E R *;vocalize PlayerAlsoWarnBoomer"
+			"text"		"Boomer"
+		}
+	}
+	//--------------------------------------------------------------
+	"Direction"
+	{
+		"Center"
+		{
+			"command"		"say * D A N G E R *;vocalize PlayerDeath"
+			"text"		"Danger"
+		}
+		"North"
+		{
+			"command"		"say * I N F R O N T *;vocalize PlayerWarnCareful"
+			"text"		"Infront"
+		}
+		"NorthEast"
+		{
+			"command"		"say * F A R - R I G H T *;vocalize PlayerWarnCareful"
+			"text"		"F-Right"
+		}
+		"East"
+		{
+			"command"		"say * R I G H T *;vocalize PlayerWarnCareful"
+			"text"		"Right"
+		}
+		"SouthEast"
+		{
+			"command"		"say * S A F E R O O M *;vocalize PlayerWarnCareful"
+			"text"		"Saferoom"
+		}
+		"South"
+		{
+			"command"		"say * B E H I N D *;vocalize PlayerWatchOutBehind"
+			"text"		"Behind"
+		}
+		"SouthWest"
+		{
+			"command"		"say * S T A I R *;vocalize PlayerWarnCareful"
+			"text"		"Stair"
+		}
+		"West"
+		{
+			"command"		"say * L E F T *;vocalize PlayerWarnCareful"
+			"text"		"Left"
+		}
+		"NorthWest"
+		{
+			"command"		"say * F A R - L E F T *;vocalize PlayerWarnCareful"
+			"text"		"F-Left"
+		}
+	}
+	//--------------------------------------------------------------
+	"Command"
+	{
+		"Center"
+		{
+			"command"		"say * A M M O *;vocalize PlayerHelp"
+			"text"		"Ammo"
+		}
+		"North"
+		{
+			"command"		"say * G O ! G O ! G O ! *;vocalize PlayerMoveOn"
+			"text"		"Go"
+		}
+		"NorthEast"
+		{
+			"command"		"say * H U R R Y U P *;vocalize PlayerHurryUp"
+			"text"		"Hurryup"
+		}
+		"East"
+		{
+			"command"		"say * R U N ! R U N ! R U N ! *;vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"SouthEast"
+		{
+			"command"		"say * S T O N E ! S T O N E ! S T O N E ! *;vocalize PlayerWarnCareful"
+			"text"		"Stone"
+		}
+		"South"
+		{
+			"command"		"say * B A C K ! B A C K ! B A C K ! *;vocalize PlayerBackUp"
+			"text"		"Back"
+		}
+		"SouthWest"
+		{
+			"command"		"say * S P I T ! S P I T ! S P I T ! *;vocalize PlayerWarnCareful"
+			"text"		"Spit"
+		}
+		"West"
+		{
+			"command"		"say * F O L L O W M E *;vocalize PlayerThisWay"
+			"text"		"Followme"
+		}
+		"NorthWest"
+		{
+			"command"		"say * W A I T *;vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+	}
+	//--------------------------------------------------------------
+	"SI-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team * T A N K ! T A N K ! T A N K ! *;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank"
+		}
+		"North"
+		{
+			"command"		"say_team * C H A R G E R *;vocalize PlayerAlsoWarnCharger"
+			"text"		"Charger"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team * S P I T T E R *;vocalize PlayerAlsoWarnSpitter"
+			"text"		"Spitter"
+		}
+		"East"
+		{
+			"command"		"say_team * S M O K E R *;vocalize PlayerAlsoWarnSmoker"
+			"text"		"Smoker"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team * S U R V I V O R Z O M B I E *;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"South"
+		{
+			"command"		"say_team * J O C K E Y *;vocalize PlayerAlsoWarnJockey"
+			"text"		"Jockey"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team * S U R V I V O R Z O M B I E *;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"West"
+		{
+			"command"		"say_team * H U N T E R *;vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team * B O O M E R *;vocalize PlayerAlsoWarnBoomer"
+			"text"		"Boomer"
+		}
+	}
+	//--------------------------------------------------------------
+	"Direction-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team * D A N G E R *;vocalize PlayerDeath"
+			"text"		"Danger"
+		}
+		"North"
+		{
+			"command"		"say_team * I N F R O N T *;vocalize PlayerWarnCareful"
+			"text"		"Infront"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team * F A R - R I G H T *;vocalize PlayerWarnCareful"
+			"text"		"F-Right"
+		}
+		"East"
+		{
+			"command"		"say_team * R I G H T *;vocalize PlayerWarnCareful"
+			"text"		"Right"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team * S A F E R O O M *;vocalize PlayerWarnCareful"
+			"text"		"Saferoom"
+		}
+		"South"
+		{
+			"command"		"say_team * B E H I N D *;vocalize PlayerWatchOutBehind"
+			"text"		"Behind"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team * S T A I R *;vocalize PlayerWarnCareful"
+			"text"		"Stair"
+		}
+		"West"
+		{
+			"command"		"say_team * L E F T *;vocalize PlayerWarnCareful"
+			"text"		"Left"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team * F A R - L E F T *;vocalize PlayerWarnCareful"
+			"text"		"F-Left"
+		}
+	}
+	//--------------------------------------------------------------
+	"Command-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team * A M M O *;vocalize PlayerHelp"
+			"text"		"Ammo"
+		}
+		"North"
+		{
+			"command"		"say_team * G O ! G O ! G O ! *;vocalize PlayerMoveOn"
+			"text"		"Go"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team * H U R R Y U P *;vocalize PlayerHurryUp"
+			"text"		"Hurryup"
+		}
+		"East"
+		{
+			"command"		"say_team * R U N ! R U N ! R U N ! *;vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team * S T O N E ! S T O N E ! S T O N E ! *;vocalize PlayerWarnCareful"
+			"text"		"Stone"
+		}
+		"South"
+		{
+			"command"		"say_team * B A C K ! B A C K ! B A C K ! *;vocalize PlayerBackUp"
+			"text"		"Back"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team * S P I T ! S P I T ! S P I T ! *;vocalize PlayerWarnCareful"
+			"text"		"Spit"
+		}
+		"West"
+		{
+			"command"		"say_team * F O L L O W M E *;vocalize PlayerThisWay"
+			"text"		"Followme"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team * W A I T *;vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+	}
+	//--------------------------------------------------------------
+	"SI-Classic"
+	{
+		"Center"
+		{
+			"command"		"say *** T A N K ! T A N K ! T A N K ! ***;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank"
+		}
+		"North"
+		{
+			"command"		"say *** C H A R G E R ***;vocalize PlayerAlsoWarnCharger"
+			"text"		"Charger"
+		}
+		"NorthEast"
+		{
+			"command"		"say *** S P I T T E R ***;vocalize PlayerAlsoWarnSpitter"
+			"text"		"Spitter"
+		}
+		"East"
+		{
+			"command"		"say *** S M O K E R ***;vocalize PlayerAlsoWarnSmoker"
+			"text"		"Smoker"
+		}
+		"SouthEast"
+		{
+			"command"		"say *** S U R V I V O R Z O M B I E ***;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"South"
+		{
+			"command"		"say *** J O C K E Y ***;vocalize PlayerAlsoWarnJockey"
+			"text"		"Jockey"
+		}
+		"SouthWest"
+		{
+			"command"		"say *** S U R V I V O R Z O M B I E ***;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"West"
+		{
+			"command"		"say *** H U N T E R ***;vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter"
+		}
+		"NorthWest"
+		{
+			"command"		"say *** B O O M E R ***;vocalize PlayerAlsoWarnBoomer"
+			"text"		"Boomer"
+		}
+	}
+	//--------------------------------------------------------------
+	"Direction-Classic"
+	{
+		"Center"
+		{
+			"command"		"say *** D A N G E R ***;vocalize PlayerDeath"
+			"text"		"Danger"
+		}
+		"North"
+		{
+			"command"		"say *** I N F R O N T ***;vocalize PlayerWarnCareful"
+			"text"		"Infront"
+		}
+		"NorthEast"
+		{
+			"command"		"say *** F A R - R I G H T ***;vocalize PlayerWarnCareful"
+			"text"		"F-Right"
+		}
+		"East"
+		{
+			"command"		"say *** R I G H T ***;vocalize PlayerWarnCareful"
+			"text"		"Right"
+		}
+		"SouthEast"
+		{
+			"command"		"say *** S A F E R O O M ***;vocalize PlayerWarnCareful"
+			"text"		"Saferoom"
+		}
+		"South"
+		{
+			"command"		"say *** B E H I N D ***;vocalize PlayerWatchOutBehind"
+			"text"		"Behind"
+		}
+		"SouthWest"
+		{
+			"command"		"say *** S T A I R ***;vocalize PlayerWarnCareful"
+			"text"		"Stair"
+		}
+		"West"
+		{
+			"command"		"say *** L E F T ***;vocalize PlayerWarnCareful"
+			"text"		"Left"
+		}
+		"NorthWest"
+		{
+			"command"		"say *** F A R - L E F T ***;vocalize PlayerWarnCareful"
+			"text"		"F-Left"
+		}
+	}
+	//--------------------------------------------------------------
+	"Command-Classic"
+	{
+		"Center"
+		{
+			"command"		"say *** A M M O ***;vocalize PlayerHelp"
+			"text"		"Ammo"
+		}
+		"North"
+		{
+			"command"		"say *** G O ! G O ! G O ! ***;vocalize PlayerMoveOn"
+			"text"		"Go"
+		}
+		"NorthEast"
+		{
+			"command"		"say *** H U R R Y U P ***;vocalize PlayerHurryUp"
+			"text"		"Hurryup"
+		}
+		"East"
+		{
+			"command"		"say *** R U N ! R U N ! R U N ! ***;vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"SouthEast"
+		{
+			"command"		"say *** S T O N E ! S T O N E ! S T O N E ! ***;vocalize PlayerWarnCareful"
+			"text"		"Stone"
+		}
+		"South"
+		{
+			"command"		"say *** B A C K ! B A C K ! B A C K ! ***;vocalize PlayerBackUp"
+			"text"		"Back"
+		}
+		"SouthWest"
+		{
+			"command"		"say *** S P I T ! S P I T ! S P I T ! ***;vocalize PlayerWarnCareful"
+			"text"		"Spit"
+		}
+		"West"
+		{
+			"command"		"say *** F O L L O W M E ***;vocalize PlayerThisWay"
+			"text"		"Followme"
+		}
+		"NorthWest"
+		{
+			"command"		"say *** W A I T ***;vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+	}
+	//--------------------------------------------------------------
+	"SI-Classic-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team *** T A N K ! T A N K ! T A N K ! ***;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank"
+		}
+		"North"
+		{
+			"command"		"say_team *** C H A R G E R ***;vocalize PlayerAlsoWarnCharger"
+			"text"		"Charger"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team *** S P I T T E R ***;vocalize PlayerAlsoWarnSpitter"
+			"text"		"Spitter"
+		}
+		"East"
+		{
+			"command"		"say_team *** S M O K E R ***;vocalize PlayerAlsoWarnSmoker"
+			"text"		"Smoker"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team *** S U R V I V O R Z O M B I E ***;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"South"
+		{
+			"command"		"say_team *** J O C K E Y ***;vocalize PlayerAlsoWarnJockey"
+			"text"		"Jockey"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team *** S U R V I V O R Z O M B I E ***;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"West"
+		{
+			"command"		"say_team *** H U N T E R ***;vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team *** B O O M E R ***;vocalize PlayerAlsoWarnBoomer"
+			"text"		"Boomer"
+		}
+	}
+	//--------------------------------------------------------------
+	"Direction-Classic-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team *** D A N G E R ***;vocalize PlayerDeath"
+			"text"		"Danger"
+		}
+		"North"
+		{
+			"command"		"say_team *** I N F R O N T ***;vocalize PlayerWarnCareful"
+			"text"		"Infront"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team *** F A R - R I G H T ***;vocalize PlayerWarnCareful"
+			"text"		"F-Right"
+		}
+		"East"
+		{
+			"command"		"say_team *** R I G H T ***;vocalize PlayerWarnCareful"
+			"text"		"Right"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team *** S A F E R O O M ***;vocalize PlayerWarnCareful"
+			"text"		"Saferoom"
+		}
+		"South"
+		{
+			"command"		"say_team *** B E H I N D ***;vocalize PlayerWatchOutBehind"
+			"text"		"Behind"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team *** S T A I R ***;vocalize PlayerWarnCareful"
+			"text"		"Stair"
+		}
+		"West"
+		{
+			"command"		"say_team *** L E F T ***;vocalize PlayerWarnCareful"
+			"text"		"Left"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team *** F A R - L E F T ***;vocalize PlayerWarnCareful"
+			"text"		"F-Left"
+		}
+	}
+	//--------------------------------------------------------------
+	"Command-Classic-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team *** A M M O ***;vocalize PlayerHelp"
+			"text"		"Ammo"
+		}
+		"North"
+		{
+			"command"		"say_team *** G O ! G O ! G O ! ***;vocalize PlayerMoveOn"
+			"text"		"Go"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team *** H U R R Y U P ***;vocalize PlayerHurryUp"
+			"text"		"Hurryup"
+		}
+		"East"
+		{
+			"command"		"say_team *** R U N ! R U N ! R U N ! ***;vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team *** S T O N E ! S T O N E ! S T O N E ! ***;vocalize PlayerWarnCareful"
+			"text"		"Stone"
+		}
+		"South"
+		{
+			"command"		"say_team *** B A C K ! B A C K ! B A C K ! ***;vocalize PlayerBackUp"
+			"text"		"Back"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team *** S P I T ! S P I T ! S P I T ! ***;vocalize PlayerWarnCareful"
+			"text"		"Spit"
+		}
+		"West"
+		{
+			"command"		"say_team *** F O L L O W M E ***;vocalize PlayerThisWay"
+			"text"		"Followme"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team *** W A I T ***;vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+	}
+	//--------------------------------------------------------------
+	"SI-Simple"
+	{
+		"Center"
+		{
+			"command"		"say T A N K ! T A N K ! T A N K !;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank"
+		}
+		"North"
+		{
+			"command"		"say C H A R G E R;vocalize PlayerAlsoWarnCharger"
+			"text"		"Charger"
+		}
+		"NorthEast"
+		{
+			"command"		"say S P I T T E R;vocalize PlayerAlsoWarnSpitter"
+			"text"		"Spitter"
+		}
+		"East"
+		{
+			"command"		"say S M O K E R;vocalize PlayerAlsoWarnSmoker"
+			"text"		"Smoker"
+		}
+		"SouthEast"
+		{
+			"command"		"say S U R V I V O R Z O M B I E;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"South"
+		{
+			"command"		"say J O C K E Y;vocalize PlayerAlsoWarnJockey"
+			"text"		"Jockey"
+		}
+		"SouthWest"
+		{
+			"command"		"say S U R V I V O R Z O M B I E;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"West"
+		{
+			"command"		"say H U N T E R;vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter"
+		}
+		"NorthWest"
+		{
+			"command"		"say B O O M E R;vocalize PlayerAlsoWarnBoomer"
+			"text"		"Boomer"
+		}
+	}
+	//--------------------------------------------------------------
+	"Direction-Simple"
+	{
+		"Center"
+		{
+			"command"		"say D A N G E R;vocalize PlayerDeath"
+			"text"		"Danger"
+		}
+		"North"
+		{
+			"command"		"say I N F R O N T;vocalize PlayerWarnCareful"
+			"text"		"Infront"
+		}
+		"NorthEast"
+		{
+			"command"		"say F A R - R I G H T;vocalize PlayerWarnCareful"
+			"text"		"F-Right"
+		}
+		"East"
+		{
+			"command"		"say R I G H T;vocalize PlayerWarnCareful"
+			"text"		"Right"
+		}
+		"SouthEast"
+		{
+			"command"		"say S A F E R O O M;vocalize PlayerWarnCareful"
+			"text"		"Saferoom"
+		}
+		"South"
+		{
+			"command"		"say B E H I N D;vocalize PlayerWatchOutBehind"
+			"text"		"Behind"
+		}
+		"SouthWest"
+		{
+			"command"		"say S T A I R;vocalize PlayerWarnCareful"
+			"text"		"Stair"
+		}
+		"West"
+		{
+			"command"		"say L E F T;vocalize PlayerWarnCareful"
+			"text"		"Left"
+		}
+		"NorthWest"
+		{
+			"command"		"say F A R - L E F T;vocalize PlayerWarnCareful"
+			"text"		"F-Left"
+		}
+	}
+	//--------------------------------------------------------------
+	"Command-Simple"
+	{
+		"Center"
+		{
+			"command"		"say A M M O;vocalize PlayerHelp"
+			"text"		"Ammo"
+		}
+		"North"
+		{
+			"command"		"say G O ! G O ! G O !;vocalize PlayerMoveOn"
+			"text"		"Go"
+		}
+		"NorthEast"
+		{
+			"command"		"say H U R R Y U P;vocalize PlayerHurryUp"
+			"text"		"Hurryup"
+		}
+		"East"
+		{
+			"command"		"say R U N ! R U N ! R U N !;vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"SouthEast"
+		{
+			"command"		"say S T O N E ! S T O N E ! S T O N E !;vocalize PlayerWarnCareful"
+			"text"		"Stone"
+		}
+		"South"
+		{
+			"command"		"say B A C K ! B A C K ! B A C K !;vocalize PlayerBackUp"
+			"text"		"Back"
+		}
+		"SouthWest"
+		{
+			"command"		"say S P I T ! S P I T ! S P I T !;vocalize PlayerWarnCareful"
+			"text"		"Spit"
+		}
+		"West"
+		{
+			"command"		"say F O L L O W M E;vocalize PlayerThisWay"
+			"text"		"Followme"
+		}
+		"NorthWest"
+		{
+			"command"		"say W A I T;vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+	}
+	//--------------------------------------------------------------
+	"SI-Simple-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team T A N K ! T A N K ! T A N K !;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank"
+		}
+		"North"
+		{
+			"command"		"say_team C H A R G E R;vocalize PlayerAlsoWarnCharger"
+			"text"		"Charger"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team S P I T T E R;vocalize PlayerAlsoWarnSpitter"
+			"text"		"Spitter"
+		}
+		"East"
+		{
+			"command"		"say_team S M O K E R;vocalize PlayerAlsoWarnSmoker"
+			"text"		"Smoker"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team S U R V I V O R Z O M B I E;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"South"
+		{
+			"command"		"say_team J O C K E Y;vocalize PlayerAlsoWarnJockey"
+			"text"		"Jockey"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team S U R V I V O R Z O M B I E;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"West"
+		{
+			"command"		"say_team H U N T E R;vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team B O O M E R;vocalize PlayerAlsoWarnBoomer"
+			"text"		"Boomer"
+		}
+	}
+	//--------------------------------------------------------------
+	"Direction-Simple-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team D A N G E R;vocalize PlayerDeath"
+			"text"		"Danger"
+		}
+		"North"
+		{
+			"command"		"say_team I N F R O N T;vocalize PlayerWarnCareful"
+			"text"		"Infront"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team F A R - R I G H T;vocalize PlayerWarnCareful"
+			"text"		"F-Right"
+		}
+		"East"
+		{
+			"command"		"say_team R I G H T;vocalize PlayerWarnCareful"
+			"text"		"Right"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team S A F E R O O M;vocalize PlayerWarnCareful"
+			"text"		"Saferoom"
+		}
+		"South"
+		{
+			"command"		"say_team B E H I N D;vocalize PlayerWatchOutBehind"
+			"text"		"Behind"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team S T A I R;vocalize PlayerWarnCareful"
+			"text"		"Stair"
+		}
+		"West"
+		{
+			"command"		"say_team L E F T;vocalize PlayerWarnCareful"
+			"text"		"Left"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team F A R - L E F T;vocalize PlayerWarnCareful"
+			"text"		"F-Left"
+		}
+	}
+	//--------------------------------------------------------------
+	"Command-Simple-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team A M M O;vocalize PlayerHelp"
+			"text"		"Ammo"
+		}
+		"North"
+		{
+			"command"		"say_team G O ! G O ! G O !;vocalize PlayerMoveOn"
+			"text"		"Go"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team H U R R Y U P;vocalize PlayerHurryUp"
+			"text"		"Hurryup"
+		}
+		"East"
+		{
+			"command"		"say_team R U N ! R U N ! R U N !;vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team S T O N E ! S T O N E ! S T O N E !;vocalize PlayerWarnCareful"
+			"text"		"Stone"
+		}
+		"South"
+		{
+			"command"		"say_team B A C K ! B A C K ! B A C K !;vocalize PlayerBackUp"
+			"text"		"Back"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team S P I T ! S P I T ! S P I T !;vocalize PlayerWarnCareful"
+			"text"		"Spit"
+		}
+		"West"
+		{
+			"command"		"say_team F O L L O W M E;vocalize PlayerThisWay"
+			"text"		"Followme"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team W A I T;vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+	}
+	//--------------------------------------------------------------
+	"SI-Plain"
+	{
+		"Center"
+		{
+			"command"		"say Tank;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank"
+		}
+		"North"
+		{
+			"command"		"say Charger;vocalize PlayerAlsoWarnCharger"
+			"text"		"Charger"
+		}
+		"NorthEast"
+		{
+			"command"		"say Spitter;vocalize PlayerAlsoWarnSpitter"
+			"text"		"Spitter"
+		}
+		"East"
+		{
+			"command"		"say Smoker;vocalize PlayerAlsoWarnSmoker"
+			"text"		"Smoker"
+		}
+		"SouthEast"
+		{
+			"command"		"say Survivor Zombie;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"South"
+		{
+			"command"		"say Jockey;vocalize PlayerAlsoWarnJockey"
+			"text"		"Jockey"
+		}
+		"SouthWest"
+		{
+			"command"		"say Survivor Zombie;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"West"
+		{
+			"command"		"say Hunter;vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter"
+		}
+		"NorthWest"
+		{
+			"command"		"say Boomer;vocalize PlayerAlsoWarnBoomer"
+			"text"		"Boomer"
+		}
+	}
+	//--------------------------------------------------------------
+	"Direction-Plain"
+	{
+		"Center"
+		{
+			"command"		"say Danger;vocalize PlayerDeath"
+			"text"		"Danger"
+		}
+		"North"
+		{
+			"command"		"say Infront;vocalize PlayerWarnCareful"
+			"text"		"Infront"
+		}
+		"NorthEast"
+		{
+			"command"		"say Far Right;vocalize PlayerWarnCareful"
+			"text"		"F-Right"
+		}
+		"East"
+		{
+			"command"		"say Right;vocalize PlayerWarnCareful"
+			"text"		"Right"
+		}
+		"SouthEast"
+		{
+			"command"		"say Saferoom;vocalize PlayerWarnCareful"
+			"text"		"Saferoom"
+		}
+		"South"
+		{
+			"command"		"say Behind;vocalize PlayerWatchOutBehind"
+			"text"		"Behind"
+		}
+		"SouthWest"
+		{
+			"command"		"say Stair;vocalize PlayerWarnCareful"
+			"text"		"Stair"
+		}
+		"West"
+		{
+			"command"		"say Left;vocalize PlayerWarnCareful"
+			"text"		"Left"
+		}
+		"NorthWest"
+		{
+			"command"		"say Far Left;vocalize PlayerWarnCareful"
+			"text"		"F-Left"
+		}
+	}
+	//--------------------------------------------------------------
+	"Command-Plain"
+	{
+		"Center"
+		{
+			"command"		"say Ammo;vocalize PlayerHelp"
+			"text"		"Ammo"
+		}
+		"North"
+		{
+			"command"		"say Go;vocalize PlayerMoveOn"
+			"text"		"Go"
+		}
+		"NorthEast"
+		{
+			"command"		"say Hurryup;vocalize PlayerHurryUp"
+			"text"		"Hurryup"
+		}
+		"East"
+		{
+			"command"		"say Run;vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"SouthEast"
+		{
+			"command"		"say Stone;vocalize PlayerWarnCareful"
+			"text"		"Stone"
+		}
+		"South"
+		{
+			"command"		"say Back;vocalize PlayerBackUp"
+			"text"		"Back"
+		}
+		"SouthWest"
+		{
+			"command"		"say Spit;vocalize PlayerWarnCareful"
+			"text"		"Spit"
+		}
+		"West"
+		{
+			"command"		"say Followme;vocalize PlayerThisWay"
+			"text"		"Followme"
+		}
+		"NorthWest"
+		{
+			"command"		"say Wait;vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+	}
+	//--------------------------------------------------------------
+	"SI-Plain-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team Tank;vocalize PlayerAlsoWarnTank"
+			"text"		"Tank"
+		}
+		"North"
+		{
+			"command"		"say_team Charger;vocalize PlayerAlsoWarnCharger"
+			"text"		"Charger"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Spitter;vocalize PlayerAlsoWarnSpitter"
+			"text"		"Spitter"
+		}
+		"East"
+		{
+			"command"		"say_team Smoker;vocalize PlayerAlsoWarnSmoker"
+			"text"		"Smoker"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Survivor Zombie;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"South"
+		{
+			"command"		"say_team Jockey;vocalize PlayerAlsoWarnJockey"
+			"text"		"Jockey"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team Survivor Zombie;vocalize PlayerWarnCareful"
+			"text"		"S-Zombie"
+		}
+		"West"
+		{
+			"command"		"say_team Hunter;vocalize PlayerAlsoWarnHunter"
+			"text"		"Hunter"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Boomer;vocalize PlayerAlsoWarnBoomer"
+			"text"		"Boomer"
+		}
+	}
+	//--------------------------------------------------------------
+	"Direction-Plain-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team Danger;vocalize PlayerDeath"
+			"text"		"Danger"
+		}
+		"North"
+		{
+			"command"		"say_team Infront;vocalize PlayerWarnCareful"
+			"text"		"Infront"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Far Right;vocalize PlayerWarnCareful"
+			"text"		"F-Right"
+		}
+		"East"
+		{
+			"command"		"say_team Right;vocalize PlayerWarnCareful"
+			"text"		"Right"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Saferoom;vocalize PlayerWarnCareful"
+			"text"		"Saferoom"
+		}
+		"South"
+		{
+			"command"		"say_team Behind;vocalize PlayerWatchOutBehind"
+			"text"		"Behind"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team Stair;vocalize PlayerWarnCareful"
+			"text"		"Stair"
+		}
+		"West"
+		{
+			"command"		"say_team Left;vocalize PlayerWarnCareful"
+			"text"		"Left"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Far Left;vocalize PlayerWarnCareful"
+			"text"		"F-Left"
+		}
+	}
+	//--------------------------------------------------------------
+	"Command-Plain-Team"
+	{
+		"Center"
+		{
+			"command"		"say_team Ammo;vocalize PlayerHelp"
+			"text"		"Ammo"
+		}
+		"North"
+		{
+			"command"		"say_team Go;vocalize PlayerMoveOn"
+			"text"		"Go"
+		}
+		"NorthEast"
+		{
+			"command"		"say_team Hurryup;vocalize PlayerHurryUp"
+			"text"		"Hurryup"
+		}
+		"East"
+		{
+			"command"		"say_team Run;vocalize PlayerYellRun"
+			"text"		"Run"
+		}
+		"SouthEast"
+		{
+			"command"		"say_team Stone;vocalize PlayerWarnCareful"
+			"text"		"Stone"
+		}
+		"South"
+		{
+			"command"		"say_team Back;vocalize PlayerBackUp"
+			"text"		"Back"
+		}
+		"SouthWest"
+		{
+			"command"		"say_team Spit;vocalize PlayerWarnCareful"
+			"text"		"Spit"
+		}
+		"West"
+		{
+			"command"		"say_team Followme;vocalize PlayerThisWay"
+			"text"		"Followme"
+		}
+		"NorthWest"
+		{
+			"command"		"say_team Wait;vocalize PlayerWaitHere"
+			"text"		"Wait"
+		}
+	}
+	//--------------------------------------------------------------
+	"Orders,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize smartlook"
+			"text"		"#L4D_rosetta_look"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerMoveOn"
+			"text"		"#L4D_rosetta_letsgo"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize PlayerLeadOn"
+			"text"		"#L4D_rosetta_youtakelead"
+		}
+		"East"
+		{
+			"command"		"vocalize PlayerHurryUp"
+			"text"		"#L4D_rosetta_hurry"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize PlayerNiceJob"
+			"text"		"#L4D_rosetta_nicejob"
+		}
+		"South"
+		{
+			"command"		"vocalize PlayerWaitHere"
+			"text"		"#L4D_rosetta_waithere"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize PlayerToTheRescue"
+			"text"		"#L4D_rosetta_totherescue"
+		}
+		"West"
+		{
+			"command"		"vocalize PlayerWarnCareful"
+			"text"		"#L4D_rosetta_becareful"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize PlayerImWithYou"
+			"text"		"#L4D_rosetta_withyou"
+		}
+	}
+	//--------------------------------------------------------------
+	"QA,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize PlayerAskReady"
+			"text"		"#L4D_rosetta_ready"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerLaugh"
+			"text"		"#L4D_rosetta_laugh"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize PlayerTaunt"
+			"text"		"#L4D_rosetta_taunt"
+		}
+		"East"
+		{
+			"command"		"vocalize PlayerNegative"
+			"text"		"#L4D_rosetta_negative"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize PlayerNo"
+			"text"		"#L4D_rosetta_no"
+		}
+		"South"
+		{
+			"command"		"vocalize PlayerSorry"
+			"text"		"#L4D_rosetta_sorry"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize PlayerYes"
+			"text"		"#L4D_rosetta_yes"
+		}
+		"West"
+		{
+			"command"		"vocalize PlayerHurrah"
+			"text"		"#L4D_rosetta_hurrah"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize PlayerThanks"
+			"text"		"#L4D_rosetta_thankyou"
+		}
+	}
+	//--------------------------------------------------------------
+}

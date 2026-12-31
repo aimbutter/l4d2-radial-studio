@@ -1,0 +1,200 @@
+//Auu Menu
+"RadialMenu"
+{
+	"rm_player"
+	{
+		"Center"
+		{
+			"command"		"warp_far_survivor_here;"
+			"text"		"Warp"
+		}
+		"North"
+		{
+			"command"		"sb_add"
+			"text"		"SurvivorBot"
+		}
+		"NorthEast"
+		{
+			"command"		"give health"
+			"text"		"Revive"
+		}
+		"East"
+		{
+			"command"		"god"
+			"text"		"Godmode"
+		}
+		"SouthEast"
+		{
+			"command"		"director_stop"
+			"text"		"Director OFF"
+		}
+		"South"
+		{
+			"command"		"toggle bot_mimic 1 0;"
+			"text"		"Mimic"
+		}
+		"SouthWest"
+		{
+			"command"		"respawn_all;"
+			"text"		"Respawn All"
+		}
+		"West"
+		{
+			"command"		"toggle nb_stop 1 0"
+			"text"		"Stop NPC"
+		}
+		"NorthWest"
+		{
+			"command"		"sb_takecontrol;"
+			"text"		"Choose Survivor"
+		}
+	}
+	//--------------------------------------------------------------
+	"rm_dbg"
+	{
+		"Center"
+		{
+			"command"		"ent_create point_commentary_node"
+			"text"		"Bubble Ping"
+		}
+		"North"
+		{
+			"command"		"toggle r_drawstaticprops 0 1;"
+			"text"		"Static"
+		}
+		"NorthEast"
+		{
+			"command"		"toggle mat_fullbright 1 2 0;"
+			"text"		"Brightness"
+		}
+		"East"
+		{
+			"command"		"toggle vcollide_wireframe 1 0; toggle mat_queue_mode 0 -1;"
+			"text"		"VCollide"
+		}
+		"SouthEast"
+		{
+			"command"		"toggle r_drawothermodels 2 1;"
+			"text"		"Wireframe"
+		}
+		"South"
+		{
+			"command"		"toggle r_drawclipbrushes 2 1 0;"
+			"text"		"Clips"
+		}
+		"SouthWest"
+		{
+			"command"		"showtriggers_toggle"
+			"text"		"Show Triggers"
+		}
+		"West"
+		{
+			"command"		"toggle nav_edit 1 0"
+			"text"		"Nav Edit"
+		}
+		"NorthWest"
+		{
+			"command"		"developer"
+			"text"		"Developer"
+		}
+	}
+	//--------------------------------------------------------------
+	"Orders,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize smartlook"
+			"text"		"#L4D_rosetta_look"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerMoveOn"
+			"text"		"#L4D_rosetta_letsgo"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize PlayerLeadOn"
+			"text"		"#L4D_rosetta_youtakelead"
+		}
+		"East"
+		{
+			"command"		"vocalize PlayerHurryUp"
+			"text"		"#L4D_rosetta_hurry"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize PlayerNiceJob"
+			"text"		"#L4D_rosetta_nicejob"
+		}
+		"South"
+		{
+			"command"		"vocalize PlayerWaitHere"
+			"text"		"#L4D_rosetta_waithere"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize PlayerToTheRescue"
+			"text"		"#L4D_rosetta_totherescue"
+		}
+		"West"
+		{
+			"command"		"vocalize PlayerWarnCareful"
+			"text"		"#L4D_rosetta_becareful"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize PlayerImWithYou"
+			"text"		"#L4D_rosetta_withyou"
+		}
+	}
+	//--------------------------------------------------------------
+	"QA,Survivor,Alive"
+	{
+		"Center"
+		{
+			"command"		"vocalize PlayerAskReady"
+			"text"		"#L4D_rosetta_ready"
+		}
+		"North"
+		{
+			"command"		"vocalize PlayerLaugh"
+			"text"		"#L4D_rosetta_laugh"
+		}
+		"NorthEast"
+		{
+			"command"		"vocalize PlayerTaunt"
+			"text"		"#L4D_rosetta_taunt"
+		}
+		"East"
+		{
+			"command"		"vocalize PlayerNegative"
+			"text"		"#L4D_rosetta_negative"
+		}
+		"SouthEast"
+		{
+			"command"		"vocalize PlayerNo"
+			"text"		"#L4D_rosetta_no"
+		}
+		"South"
+		{
+			"command"		"vocalize PlayerSorry"
+			"text"		"#L4D_rosetta_sorry"
+		}
+		"SouthWest"
+		{
+			"command"		"vocalize PlayerYes"
+			"text"		"#L4D_rosetta_yes"
+		}
+		"West"
+		{
+			"command"		"vocalize PlayerHurrah"
+			"text"		"#L4D_rosetta_hurrah"
+		}
+		"NorthWest"
+		{
+			"command"		"vocalize PlayerThanks"
+			"text"		"#L4D_rosetta_thankyou"
+		}
+	}
+	//--------------------------------------------------------------
+}
