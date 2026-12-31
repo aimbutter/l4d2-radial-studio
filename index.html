@@ -1159,56 +1159,6 @@
     };
   }
 
-  function createSlot2Data() {
-    return {
-      headerComment: '// Oranges QwQ — Alias Demo',
-      quirks: [],
-      binds: { Characters: 'h', '+yuyan1': 'z', '+yuyan2': 'x', '+yuyan3': 'c', '+yuyan4': 'v' },
-      menus: [
-        makeMenu('Orders***', { Center:{command:'vocalize SmartLook', text:'Look'}, North:{command:'vocalize PlayerMoveOn', text:"Let's go"}, East:{command:'vocalize PlayerHurryUp', text:'Hurry'}, South:{command:'vocalize PlayerWaitHere', text:'Wait'}, West:{command:'vocalize PlayerAlertGiveItem', text:'Take'} }),
-        makeMenu('Orders', { Center:{command:'say_team look!;vocalize SmartLook', text:'Look'}, North:{command:'say_team What?;', text:'What?'}, East:{command:'say_team Hurry up!φ(-ω-*);vocalize PlayerHurryUp', text:'Hurry'}, South:{command:'say_team Wait!ฅ’ω’ฅ;vocalize PlayerWaitHere', text:'Wait'}, SouthWest:{command:'say_team Follow me;vocalize PlayerFollowMe', text:'Follow'} }),
-        makeMenu('Orders*', { Center:{command:'say_team 看这里!;vocalize SmartLook', text:'看这里'}, North:{command:'say_team 什么?;', text:'什么?'}, East:{command:'say_team 快点!φ(-ω-*);vocalize PlayerHurryUp', text:'快点'}, South:{command:'say_team 等一下!ฅ’ω’ฅ;vocalize PlayerWaitHere', text:'等一下'} }),
-        makeMenu('Orders**', { Center:{command:'say_team look!;vocalize SmartLook', text:'Look'}, North:{command:'say_team Back Back!;vocalize PlayerBackUp', text:'Back'}, East:{command:'say_team Hurry up;vocalize PlayerHurryUp', text:'Hurry'} }),
-        makeMenu('QA', { Center:{command:'say_team Everyone ready?;vocalize PlayerAskReady', text:'Ready?'}, North:{command:'vocalize PlayerLaugh', text:'Laugh'}, South:{command:'say_team sorry!!;vocalize PlayerSorry', text:'Sorry'}, West:{command:'say_team Thanks!;vocalize PlayerThanks', text:'Thanks'} }),
-        makeMenu('QA*', { Center:{command:'say_team 都准备好了吗?;vocalize PlayerAskReady', text:'准备好了?'}, South:{command:'say_team 对不起!;vocalize PlayerSorry', text:'对不起'}, West:{command:'say_team 谢谢!;vocalize PlayerThanks', text:'谢谢'} }),
-        makeMenu('xuanzeyuyan', {
-          Center:{command:'go_away_from_keyboard; radialmenu none', text:'IDLE'},
-          NorthEast:{command:'alias +yuyan1 +mouse_menu orders***;alias +yuyan2 +mouse_menu QA***;alias +yuyan3 +mouse_menu Reactions***;alias +yuyan4 +mouse_menu Enemies***;', text:'Remove'},
-          East:{command:'alias +yuyan1 +mouse_menu orders*;alias +yuyan2 +mouse_menu QA*;alias +yuyan3 +mouse_menu Reactions*;alias +yuyan4 +mouse_menu Enemies*;', text:'中文'},
-          South:{command:'+mouse_menu zhunxing', text:'Change colour'},
-          West:{command:'alias +yuyan1 +mouse_menu orders;alias +yuyan2 +mouse_menu QA;alias +yuyan3 +mouse_menu Reactions;alias +yuyan4 +mouse_menu Enemies;', text:'English'},
-          NorthWest:{command:'alias +yuyan1 +mouse_menu orders**;alias +yuyan2 +mouse_menu QA**;', text:'For Versus'}
-        }),
-        makeMenu('Characters', {
-          Center:{command:'+mouse_menu xuanzeyuyan', text:'Choose'},
-          North:{command:'alias +ch1 +mouse_menu Z1; alias +ch2 +mouse_menu Z2;', text:'Zoey'},
-          NorthEast:{command:'alias +ch1 +mouse_menu E1; alias +ch2 +mouse_menu E2;', text:'Ellis'}
-        }),
-        makeMenu('Z1,Survivor,Alive', { Center:{command:'vocalize ConceptBlock035', text:'What?'}, North:{command:'vocalize ConceptBlock585', text:'Hello'}, SouthEast:{command:'vocalize TakeShotgunGroovyZoey', text:'Groovy'} }),
-        makeMenu('E1,Survivor,Alive', { Center:{command:'vocalize C6M2_OpenGate1b', text:'Hey'}, North:{command:'vocalize _c2m3_coaster03', text:'Christmas'}, SouthEast:{command:'vocalize _c2m3_coollight01', text:'Awesome'} }),
-        makeMenu('allvoice', { North:{command:'+ch1; alias -ch1 -mouse_menu', text:'1'}, NorthEast:{command:'+ch2; alias -ch2 -mouse_menu', text:'2'} }),
-        makeMenu('Tank,Survivor', { Center:{command:'say_team Tank Climbing!;vocalize PlayerAlsoWarnTank', text:'Tank Climbing'}, North:{command:'say_team Tank above!;vocalize PlayerAlsoWarnTank', text:'Tank above!'}, East:{command:'say_team Tank right!;vocalize PlayerAlsoWarnTank', text:'Tank right'} }),
-        makeMenu('Eventss', { NorthEast:{command:'+yuyan1;alias -yuyan1 -mouse_menu', text:'Orders'}, South:{command:'+mouse_menu Tank', text:'Tank'} }),
-        makeMenu('zhunxing', { Center:{command:'cl_crosshair_red 138;cl_crosshair_green 43;cl_crosshair_blue 226;', text:'Violet'}, North:{command:'cl_crosshair_red 65;cl_crosshair_green 105;cl_crosshair_blue 225;', text:'Blue'}, East:{command:'cl_crosshair_red 0;cl_crosshair_green 0;cl_crosshair_blue 0;', text:'Black'} }),
-        makeMenu('shoubichangdu', { Center:{command:'cl_viewmodelfovsurvivor 65;', text:'65'}, North:{command:'cl_viewmodelfovsurvivor 70;', text:'75'}, NorthWest:{command:'cl_viewmodelfovsurvivor "110";', text:'110'} })
-      ],
-      kbAct: [
-        { type:'section', command:'blank', label:'#Valve_Movement_Title' },
-        { type:'bind', command:'+forward', label:'#Valve_Move_Forward' },
-        { type:'bind', command:'+back', label:'#Valve_Move_Back' },
-        { type:'section', command:'blank', label:'#Cstrike_Combat_Title' },
-        { type:'bind', command:'+attack', label:'#Cstrike_Fire' },
-        { type:'bind', command:'+reload', label:'#Valve_Reload_Weapon' },
-        { type:'section', command:'blank', label:'VOCALIZER RADIAL MENUS' },
-        { type:'bind', command:'+mouse_menu Characters', label:'Character selection' },
-        { type:'bind', command:'+yuyan1; alias -yuyan1 -mouse_menu', label:'Orders' },
-        { type:'bind', command:'+yuyan2; alias -yuyan2 -mouse_menu', label:'Questions and answers' },
-        { type:'bind', command:'+mouse_menu Eventss', label:'all' },
-        { type:'bind', command:'+mouse_menu allvoice', label:'all Character-specific' }
-      ]
-    };
-  }
-
   function createBlankSlotData() {
     return { headerComment: '// Blank Sandbox Slot', quirks: [], binds: {}, menus: [], kbAct: getVanillaKbAct() };
   }
@@ -1266,13 +1216,9 @@
       } else {
         slotMeta = [
           { id:'slot_1', name:'Main Setup', isTest:false },
-          { id:'slot_2', name:'Alias Demo', isTest:false },
-          { id:'slot_3', name:'Sandbox A (Blank)', isTest:true }
         ];
         localStorage.setItem(STORAGE_INDEX_KEY, JSON.stringify(slotMeta));
         localStorage.setItem(STORAGE_SLOT_PREFIX + 'slot_1', JSON.stringify(createSlot1Data()));
-        localStorage.setItem(STORAGE_SLOT_PREFIX + 'slot_2', JSON.stringify(createSlot2Data()));
-        localStorage.setItem(STORAGE_SLOT_PREFIX + 'slot_3', JSON.stringify(createBlankSlotData()));
       }
       selectSlot(slotMeta[0].id);
     } catch (e) {
