@@ -1,0 +1,1390 @@
+//--------------------------------------------------------------------------------------------------------------
+// ion's Vocalizer: Gambler Response Rule File
+//--------------------------------------------------------------------------------------------------------------
+
+Response iMT_AngelGambler
+{
+	scene "scenes/Gambler/DLC1_C6M1_WeddingWitch09.vcd"  //Ellis look, it's another angel.
+	scene "scenes/Gambler/DLC1_C6M1_WeddingWitch10.vcd"  //Hey, Ellis look, it's another angel.
+}
+Rule iMT_AngelGambler
+{
+	criteria iMT_Angel IsGambler
+	Response iMT_AngelGambler
+}
+
+Response iMT_FantasyGambler
+{
+	scene "scenes/Gambler/DLC1_C6M1_WeddingWitchDead01.vcd"  //That has been a fantasy of mine for a long time.
+}
+Rule iMT_FantasyGambler
+{
+	criteria iMT_Fantasy IsGambler
+	Response iMT_FantasyGambler
+}
+
+Response iMT_HoneymoonGambler
+{
+	scene "scenes/Gambler/DLC1_C6M1_WeddingWitchDead11.vcd"  //Honeymoon's over. Bitch.
+}
+Rule iMT_HoneymoonGambler
+{
+	criteria iMT_Honeymoon IsGambler
+	Response iMT_HoneymoonGambler
+}
+
+Response iMT_PanicGambler
+{
+	scene "scenes/Gambler/WorldC5M3B25.vcd"  //You sure we shouldn't just panic? I mean, I think panic was invented for just this sort of situation.
+}
+Rule iMT_PanicGambler
+{
+	criteria iMT_Panic IsGambler
+	Response iMT_PanicGambler
+}
+
+Response iMT_TrustGambler
+{
+	scene "scenes/Gambler/WorldC1M1B122.vcd"  //I trust you. You look like a man who knows his donuts.
+}
+Rule iMT_TrustGambler
+{
+	criteria iMT_Trust IsGambler
+	Response iMT_TrustGambler
+}
+
+Response iMT_ShitAirGambler
+{
+	scene "scenes/Gambler/DLC1_C6M2_Phase2InWater04.vcd"  //I am breathing shit air into my lungs, it is being absorbed into my bloodstream. I am literally full of shit.
+}
+Rule iMT_ShitAirGambler
+{
+	criteria iMT_ShitAir IsGambler
+	Response iMT_ShitAirGambler
+}
+
+Response iMT_FishGambler
+{
+	scene "scenes/Gambler/DLC1_C6M3_FinaleCinematic03.vcd"  //Don't worry, Ellis. Plenty of fish in the sea.
+	scene "scenes/Gambler/DLC1_C6M3_FinaleCinematic05.vcd"  //Don't worry, Ellis. Plenty of fish in the sea.
+}
+Rule iMT_FishGambler
+{
+	criteria iMT_Fish IsGambler
+	Response iMT_FishGambler
+}
+
+Response iMT_FeelingGambler
+{
+	scene "scenes/Gambler/DLC1_C6M3_Loss11.vcd"  //I'm starting to get that feeling myself.
+	scene "scenes/Gambler/DLC1_C6M3_Loss14.vcd"  //Yeah, I'm starting to get that feeling myself.
+	scene "scenes/Gambler/DLC1_C6M3_Loss15.vcd"  //Yeah, I'm starting to get that feeling myself.
+}
+Rule iMT_FeelingGambler
+{
+	criteria iMT_Feeling IsGambler
+	Response iMT_FeelingGambler
+}
+
+Response iMT_NotDieGambler
+{
+	scene "scenes/Gambler/WorldC5MGoingToDie02.vcd"  //I have not come this far to die now.
+}
+Rule iMT_NotDieGambler
+{
+	criteria iMT_NotDie IsGambler
+	Response iMT_NotDieGambler
+}
+
+Response iMT_EllisStoryInterruptGambler
+{
+	scene "scenes/Gambler/EllisInterrupt08.vcd" then Mechanic iMT_EllisStoryReac01 foo:0 0  //Ellis. Is now the best time?
+}
+Rule iMT_EllisStoryInterruptGambler
+{
+	criteria iMT_EllisStoryInterrupt IsGambler
+	Response iMT_EllisStoryInterruptGambler
+}
+
+Response iMT_EllisStoryInterruptGoatGambler
+{
+	scene "scenes/Gambler/EllisInterrupt08.vcd" then Mechanic iMT_EllisStoryReac01Goat foo:0 0  //Ellis. Is now the best time?
+}
+Rule iMT_EllisStoryInterruptGoatGambler
+{
+	criteria iMT_EllisStoryInterruptGoat IsGambler
+	Response iMT_EllisStoryInterruptGoatGambler
+}
+
+Response iMT_TattoosGambler
+{
+	scene "scenes/Gambler/DLC1_C6M2_Tattoo11.vcd"  //That is never going to happen, Ellis.
+	scene "scenes/Gambler/DLC1_C6M2_Tattoo12.vcd"  //I'm gonna get a tattoo that says "no".
+}
+Rule iMT_TattoosGambler
+{
+	criteria iMT_Tattoos IsGambler
+	Response iMT_TattoosGambler
+}
+
+Response iMT_AllAboardGambler
+{
+	scene "scenes/Gambler/CMTY_LineSend02.vcd"  //Hey Ellis, all aboard! Toot! Toot!
+	scene "scenes/Gambler/CMTY_LineSend03.vcd"  //All aboard! Toot! Toot!
+}
+Rule iMT_AllAboardGambler
+{
+	criteria iMT_AllAboard IsGambler
+	Response iMT_AllAboardGambler
+}
+
+//--------------------------------------------------------------------------------------------------------------
+// Shared
+//--------------------------------------------------------------------------------------------------------------
+
+Response iMT_PlayerHeardBoomerGambler
+{
+	scene "scenes/Gambler/HeardBoomer01.vcd"  //Keep a lookout. I hear a boomer.
+	scene "scenes/Gambler/HeardBoomer02.vcd"  //I hear a boomer.
+	scene "scenes/Gambler/HeardBoomer03.vcd"  //You hear that boomer?
+	scene "scenes/Gambler/HeardBoomer04.vcd"  //You hear that boomer?
+	scene "scenes/Gambler/HeardBoomer05.vcd"  //You hear that boomer? Don't let him spew on you.
+	scene "scenes/Gambler/HeardBoomer06.vcd"  //Boomer around.  Don't shoot him if he's near me! OKAY?
+}
+Rule iMT_PlayerHeardBoomerGambler
+{
+	criteria iMT_PlayerHeardBoomer IsGambler
+	Response iMT_PlayerHeardBoomerGambler
+}
+
+Response iMT_PlayerHeardHunterGambler
+{
+	scene "scenes/Gambler/HeardHunter01.vcd"  //You hear that hunter?
+	scene "scenes/Gambler/HeardHunter02.vcd"  //Pay attention, hunter's around.
+	scene "scenes/Gambler/HeardHunter03.vcd"  //I hear a hunter.
+}
+Rule iMT_PlayerHeardHunterGambler
+{
+	criteria iMT_PlayerHeardHunter IsGambler
+	Response iMT_PlayerHeardHunterGambler
+}
+
+Response iMT_PlayerHeardSmokerGambler
+{
+	scene "scenes/Gambler/HeardSmoker01.vcd"  //There's a Smoker around here.
+	scene "scenes/Gambler/HeardSmoker02.vcd"  //Smoker's around.
+	scene "scenes/Gambler/HeardSmoker03.vcd"  //I hear a smoker.
+	scene "scenes/Gambler/HeardSmoker04.vcd"  //There's a Smoker around here.
+}
+Rule iMT_PlayerHeardSmokerGambler
+{
+	criteria iMT_PlayerHeardSmoker IsGambler
+	Response iMT_PlayerHeardSmokerGambler
+}
+
+Response iMT_PlayerHeardChargerGambler
+{
+	scene "scenes/Gambler/HeardCharger01.vcd"  //Keep your eyes peeled, I hear a charger.
+	scene "scenes/Gambler/HeardCharger02.vcd"  //I hear a charger.
+	scene "scenes/Gambler/HeardCharger03.vcd"  //Charger around, get ready.
+	scene "scenes/Gambler/HeardCharger04.vcd"  //Charger around, get ready.
+	scene "scenes/Gambler/HeardCharger05.vcd"  //Do you hear that charger?
+	scene "scenes/Gambler/HeardCharger06.vcd"  //I hear a charger.
+	scene "scenes/Gambler/HeardCharger07.vcd"  //You hear that charger?
+}
+Rule iMT_PlayerHeardChargerGambler
+{
+	criteria iMT_PlayerHeardCharger IsGambler
+	Response iMT_PlayerHeardChargerGambler
+}
+
+Response iMT_PlayerAlsoWarnChargerGambler
+{
+	scene "scenes/Gambler/WarnCharger01.vcd"  //CHARGER!
+	scene "scenes/Gambler/WarnCharger02.vcd"  //WE GOT A CHARGER!
+	scene "scenes/Gambler/WarnCharger03.vcd"  //CHARGER!
+	scene "scenes/Gambler/WarnCharger04.vcd"  //CHARGER!
+}
+Rule iMT_PlayerAlsoWarnChargerGambler
+{
+	criteria iMT_PlayerAlsoWarnCharger IsGambler
+	Response iMT_PlayerAlsoWarnChargerGambler
+}
+
+Response iMT_PlayerAlsoWarnChargerC1Gambler
+{
+	scene "scenes/Gambler/WarnChargerC101.vcd"  //One Arm!
+	scene "scenes/Gambler/WarnChargerC102.vcd"  //Overalls!
+	scene "scenes/Gambler/WarnChargerC103.vcd"  //Hillbilly!
+}
+Rule iMT_PlayerAlsoWarnChargerC1Gambler
+{
+	criteria iMT_PlayerAlsoWarnCharger IsGambler C1M1orC1M2
+	Response iMT_PlayerAlsoWarnChargerC1Gambler
+}
+
+Response iMT_PlayerHeardJockeyGambler
+{
+	scene "scenes/Gambler/HeardJockey01.vcd"  //I can hear a jockey.
+	scene "scenes/Gambler/HeardJockey02.vcd"  //Jockey's around.
+	scene "scenes/Gambler/HeardJockey03.vcd"  //One of those little jockey bastards is around.
+	scene "scenes/Gambler/HeardJockey04.vcd"  //I can hear a jockey.
+	scene "scenes/Gambler/HeardJockey05.vcd"  //Jockey's around.
+	scene "scenes/Gambler/HeardJockey06.vcd"  //One of those little jockey bastards is around.
+}
+Rule iMT_PlayerHeardJockeyGambler
+{
+	criteria iMT_PlayerHeardJockey IsGambler
+	Response iMT_PlayerHeardJockeyGambler
+}
+
+Response iMT_PlayerAlsoWarnJockeyGambler
+{
+	scene "scenes/Gambler/WarnJockey01.vcd"  //Jockey!
+	scene "scenes/Gambler/WarnJockey02.vcd"  //Jockey!
+	scene "scenes/Gambler/WarnJockey03.vcd"  //Jockey!
+}
+Rule iMT_PlayerAlsoWarnJockeyGambler
+{
+	criteria iMT_PlayerAlsoWarnJockey IsGambler
+	Response iMT_PlayerAlsoWarnJockeyGambler
+}
+
+Response iMT_PlayerAlsoWarnJockeyC1Gambler
+{
+	scene "scenes/Gambler/WarnJockeyC101.vcd"  //Little guy!
+	scene "scenes/Gambler/WarnJockeyC102.vcd"  //Little freak!
+	scene "scenes/Gambler/WarnJockeyC103.vcd"  //Little guy!
+}
+Rule iMT_PlayerAlsoWarnJockeyC1Gambler
+{
+	criteria iMT_PlayerAlsoWarnJockey IsGambler C1M1orC1M2
+	Response iMT_PlayerAlsoWarnJockeyC1Gambler
+}
+
+Response iMT_PlayerHeardSpitterGambler
+{
+	scene "scenes/Gambler/HeardSpitter01.vcd"  //Spitter around.
+	scene "scenes/Gambler/HeardSpitter02.vcd"  //I hear a spitter.
+	scene "scenes/Gambler/HeardSpitter03.vcd"  //There's a spitter around.
+	scene "scenes/Gambler/HeardSpitter04.vcd"  //There's a spitter around.
+	scene "scenes/Gambler/HeardSpitter05.vcd"  //I hear a spitter.
+	scene "scenes/Gambler/HeardSpitter06.vcd"  //There's a spitter around.
+}
+Rule iMT_PlayerHeardSpitterGambler
+{
+	criteria iMT_PlayerHeardSpitter IsGambler
+	Response iMT_PlayerHeardSpitterGambler
+}
+
+Response iMT_PlayerAlsoWarnSpitterGambler
+{
+	scene "scenes/Gambler/WarnSpitter01.vcd"  //Spitter
+	scene "scenes/Gambler/WarnSpitter02.vcd"  //Spitter
+	scene "scenes/Gambler/WarnSpitter03.vcd"  //We got a spitter
+}
+Rule iMT_PlayerAlsoWarnSpitterGambler
+{
+	criteria iMT_PlayerAlsoWarnSpitter IsGambler
+	Response iMT_PlayerAlsoWarnSpitterGambler
+}
+
+Response iMT_PlayerAlsoWarnSpitterC1Gambler
+{
+	scene "scenes/Gambler/WarnSpitterC101.vcd"  //Green thing!
+	scene "scenes/Gambler/WarnSpitterC102.vcd"  //Neck!
+}
+Rule iMT_PlayerAlsoWarnSpitterC1Gambler
+{
+	criteria iMT_PlayerAlsoWarnSpitter IsGambler C1M1orC1M2
+	Response iMT_PlayerAlsoWarnSpitterC1Gambler
+}
+
+Response iMT_PlayerHeardWitchGambler
+{
+	scene "scenes/Gambler/HeardWitch01.vcd"  //Sounds like a witch.
+	scene "scenes/Gambler/HeardWitch02.vcd"  //Sounds like a witch.
+	scene "scenes/Gambler/HeardWitch03.vcd"  //I think I hear my ex-wife...
+	scene "scenes/Gambler/HeardWitch04.vcd"  //Everybody hear that witch?
+	scene "scenes/Gambler/HeardWitch05.vcd"  //I hear a witch.
+}
+Rule iMT_PlayerHeardWitchGambler
+{
+	criteria iMT_PlayerHeardWitch IsGambler
+	Response iMT_PlayerHeardWitchGambler
+}
+
+Response iMT_PlayerHeardWitchC1Gambler
+{
+	scene "scenes/Gambler/HeardWitchC101.vcd"  //Oh there's a sound that's familiar.
+	scene "scenes/Gambler/HeardWitchC102.vcd"  //That sound is familiar.
+	scene "scenes/Gambler/HeardWitchC103.vcd"  //I don't like the sound of this crying.
+	scene "scenes/Gambler/HeardWitchC104.vcd"  //I don't like the sound of this crying.
+	scene "scenes/Gambler/HeardWitchC105.vcd"  //A crying woman, what do you think she's sad the mall's closed?
+	scene "scenes/Gambler/HeardWitchC106.vcd"  //A crying woman, you think she's sad the mall's closed?
+}
+Rule iMT_PlayerHeardWitchC1Gambler
+{
+	criteria iMT_PlayerHeardWitch IsGambler C1M1orC1M2
+	Response iMT_PlayerHeardWitchC1Gambler
+}
+
+Response iMT_PlayerCoughingGambler
+{
+	scene "scenes/Gambler/Cough01.vcd"  //[Coughing from smoke]
+	scene "scenes/Gambler/Cough02.vcd"  //[Coughing from smoke]
+	scene "scenes/Gambler/Cough03.vcd"  //[Coughing from smoke]
+	scene "scenes/Gambler/Cough04.vcd"  //[Coughing from smoke]
+}
+Rule iMT_PlayerCoughingGambler
+{
+	criteria iMT_PlayerCoughing IsGambler
+	Response iMT_PlayerCoughingGambler
+}
+
+Response iMT_PlayerSuggestHealthGambler
+{
+	scene "scenes/Gambler/SuggestHealth01.vcd"  //Heal up!
+	scene "scenes/Gambler/SuggestHealth02.vcd"  //Heal up!
+	scene "scenes/Gambler/SuggestHealth03.vcd"  //Good time to heal.
+	scene "scenes/Gambler/SuggestHealth04.vcd"  //This would be a good time to heal.
+	scene "scenes/Gambler/SuggestHealth05.vcd"  //Maybe you could heal up now.
+	scene "scenes/Gambler/SuggestHealth06.vcd"  //Heal if you need to.
+	scene "scenes/Gambler/SuggestHealthC101.vcd"  //This might be a good time to heal.
+	scene "scenes/Gambler/SuggestHealthC102.vcd"  //Time for people to heal.
+	scene "scenes/Gambler/SuggestHealthC103.vcd"  //Don't forget you can heal yourself.
+	scene "scenes/Gambler/SuggestHealthC104.vcd"  //This is a good time to heal.
+	scene "scenes/Gambler/SuggestHealthC105.vcd"  //Time for people to heal.
+}
+Rule iMT_PlayerSuggestHealthGambler
+{
+	criteria iMT_PlayerSuggestHealth IsGambler
+	Response iMT_PlayerSuggestHealthGambler
+}
+
+Response iMT_PlayerSuggestHealthCoachGambler
+{
+	scene "scenes/Gambler/SuggestHealthCoach01.vcd"  //Coach, you should heal.
+	scene "scenes/Gambler/SuggestHealthCoach02.vcd"  //Coach, don't forget about that health kit.
+	scene "scenes/Gambler/SuggestHealthCoach03.vcd"  //Hey Coach, heal.
+	scene "scenes/Gambler/SuggestHealthCoach04.vcd"  //Hey Coach, heal.
+	scene "scenes/Gambler/SuggestHealthCoach05.vcd"  //Coach, you should maybe heal.
+	scene "scenes/Gambler/SuggestHealthCoach06.vcd"  //Coach, you should heal.
+}
+Rule iMT_PlayerSuggestHealthCoachGambler
+{
+	criteria iMT_PlayerSuggestHealth IsGambler IssuerClose SubjectIsCoach
+	Response iMT_PlayerSuggestHealthCoachGambler
+}
+
+Response iMT_PlayerSuggestHealthMechanicGambler
+{
+	scene "scenes/Gambler/SuggestHealthEllis01.vcd"  //Ellis, heal up.
+	scene "scenes/Gambler/SuggestHealthEllis02.vcd"  //Time to heal Ellis.
+	scene "scenes/Gambler/SuggestHealthEllis03.vcd"  //Come on Ellis, don't be a hero. Use your health kit.
+	scene "scenes/Gambler/SuggestHealthEllis04.vcd"  //Come on Ellis, don't be a hero. Use your health kit.
+}
+Rule iMT_PlayerSuggestHealthMechanicGambler
+{
+	criteria iMT_PlayerSuggestHealth IsGambler IssuerClose SubjectIsMechanic
+	Response iMT_PlayerSuggestHealthMechanicGambler
+}
+
+Response iMT_PlayerSuggestHealthProducerGambler
+{
+	scene "scenes/Gambler/SuggestHealthRochell01.vcd"  //Rochelle, you don't look so good.
+	scene "scenes/Gambler/SuggestHealthRochell02.vcd"  //Rochelle, we need you, heal up.
+	scene "scenes/Gambler/SuggestHealthRochell03.vcd"  //Hey Ro, don't forget that health kit.
+	scene "scenes/Gambler/SuggestHealthRochell04.vcd"  //Hey Ro, don't forget that health kit.
+	scene "scenes/Gambler/SuggestHealthRochell05.vcd"  //Rochelle, you don't look so good.
+	scene "scenes/Gambler/SuggestHealthRochell06.vcd"  //Rochelle, we need you, heal up.
+}
+Rule iMT_PlayerSuggestHealthProducerGambler
+{
+	criteria iMT_PlayerSuggestHealth IsGambler IssuerClose SubjectIsProducer
+	Response iMT_PlayerSuggestHealthProducerGambler
+}
+
+Response iMT_PlayerNiceShotGambler
+{
+	scene "scenes/Gambler/NiceShot01.vcd"  //Nice shot.
+	scene "scenes/Gambler/NiceShot02.vcd"  //Nice shot.
+	scene "scenes/Gambler/NiceShot03.vcd"  //How'dja do that?
+	scene "scenes/Gambler/NiceShot04.vcd"  //Nice shot.
+	scene "scenes/Gambler/NiceShot05.vcd"  //Good shooting.
+	scene "scenes/Gambler/NiceShot06.vcd"  //Nice shooting.
+	scene "scenes/Gambler/NiceShot07.vcd"  //Nice shot!
+	scene "scenes/Gambler/NiceShot08.vcd"  //Nice shot Ace.
+	scene "scenes/Gambler/NiceShot09.vcd"  //Impressive.
+}
+Rule iMT_PlayerNiceShotGambler
+{
+	criteria iMT_PlayerNiceShot IsGambler
+	Response iMT_PlayerNiceShotGambler
+}
+
+Response iMT_PlayerNiceShotCoachGambler
+{
+	scene "scenes/Gambler/NiceShotCoach01.vcd"  //All right Coach.
+	scene "scenes/Gambler/NiceShotCoach02.vcd"  //All right Coach.
+}
+Rule iMT_PlayerNiceShotCoachGambler
+{
+	criteria iMT_PlayerNiceShot IsGambler IssuerClose SubjectIsCoach
+	Response iMT_PlayerNiceShotCoachGambler
+}
+
+Response iMT_PlayerNiceShotMechanicGambler
+{
+	scene "scenes/Gambler/NiceShotMechanic01.vcd"  //You're getting the hang of this Ellis.
+	scene "scenes/Gambler/NiceShotMechanic02.vcd"  //You're getting the hang of this Ellis.
+}
+Rule iMT_PlayerNiceShotMechanicGambler
+{
+	criteria iMT_PlayerNiceShot IsGambler IssuerClose SubjectIsMechanic
+	Response iMT_PlayerNiceShotMechanicGambler
+}
+
+Response iMT_PlayerNiceShotProducerGambler
+{
+	scene "scenes/Gambler/NiceShotProducer01.vcd"  //Damn, Rochelle...
+	scene "scenes/Gambler/NiceShotProducer02.vcd"  //Rochelle... damn!
+	scene "scenes/Gambler/NiceShotProducer03.vcd"  //Damn, Rochelle. Nice.
+}
+Rule iMT_PlayerNiceShotProducerGambler
+{
+	criteria iMT_PlayerNiceShot IsGambler IssuerClose SubjectIsProducer
+	Response iMT_PlayerNiceShotProducerGambler
+}
+
+Response iMT_PlayerGoingToDieGambler
+{
+	scene "scenes/Gambler/GoingToDie01.vcd"  //I really screwed the pooch back there.
+	scene "scenes/Gambler/GoingToDie02.vcd"  //I gotta take better care of myself.
+	scene "scenes/Gambler/GoingToDie03.vcd"  //Not dead yet, but not exactly healthy.
+	scene "scenes/Gambler/GoingToDie04.vcd"  //God damn it! God damn it.  God damn it.
+	scene "scenes/Gambler/GoingToDie05.vcd"  //If I go, you guys gonna miss me.
+	scene "scenes/Gambler/GoingToDie06.vcd"  //I have seriously felt better.
+	scene "scenes/Gambler/GoingToDie07.vcd"  //Pull yourself together man, you're falling apart.
+	scene "scenes/Gambler/GoingToDie08.vcd"  //Don't worry about me, I'll be okay.
+	scene "scenes/Gambler/GoingToDie09.vcd"  //This is not how it's going to end.
+	scene "scenes/Gambler/GoingToDie10.vcd"  //I'm not dead yet!
+	scene "scenes/Gambler/GoingToDie11.vcd"  //You're going to have to do better than that to kill me!
+	scene "scenes/Gambler/GoingToDie12.vcd"  //Quit being a baby, you've felt worse after a night of drinking.
+	scene "scenes/Gambler/GoingToDie13.vcd"  //Ain't this a bitch.
+	scene "scenes/Gambler/GoingToDie14.vcd"  //God damn it I can't believe this.
+	scene "scenes/Gambler/GoingToDie15.vcd"  //Well at least I didn't catch the flu.
+	scene "scenes/Gambler/GoingToDie16.vcd"  //This is some crap
+	scene "scenes/Gambler/GoingToDie17.vcd"  //Don't worry.  I'm not done yet.
+	scene "scenes/Gambler/GoingToDie18.vcd"  //I am sick and tired of being sick and tired.
+	scene "scenes/Gambler/GoingToDie23.vcd"  //What was I thinking coming down here?
+	scene "scenes/Gambler/GoingToDie24.vcd"  //Okay, all right, I can do this. I can do this.
+	scene "scenes/Gambler/GoingToDie25.vcd"  //I'm not going to die down here.
+	scene "scenes/Gambler/GoingToDie26.vcd"  //I am not dying in the middle of nowhere.
+	scene "scenes/Gambler/GoingToDie301.vcd"  //I am not going to make it much longer my friends, I am seriously screwed up.
+	scene "scenes/Gambler/GoingToDie302.vcd"  //All right, I gotta call uncle here.   I need some help.
+	scene "scenes/Gambler/GoingToDie303.vcd"  //Well boys, this looks like its for me.
+	scene "scenes/Gambler/GoingToDie304.vcd"  //Doesn't this beat all.  I am about to die.
+	scene "scenes/Gambler/GoingToDie305.vcd"  //Man, man... It has been a long time since I have felt this bad.
+}
+Rule iMT_PlayerGoingToDieGambler
+{
+	criteria iMT_PlayerGoingToDie IsGambler
+	Response iMT_PlayerGoingToDieGambler
+}
+
+Response iMT_OtherPlayerWasPouncedGambler
+{
+	scene "scenes/Gambler/HunterPouncedC101.vcd"  //Zombie's got him!
+	scene "scenes/Gambler/HunterPouncedC102.vcd"  //Zombie's got him!
+	scene "scenes/Gambler/HunterPouncedC103.vcd"  //Zombie on him!
+}
+Rule iMT_OtherPlayerWasPouncedGambler
+{
+	criteria iMT_OtherPlayerWasPounced IsGambler
+	Response iMT_OtherPlayerWasPouncedGambler
+}
+
+Response iMT_OtherPlayerWasPouncedCoachGambler
+{
+	scene "scenes/Gambler/HunterCoachPounced01.vcd"  //Hunter's got Coach!
+	scene "scenes/Gambler/HunterCoachPounced02.vcd"  //Hunter on Coach!
+}
+Rule iMT_OtherPlayerWasPouncedCoachGambler
+{
+	criteria iMT_OtherPlayerWasPounced IsGambler IssuerClose SubjectIsCoach
+	Response iMT_OtherPlayerWasPouncedCoachGambler
+}
+
+Response iMT_OtherPlayerWasPouncedMechanicGambler
+{
+	scene "scenes/Gambler/HunterEllisPounced01.vcd"  //Hunter's got Ellis!
+	scene "scenes/Gambler/HunterEllisPounced02.vcd"  //Hunter on Ellis!
+	scene "scenes/Gambler/HunterEllisPounced03.vcd"  //Hunter on Ellis!
+	scene "scenes/Gambler/HunterEllisPounced04.vcd"  //Hunter's got Ellis!
+}
+Rule iMT_OtherPlayerWasPouncedMechanicGambler
+{
+	criteria iMT_OtherPlayerWasPounced IsGambler IssuerClose SubjectIsMechanic
+	Response iMT_OtherPlayerWasPouncedMechanicGambler
+}
+
+Response iMT_OtherPlayerWasPouncedProducerGambler
+{
+	scene "scenes/Gambler/HunterPouncedC1Producer01.vcd"  //Zombie on her!
+	scene "scenes/Gambler/HunterPouncedC1Producer02.vcd"  //Get that zombie off her!
+	scene "scenes/Gambler/HunterRochellePounced01.vcd"  //Hunter's got Rochelle!
+	scene "scenes/Gambler/HunterRochellePounced02.vcd"  //Hunter on Rochelle!
+}
+Rule iMT_OtherPlayerWasPouncedProducerGambler
+{
+	criteria iMT_OtherPlayerWasPounced IsGambler IssuerClose SubjectIsProducer
+	Response iMT_OtherPlayerWasPouncedProducerGambler
+}
+
+Response iMT_BattleCryGambler
+{
+	scene "scenes/Gambler/BattleCry01.vcd"  //YEEEAAAAH!
+	scene "scenes/Gambler/BattleCry02.vcd"  //DIE! DIE!
+	scene "scenes/Gambler/BattleCry03.vcd"  //SUCK ON THIS!
+	scene "scenes/Gambler/BattleCry04.vcd"  //YEAH! DIE!
+}
+Rule iMT_BattleCryGambler
+{
+	criteria iMT_BattleCry IsGambler
+	Response iMT_BattleCryGambler
+}
+
+Response iMT_PlayerEquippedItemGambler
+{
+	scene "scenes/Gambler/KillConfirmation01.vcd"  //Got it!
+	scene "scenes/Gambler/KillConfirmation03.vcd"  //Got it!
+	scene "scenes/Gambler/KillConfirmation13.vcd"  //Got it!
+	scene "scenes/Gambler/World131.vcd"  //I got it!
+}
+Rule iMT_PlayerEquippedItemGambler
+{
+	criteria iMT_PlayerEquippedItem IsGambler
+	Response iMT_PlayerEquippedItemGambler
+}
+
+Response iMT_PlayerBreathingGambler
+{
+	scene "scenes/Gambler/Defibrillator10.vcd"  //[gasp for breath]
+	scene "scenes/Gambler/Defibrillator11.vcd"  //[gasp for breath]
+	scene "scenes/Gambler/Defibrillator14.vcd"  //[gasp for breath]
+}
+Rule iMT_PlayerBreathingGambler
+{
+	criteria iMT_PlayerBreathing IsGambler
+	Response iMT_PlayerBreathingGambler
+}
+
+Response iMT_PlayerAnswerReadyGambler
+{
+	scene "scenes/Gambler/TakeMelee01.vcd"  //Hell yeah.
+	scene "scenes/Gambler/TakeMelee02.vcd"  //This feels good.
+	scene "scenes/Gambler/WorldC1M1B34.vcd"  //Now we're talking.
+}
+Rule iMT_PlayerAnswerReadyGambler
+{
+	criteria iMT_PlayerAnswerReady IsGambler
+	Response iMT_PlayerAnswerReadyGambler
+}
+
+Response iMT_PlayerDeathScreamGambler
+{
+	scene "scenes/Gambler/LedgeHangFall01.vcd"  //HEEEEEEEELLLLLPPPPP!!!!!
+	scene "scenes/Gambler/LedgeHangFall02.vcd"  //NOOOOOOOOOOOOOOOO!!!!
+	scene "scenes/Gambler/LedgeHangFall03.vcd"  //WOOOOOAAAAAHHHHHH!!!!
+}
+Rule iMT_PlayerDeathScreamGambler
+{
+	criteria iMT_PlayerDeathScream IsGambler
+	Response iMT_PlayerDeathScreamGambler
+}
+
+Response iMT_PlayerWitchChasingGambler
+{
+	scene "scenes/Gambler/WitchChasing01.vcd"  //Ahhh, I pissed the witch off!
+	scene "scenes/Gambler/WitchChasing02.vcd"  //This bitch is chasing me!
+	scene "scenes/Gambler/WitchChasing03.vcd"  //Witch coming! Witch coming!
+	scene "scenes/Gambler/WitchChasing04.vcd"  //Shoot the witch! Shoot the witch! Shoot the witch!
+	scene "scenes/Gambler/WitchChasing05.vcd"  //Shoot the witch! Shoot the witch! Shoot the witch! What are you doing? Shoot her!
+	scene "scenes/Gambler/WitchChasing06.vcd"  //Ahhh, I pissed the witch off!
+}
+Rule iMT_PlayerWitchChasingGambler
+{
+	criteria iMT_PlayerWitchChasing IsGambler
+	Response iMT_PlayerWitchChasingGambler
+}
+
+Response iMT_PlayerWeddingWitchChasingGambler
+{
+	scene "scenes/Gambler/DLC1_C6M1_WeddingWitchChasing01.vcd"  //Here comes the bride!
+}
+Rule iMT_PlayerWeddingWitchChasingGambler
+{
+	criteria iMT_PlayerWitchChasing IsGambler Isc6m1_riverbank
+	Response iMT_PlayerWeddingWitchChasingGambler
+}
+
+Response iMT_PlayerTeamKillGambler
+{
+	scene "scenes/Gambler/TeamKillAccident01.vcd"  //Don't you think we should be killing the zombies instead?
+	scene "scenes/Gambler/TeamKillAccident02.vcd"  //What in the hell kind of strategy is that?
+	scene "scenes/Gambler/TeamKillAccident03.vcd"  //What?!!?  This is hard enough without you helping the freaks!
+}
+Rule iMT_PlayerTeamKillGambler
+{
+	criteria iMT_PlayerTeamKill IsGambler
+	Response iMT_PlayerTeamKillGambler
+}
+
+Response iMT_PlayerTransitionGambler
+{
+	scene "scenes/Gambler/TransitionClose01.vcd"  //That was WAY too close!
+	scene "scenes/Gambler/TransitionClose02.vcd"  //That was way, WAY too close!
+	scene "scenes/Gambler/TransitionClose03.vcd"  //Man, we got lucky!
+	scene "scenes/Gambler/TransitionClose04.vcd"  //That my friends, is how you do it!
+	scene "scenes/Gambler/TransitionClose05.vcd"  //Happy New Year!
+	scene "scenes/Gambler/TransitionClose06.vcd"  //We got lucky!
+	scene "scenes/Gambler/TransitionClose07.vcd"  //God DAMN, that was close!
+	scene "scenes/Gambler/TransitionClose08.vcd"  //That was a close one.
+	scene "scenes/Gambler/TransitionClose09.vcd"  //At least I made it.
+	scene "scenes/Gambler/TransitionClose10.vcd"  //Well, that was unpleasant.
+	scene "scenes/Gambler/TransitionClose11.vcd"  //We made that by the skin of our teeth.
+	scene "scenes/Gambler/TransitionClose12.vcd"  //That was a little too close.
+}
+Rule iMT_PlayerTransitionGambler
+{
+	criteria iMT_PlayerTransition IsGambler
+	Response iMT_PlayerTransitionGambler
+}
+
+Response iMT_WitchGettingAngryGambler
+{
+	scene "scenes/Gambler/WitchGettingAngry01.vcd"  //Leave the witch alone.
+	scene "scenes/Gambler/WitchGettingAngry02.vcd"  //Can we leave that witch alone?
+	scene "scenes/Gambler/WitchGettingAngry03.vcd"  //Watch out, that witch is getting angry.
+	scene "scenes/Gambler/WitchGettingAngry04.vcd"  //Stay away from the witch.
+}
+Rule iMT_WitchGettingAngryGambler
+{
+	criteria iMT_WitchGettingAngry IsGambler
+	Response iMT_WitchGettingAngryGambler
+}
+
+Response iMT_PlayerIncapacitatedHurtGambler
+{
+	scene "scenes/Gambler/IncapacitatedInjury01.vcd"  //AHHHHH [terrified yell]
+	scene "scenes/Gambler/IncapacitatedInjury02.vcd"  //AHHHHH [terrified yell]
+	scene "scenes/Gambler/IncapacitatedInjury03.vcd"  //AHHHHH [terrified yell]
+	scene "scenes/Gambler/IncapacitatedInjury04.vcd"  //AHHHHH [terrified yell]
+	scene "scenes/Gambler/IncapacitatedInjury05.vcd"  //AHHHHH [terrified yell]
+}
+Rule iMT_PlayerIncapacitatedHurtGambler
+{
+	criteria iMT_PlayerIncapacitatedHurt IsGambler
+	Response iMT_PlayerIncapacitatedHurtGambler
+}
+
+Response iMT_PlayerMournCoachGambler
+{
+	scene "scenes/Gambler/SurvivorMournCoach01.vcd"  //Ahh Coach.
+	scene "scenes/Gambler/SurvivorMournCoach02.vcd"  //Later Coach.
+	scene "scenes/Gambler/SurvivorMournCoach03.vcd"  //Shit Coach, I'll miss you.
+	scene "scenes/Gambler/SurvivorMournCoachC101.vcd"  //I am going to miss you big guy.
+	scene "scenes/Gambler/SurvivorMournCoachC102.vcd"  //Goddamn it coach, what'd you leave me with?
+	scene "scenes/Gambler/SurvivorMournCoachC103.vcd"  //Goddamn it coach, what'd you leave me with?
+}
+Rule iMT_PlayerMournCoachAliveGambler
+{
+	criteria iMT_PlayerMourn IsGambler IssuerClose SubjectIsCoach
+	Response iMT_PlayerMournCoachGambler
+}
+Rule iMT_PlayerMournCoachDeadGambler
+{
+	criteria iMT_PlayerMourn IsGambler IsCoachNear200 IsCoachNotAlive
+	Response iMT_PlayerMournCoachGambler
+}
+
+Response iMT_PlayerMournMechanicGambler
+{
+	scene "scenes/Gambler/SurvivorMournEllis01.vcd"  //Ellis.
+	scene "scenes/Gambler/SurvivorMournEllis02.vcd"  //Ahh Ellis.
+	scene "scenes/Gambler/SurvivorMournEllis03.vcd"  //Ellis, I am surprised you lasted as long as you did.
+	scene "scenes/Gambler/SurvivorMournMechanicC101.vcd"  //He was annoying but he could shoot a gun.
+	scene "scenes/Gambler/SurvivorMournMechanicC102.vcd"  //No time for mourning, let's go.
+	scene "scenes/Gambler/SurvivorMournMechanicC103.vcd"  //He was annoying but he could shoot a gun.
+}
+Rule iMT_PlayerMournMechanicAliveGambler
+{
+	criteria iMT_PlayerMourn IsGambler IssuerClose SubjectIsMechanic
+	Response iMT_PlayerMournMechanicGambler
+}
+Rule iMT_PlayerMournMechanicDeadGambler
+{
+	criteria iMT_PlayerMourn IsGambler IsMechanicNear200 IsMechanicNotAlive
+	Response iMT_PlayerMournMechanicGambler
+}
+
+Response iMT_PlayerMournProducerGambler
+{
+	scene "scenes/Gambler/SurvivorMournProducerC101.vcd"  //I can think of two other people I would have rather seen go first.
+	scene "scenes/Gambler/SurvivorMournProducerC102.vcd"  //Guys, what are we going to do now?
+	scene "scenes/Gambler/SurvivorMournRochelle01.vcd"  //Rochelle.
+	scene "scenes/Gambler/SurvivorMournRochelle02.vcd"  //Ahh shit Rochelle.
+	scene "scenes/Gambler/SurvivorMournRochelle03.vcd"  //Goodnight Rochelle.
+	scene "scenes/Gambler/SurvivorMournRochelle04.vcd"  //There goes repopulating the earth.
+}
+Rule iMT_PlayerMournProducerAliveGambler
+{
+	criteria iMT_PlayerMourn IsGambler IssuerClose SubjectIsProducer
+	Response iMT_PlayerMournProducerGambler
+}
+Rule iMT_PlayerMournProducerDeadGambler
+{
+	criteria iMT_PlayerMourn IsGambler IsProducerNear200 IsProducerNotAlive
+	Response iMT_PlayerMournProducerGambler
+}
+
+Response iMT_PlayerNearExitGambler
+{
+	scene "scenes/Gambler/SafeSpotAhead01.vcd"  //Safe house!
+	scene "scenes/Gambler/SafeSpotAhead02.vcd"  //We got a safe house!
+	scene "scenes/Gambler/SafeSpotAhead03.vcd"  //Safe house ahead!
+	scene "scenes/Gambler/SafeSpotAhead04.vcd"  //There's the safe house!
+}
+Rule iMT_PlayerNearExitGambler
+{
+	criteria iMT_PlayerNearExit IsGambler
+	Response iMT_PlayerNearExitGambler
+}
+
+//--------------------------------------------------------------------------------------------------------------
+// NPC Triggers
+//--------------------------------------------------------------------------------------------------------------
+
+Response iMT_VirgilGambler
+{
+	print " " then orator iMT_Virgil foo:0 0
+}
+Rule iMT_VirgilGambler
+{
+	criteria iMT_Virgil IsGambler
+	Response iMT_VirgilGambler
+}
+
+Response iMT_WhitakerGambler
+{
+	print " " then orator iMT_Whitaker foo:0 0
+}
+Rule iMT_WhitakerGambler
+{
+	criteria iMT_Whitaker IsGambler
+	Response iMT_WhitakerGambler
+}
+
+Response iMT_MoustachioGambler
+{
+	print " " then orator iMT_Moustachio foo:0 0
+}
+Rule iMT_MoustachioGambler
+{
+	criteria iMT_Moustachio IsGambler
+	Response iMT_MoustachioGambler
+}
+
+Response iMT_ChurchGuyGambler
+{
+	print " " then orator iMT_ChurchGuy foo:0 0
+}
+Rule iMT_ChurchGuyGambler
+{
+	criteria iMT_ChurchGuy IsGambler
+	Response iMT_ChurchGuyGambler
+}
+
+Response iMT_BoatmanGambler
+{
+	print " " then orator iMT_Boatman foo:0 0
+}
+Rule iMT_BoatmanGambler
+{
+	criteria iMT_Boatman IsGambler
+	Response iMT_BoatmanGambler
+}
+
+Response iMT_ChopperPilotGambler
+{
+	print " " then orator iMT_ChopperPilot foo:0 0
+}
+Rule iMT_ChopperPilotGambler
+{
+	criteria iMT_ChopperPilot IsGambler
+	Response iMT_ChopperPilotGambler
+}
+
+Response iMT_PlanePilotGambler
+{
+	print " " then orator iMT_PlanePilot foo:0 0
+}
+Rule iMT_PlanePilotGambler
+{
+	criteria iMT_PlanePilot IsGambler
+	Response iMT_PlanePilotGambler
+}
+
+Response iMT_Rescue9Gambler
+{
+	print " " then orator iMT_Rescue9 foo:0 0
+}
+Rule iMT_Rescue9Gambler
+{
+	criteria iMT_Rescue9 IsGambler
+	Response iMT_Rescue9Gambler
+}
+
+Response iMT_SoldiersGambler
+{
+	print " " then orator iMT_Soldiers foo:0 0
+}
+Rule iMT_SoldiersGambler
+{
+	criteria iMT_Soldiers IsGambler
+	Response iMT_SoldiersGambler
+}
+
+//--------------------------------------------------------------------------------------------------------------
+// General Fixes
+//--------------------------------------------------------------------------------------------------------------
+
+Response iMT_SurvivorTauntResponseGambler
+{
+	scene "scenes/Gambler/Taunt01.vcd"  //Suck on that
+	scene "scenes/Gambler/Taunt02.vcd"  //Stick that where the sun don't shine!
+	scene "scenes/Gambler/Taunt03.vcd"  //Take that you mealy-mouthed bastards.
+	scene "scenes/Gambler/Taunt04.vcd"  //Stick it up your ass!
+	scene "scenes/Gambler/Taunt05.vcd"  //Stick that up your ass!
+	scene "scenes/Gambler/Taunt06.vcd"  //We are wiping the floor with you.
+	scene "scenes/Gambler/Taunt07.vcd"  //You don't stand a chance.
+	scene "scenes/Gambler/Taunt08.vcd"  //Give up now!
+	scene "scenes/Gambler/Taunt09.vcd"  //Candyasses!
+}
+Rule iMT_SurvivorTauntResponseGambler
+{
+	criteria ConceptPlayerTaunt IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	forceweight 1000
+	Response iMT_SurvivorTauntResponseGambler
+}
+
+Response iMT_PlayerNegativeGambler
+{
+	scene "scenes/Gambler/HurtCritical01.vcd"  //[pain noise - loud major pain]
+	scene "scenes/Gambler/HurtCritical02.vcd"  //[pain noise - loud major pain]
+	scene "scenes/Gambler/HurtCritical03.vcd"  //[pain noise - loud major pain]
+	scene "scenes/Gambler/HurtCritical04.vcd"  //[pain noise - loud major pain]
+	scene "scenes/Gambler/HurtCritical05.vcd"  //[pain noise - loud major pain]
+	scene "scenes/Gambler/HurtCritical06.vcd"  //[pain noise - loud major pain]
+	scene "scenes/Gambler/HurtCritical07.vcd"  //[pain noise - loud major pain]
+	scene "scenes/Gambler/HurtMajor01.vcd"  //[pain noise - huh]
+	scene "scenes/Gambler/HurtMajor02.vcd"  //[pain noise - ahh]
+	scene "scenes/Gambler/HurtMajor03.vcd"  //[pain noise - oy]
+	scene "scenes/Gambler/HurtMajor04.vcd"  //[pain noise - ugh]
+	scene "scenes/Gambler/HurtMajor05.vcd"  //[pain noise - ugh]
+	scene "scenes/Gambler/HurtMajor06.vcd"  //[pain noise - ugh]
+	scene "scenes/Gambler/HurtMajor07.vcd"  //[pain noise - ugh]
+	scene "scenes/Gambler/HurtMajor08.vcd"  //[pain noise - ugh]
+	scene "scenes/Gambler/HurtMajor09.vcd"  //[pain noise - ugh]
+	scene "scenes/Gambler/HurtMajor10.vcd"  //[pain noise - ugh]
+	scene "scenes/Gambler/HurtMajor11.vcd"  //[pain noise - ugh]
+
+}
+Rule iMT_PlayerNegativeGambler
+{
+	criteria ConceptPlayerNegative IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	forceweight 1000
+	Response iMT_PlayerNegativeGambler
+}
+
+Response iMT_PlayerSorryGambler
+{
+	scene "scenes/Gambler/Sorry01.vcd"  //Excuse me.
+	scene "scenes/Gambler/Sorry02.vcd"  //Excuse me.
+	scene "scenes/Gambler/Sorry03.vcd"  //Forgive me, okay?
+	scene "scenes/Gambler/Sorry04.vcd"  //Well sorry.
+	scene "scenes/Gambler/Sorry05.vcd" then subject PlayerAnswerLostCall foo:0 0  //I'm sorry is that what you want me to say?
+	scene "scenes/Gambler/Sorry06.vcd"  //I'm sorry, okay?
+	scene "scenes/Gambler/Sorry07.vcd"  //Can you forgive me?
+	scene "scenes/Gambler/Sorry08.vcd" then subject PlayerAnswerLostCall foo:0 0  //Don't look at me like that.
+}
+Rule iMT_PlayerSorryGambler
+{
+	criteria ConceptPlayerSorry IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	Response iMT_PlayerSorryGambler
+}
+
+Response iMT_PlayerHurrahGambler
+{
+	scene "scenes/Gambler/Hurrah01.vcd" then any HurrahAlso foo:0 0  //We are walking through the valley of the shadow of death and kicking ass.
+	scene "scenes/Gambler/Hurrah02.vcd" then any HurrahAlso foo:0 0  //It may not be pretty, but we're doing this.
+	scene "scenes/Gambler/Hurrah03.vcd" then any HurrahAlso foo:0 0  //You guys aren't so damn bad.
+	scene "scenes/Gambler/Hurrah04.vcd" then any HurrahAlso foo:0 0  //What do ya know, we're going to make it.
+	scene "scenes/Gambler/Hurrah05.vcd" then any HurrahAlso foo:0 0  //You guys are pretty good.
+	scene "scenes/Gambler/Hurrah06.vcd"  //Aces!
+	scene "scenes/Gambler/Hurrah07.vcd" then any HurrahAlso foo:0 0  //I'm starting to like you guys.
+	scene "scenes/Gambler/Hurrah08.vcd" then any HurrahAlso foo:0 0  //We're makin' it look EASY!
+	scene "scenes/Gambler/Hurrah09.vcd" then any HurrahAlso foo:0 0  //And THAT is how you do that!
+	scene "scenes/Gambler/Hurrah10.vcd" then any HurrahAlso foo:0 0  //We're the four riders of the goddamn apocalypse!
+	scene "scenes/Gambler/Hurrah11.vcd" then any HurrahAlso foo:0 0  //And THAT is how you do it!
+}
+Rule iMT_PlayerHurrahGambler
+{
+	criteria ConceptPlayerHurrah IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	Response iMT_PlayerHurrahGambler
+}
+
+Response iMT_PlayerThanksGambler
+{
+	scene "scenes/Gambler/Thanks01.vcd"  //Thanks.
+	scene "scenes/Gambler/Thanks03.vcd"  //Thanks!
+	scene "scenes/Gambler/Thanks05.vcd"  //I owe you one.
+}
+Rule iMT_PlayerThanksGambler
+{
+	criteria ConceptPlayerThanks IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	forceweight 900
+	Response iMT_PlayerThanksGambler
+}
+
+Response iMT_PlayerThanksCoachGambler
+{
+	scene "scenes/Gambler/Thanks04.vcd"  //Thanks, man, I owe you.
+	scene "scenes/Gambler/ThanksCoach01.vcd"  //Thanks bro.
+}
+Rule iMT_PlayerThanksCoachGambler
+{
+	criteria ConceptPlayerThanks IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler SubjectIsCoach IsSubjectDistNear100
+	forceweight 1000
+	Response iMT_PlayerThanksCoachGambler
+}
+
+Response iMT_PlayerThanksMechanicGambler
+{
+	scene "scenes/Gambler/Thanks04.vcd"  //Thanks, man, I owe you.
+	scene "scenes/Gambler/ThanksEllis01.vcd"  //Thanks killer.
+}
+Rule iMT_PlayerThanksMechanicGambler
+{
+	criteria ConceptPlayerThanks IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler SubjectIsMechanic IsSubjectDistNear100
+	forceweight 1000
+	Response iMT_PlayerThanksMechanicGambler
+}
+
+Response iMT_PlayerThanksProducerGambler
+{
+	scene "scenes/Gambler/ThanksRochelle01.vcd"  //Thanks Ro.
+}
+Rule iMT_PlayerThanksProducerGambler
+{
+	criteria ConceptPlayerThanks IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler SubjectIsProducer IsSubjectDistNear100
+	forceweight 1000
+	Response iMT_PlayerThanksProducerGambler
+}
+
+Response iMT_PlayerYouAreWelcomeGambler
+{
+	scene "scenes/Gambler/YouAreWelcome01.vcd"  //You're welcome.
+	scene "scenes/Gambler/YouAreWelcome02.vcd"  //You're welcome.
+	scene "scenes/Gambler/YouAreWelcome03.vcd"  //You're welcome.
+	scene "scenes/Gambler/YouAreWelcome04.vcd"  //Don't worry about it.
+	scene "scenes/Gambler/YouAreWelcome05.vcd"  //You're welcome.
+	scene "scenes/Gambler/YouAreWelcome06.vcd"  //Don't worry about it.
+	scene "scenes/Gambler/YouAreWelcome07.vcd"  //Don't worry about it.
+	scene "scenes/Gambler/YouAreWelcome08.vcd"  //That's what I'm here for.
+	scene "scenes/Gambler/YouAreWelcome09.vcd"  //That's what I'm here for.
+	scene "scenes/Gambler/YouAreWelcome10.vcd"  //That's what I'm here for.
+	scene "scenes/Gambler/YouAreWelcome11.vcd"  //Anytime.
+	scene "scenes/Gambler/YouAreWelcome12.vcd"  //Anytime.
+	scene "scenes/Gambler/YouAreWelcome13.vcd"  //Anytime.
+	scene "scenes/Gambler/YouAreWelcome14.vcd"  //Sure thing.
+	scene "scenes/Gambler/YouAreWelcome15.vcd"  //Sure thing.
+	scene "scenes/Gambler/YouAreWelcome16.vcd"  //Sure thing.
+	scene "scenes/Gambler/YouAreWelcome17.vcd"  //Sure thing.
+}
+Rule iMT_PlayerYouAreWelcomeGambler
+{
+	criteria ConceptPlayerYouAreWelcome IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	forceweight 900
+	Response iMT_PlayerYouAreWelcomeGambler
+}
+
+Response iMT_PlayerYouAreWelcomeC1Gambler
+{
+	scene "scenes/Gambler/YouAreWelcomeC101.vcd"  //Whatever.
+	scene "scenes/Gambler/YouAreWelcomeC102.vcd"  //Um yeah.
+	scene "scenes/Gambler/YouAreWelcomeC103.vcd"  //Sure.
+	scene "scenes/Gambler/YouAreWelcomeC104.vcd"  //Whatever.
+	scene "scenes/Gambler/YouAreWelcomeC105.vcd"  //Sure.
+	scene "scenes/Gambler/YouAreWelcomeC106.vcd"  //Um yeah.
+	scene "scenes/Gambler/YouAreWelcomeC107.vcd"  //Sure.
+	scene "scenes/Gambler/YouAreWelcomeC108.vcd"  //Whatever.
+	scene "scenes/Gambler/YouAreWelcomeC109.vcd"  //Um yeah.
+}
+Rule iMT_PlayerYouAreWelcomeC1Gambler
+{
+	criteria ConceptPlayerYouAreWelcome IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler ismap_c1m1_hotel
+	forceweight 1000
+	Response iMT_PlayerYouAreWelcomeC1Gambler
+}
+
+Response iMT_PlayerYouAreWelcomeCoachGambler
+{
+	scene "scenes/Gambler/YouAreWelcomeCoach01.vcd"  //No problem, Coach.
+	scene "scenes/Gambler/YouAreWelcomeCoach02.vcd"  //No problem, Coach.
+}
+Rule iMT_PlayerYouAreWelcomeCoachGambler
+{
+	criteria ConceptPlayerYouAreWelcome IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler SubjectIsCoach IsSubjectDistNear100
+	forceweight 950
+	Response iMT_PlayerYouAreWelcomeCoachGambler
+}
+
+Response iMT_PlayerYouAreWelcomeMechanicGambler
+{
+	scene "scenes/Gambler/YouAreWelcomeMechanic01.vcd"  //You owe me, Ellis.
+	scene "scenes/Gambler/YouAreWelcomeMechanic02.vcd"  //You owe me, Ellis.
+}
+Rule iMT_PlayerYouAreWelcomeMechanicGambler
+{
+	criteria ConceptPlayerYouAreWelcome IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler SubjectIsMechanic IsSubjectDistNear100
+	forceweight 950
+	Response iMT_PlayerYouAreWelcomeMechanicGambler
+}
+
+Response iMT_PlayerYouAreWelcomeProducerGambler
+{
+	scene "scenes/Gambler/YouAreWelcomeProducer01.vcd"  //Sure thing, Ro.
+	scene "scenes/Gambler/YouAreWelcomeProducer02.vcd"  //Sure thing, Ro.
+}
+Rule iMT_PlayerYouAreWelcomeProducerGambler
+{
+	criteria ConceptPlayerYouAreWelcome IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler SubjectIsProducer IsSubjectDistNear100
+	forceweight 950
+	Response iMT_PlayerYouAreWelcomeProducerGambler
+}
+
+Response iMT_PlayerToTheRescueRosGambler
+{
+	scene "scenes/Gambler/ToTheRescue01.vcd"  //Relax, Relax I'm coming!
+	scene "scenes/Gambler/ToTheRescue02.vcd"  //I'm on my way!
+	scene "scenes/Gambler/ToTheRescue03.vcd"  //Hold on, coming!
+	scene "scenes/Gambler/ToTheRescue04.vcd"  //I'm on the way!
+}
+Rule iMT_PlayerToTheRescueRosGambler
+{
+	criteria ConceptPlayerToTheRescue IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	forceweight 1000
+	Response iMT_PlayerToTheRescueRosGambler
+}
+
+Response iMT_PlayerHelpGambler
+{
+	scene "scenes/Gambler/Help01.vcd"  //I need some help.
+	scene "scenes/Gambler/Help02.vcd"  //I can't do this on my own, gimme some help!
+	scene "scenes/Gambler/Help03.vcd"  //Somebody want to lend me a hand, here?
+	scene "scenes/Gambler/Help04.vcd"  //Help!
+	scene "scenes/Gambler/Help05.vcd"  //Hey, over here!
+}
+Rule iMT_PlayerHelpGambler
+{
+	criteria ConceptPlayerHelp IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	Response iMT_PlayerHelpGambler
+}
+
+Response iMT_SurvivorSpottedTankC1Gambler
+{
+	scene "scenes/Gambler/WarnTankC101.vcd"  //We have a problem!
+	scene "scenes/Gambler/WarnTankC102.vcd"  //HOLY SHIT! BIG FREAKING ZOMBIE!
+	scene "scenes/Gambler/WarnTankC103.vcd"  //We have a problem!
+	scene "scenes/Gambler/WarnTankC104.vcd"  //HOLY SHIT! BIG FREAKING ZOMBIE!
+}
+Rule iMT_SurvivorSpottedTankC1Gambler
+{
+	criteria ConceptPlayerAlsoWarnTank IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler C1M1orC1M2
+	forceweight 1000
+	Response iMT_SurvivorSpottedTankC1Gambler
+}
+
+Response iMT_SurvivorSpottedBoomerC1Gambler
+{
+	scene "scenes/Gambler/WarnBoomerC101.vcd"  //Fat guy!
+	scene "scenes/Gambler/WarnBoomerC102.vcd"  //Goiter man!
+	scene "scenes/Gambler/WarnBoomerC103.vcd"  //Aunt bee.
+	scene "scenes/Gambler/WarnBoomerC104.vcd"  //Fatty!
+	scene "scenes/Gambler/WarnBoomerC105.vcd"  //Fat guy!
+}
+Rule iMT_SurvivorSpottedBoomerC1Gambler
+{
+	criteria ConceptPlayerAlsoWarnBoomer IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler C1M1orC1M2
+	forceweight 1000
+	Response iMT_SurvivorSpottedBoomerC1Gambler
+}
+
+Response iMT_SurvivorSpottedHunterC1Gambler
+{
+	scene "scenes/Gambler/WarnHunterC101.vcd"  //Jumper!
+	scene "scenes/Gambler/WarnHunterC102.vcd"  //Leaper!
+	scene "scenes/Gambler/WarnHunterC103.vcd"  //Scrawny little bitch I'm gonna kill.
+}
+Rule iMT_SurvivorSpottedHunterC1Gambler
+{
+	criteria ConceptPlayerAlsoWarnHunter IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler C1M1orC1M2
+	forceweight 1000
+	Response iMT_SurvivorSpottedHunterC1Gambler
+}
+
+Response iMT_SurvivorSpottedSmokerC1Gambler
+{
+	scene "scenes/Gambler/WarnSmokerC101.vcd"  //TONGUE!
+	scene "scenes/Gambler/WarnSmokerC102.vcd"  //The smoking thing!
+}
+Rule iMT_SurvivorSpottedSmokerC1Gambler
+{
+	criteria ConceptPlayerAlsoWarnSmoker IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler C1M1orC1M2
+	forceweight 1000
+	Response iMT_SurvivorSpottedSmokerC1Gambler
+}
+
+Response iMT_SurvivorVocalizeBackUpGambler
+{
+	scene "scenes/Gambler/BackUp01.vcd"  //Back it up!
+	scene "scenes/Gambler/BackUp02.vcd"  //Back, back, back!
+	scene "scenes/Gambler/BackUp03.vcd"  //Come on back.
+	scene "scenes/Gambler/BackUp04.vcd"  //Back it up!
+}
+Rule iMT_SurvivorVocalizeBackUpGambler
+{
+	criteria ConceptPlayerBackUp IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	forceweight 1000
+	Response iMT_SurvivorVocalizeBackUpGambler
+}
+
+Response iMT_SurvivorTankPoundGambler
+{
+	scene "scenes/Gambler/TankPound01.vcd"  //Freaking tank is killing me!
+	scene "scenes/Gambler/TankPound02.vcd"  //Freaking tank is killing me!
+	scene "scenes/Gambler/TankPound03.vcd"  //Do you see this big giant thing on me?!?!
+	scene "scenes/Gambler/TankPound04.vcd"  //Do you see this big giant thing on me?!?!
+	scene "scenes/Gambler/TankPound05.vcd"  //Mother of Mercy! This thing is killing me!
+	scene "scenes/Gambler/TankPound06.vcd"  //Mother of Mercy! This thing is killing me!
+}
+Rule iMT_SurvivorTankPoundGambler
+{
+	criteria ConceptPlayerGroundPoundedByTank IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	forceweight 1000
+	Response iMT_SurvivorTankPoundGambler
+}
+
+Response iMT_SurvivorVocalizeEmphaticGoGambler
+{
+	scene "scenes/Gambler/EmphaticGo01.vcd"  //Go!
+	scene "scenes/Gambler/EmphaticGo02.vcd"  //GO!
+	scene "scenes/Gambler/EmphaticGo03.vcd"  //GOOO!
+	scene "scenes/Gambler/EmphaticGo04.vcd"  //Go go go!
+	scene "scenes/Gambler/EmphaticGo05.vcd"  //Let's go. Let's go.
+	scene "scenes/Gambler/EmphaticGo06.vcd"  //GO!
+	scene "scenes/Gambler/EmphaticGo07.vcd"  //Let's go.
+}
+Rule iMT_SurvivorVocalizeEmphaticGoGambler
+{
+	criteria ConceptPlayerEmphaticGo IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	Response iMT_SurvivorVocalizeEmphaticGoGambler
+}
+
+Response iMT_PlayerAreaClearGambler
+{
+	scene "scenes/Gambler/Defibrillator06.vcd"  //Clear!
+}
+Rule iMT_PlayerAreaClearGambler
+{
+	criteria ConceptPlayerAreaClear IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	forceweight 1000
+	Response iMT_PlayerAreaClearGambler
+}
+
+Response iMT_PlayerGettingRevivedGambler
+{
+	scene "scenes/Gambler/GettingRevived01.vcd" then From ReviveFriendDownFinal foo:0 -1.187  //Well, what do I look like?
+	scene "scenes/Gambler/GettingRevived02.vcd" then From ReviveFriendDownFinal foo:0 -1.028  //I'm fine.
+	scene "scenes/Gambler/GettingRevived03.vcd" then From ReviveFriendDownFinal foo:0 -0.742  //You tell me.
+	scene "scenes/Gambler/GettingRevived04.vcd" then From ReviveFriendDownFinal foo:0 -1.062  //Same as always.
+	scene "scenes/Gambler/GettingRevived05.vcd" then From ReviveFriendDownFinal foo:0 -1.538  //Not exactly great.
+	scene "scenes/Gambler/GettingRevived06.vcd" then From ReviveFriendDownFinal foo:0 -1.459  //I'm cool, I'm cool.
+	scene "scenes/Gambler/GettingRevived07.vcd" then From ReviveFriendDownFinal foo:0 -1.846  //I'm good, I'm good. Get me up.
+	scene "scenes/Gambler/GettingRevived08.vcd" then From ReviveFriendDownFinal foo:0 -1.103  //Don't worry about me.
+	scene "scenes/Gambler/GettingRevived09.vcd" then From ReviveFriendDownFinal foo:0 -0.751  //Good enough.
+	scene "scenes/Gambler/GettingRevived10.vcd" then From ReviveFriendDownFinal foo:0 -1.763  //Fine, I'm fine, fine.
+	scene "scenes/Gambler/GettingRevived11.vcd" then From ReviveFriendDownFinal foo:0 -1.961  //Oh I'm super. (sarcastic)
+	scene "scenes/Gambler/GettingRevived12.vcd" then From ReviveFriendDownFinal foo:0 -0.773  //I been better.
+	scene "scenes/Gambler/GettingRevived13.vcd" then From ReviveFriendDownFinal foo:0 -2.200  //Just get me up.
+	scene "scenes/Gambler/GettingRevived14.vcd" then From ReviveFriendDownFinal foo:0 -0.636  //I'll be fine.
+	scene "scenes/Gambler/GettingRevived15.vcd" then From ReviveFriendDownFinal foo:0 -0.803  //Oh I'm great, (sarcastic)
+	scene "scenes/Gambler/GettingRevived16.vcd"  //Fan-freaking-tastic, that's how I am. (sarcastic)
+	scene "scenes/Gambler/GettingRevived17.vcd" then From ReviveFriendDownFinal foo:0 -1.171  //I'll live. Let's go.
+	scene "scenes/Gambler/GettingRevived18.vcd" then From ReviveFriendDownFinal foo:0 -0.669  //Been better.
+	scene "scenes/Gambler/GettingRevived19.vcd" then From ReviveFriendDownFinal foo:0 -0.664  //I've been better.
+	scene "scenes/Gambler/GettingRevived20.vcd" then From ReviveFriendDownFinal foo:0 -1.097  //Don't worry, just get me up.
+}
+Rule iMT_PlayerGettingRevivedGambler
+{
+	criteria ConceptReviveFriendDown IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	forceweight 1000
+	Response iMT_PlayerGettingRevivedGambler
+}
+
+Response iMT_PlayerReviveFriendBGambler
+{
+	scene "scenes/Gambler/ReviveFriendB01.vcd"  //Come on,  still lots to be done.
+	scene "scenes/Gambler/ReviveFriendB02.vcd"  //Rise and shine!
+	scene "scenes/Gambler/ReviveFriendB03.vcd"  //Let's hit the road.
+	scene "scenes/Gambler/ReviveFriendB04.vcd"  //Here we go.
+	scene "scenes/Gambler/ReviveFriendB05.vcd"  //Up and at 'em.
+	scene "scenes/Gambler/ReviveFriendB06.vcd"  //Let's roll.
+	scene "scenes/Gambler/ReviveFriendB07.vcd"  //You owe me one.
+	scene "scenes/Gambler/ReviveFriendB08.vcd"  //Let's have a look at you.
+	scene "scenes/Gambler/ReviveFriendB09.vcd"  //Time to get some revenge.
+	scene "scenes/Gambler/ReviveFriendB10.vcd"  //It's time to get some revenge.
+	scene "scenes/Gambler/ReviveFriendB11.vcd"  //Let's go.
+	scene "scenes/Gambler/ReviveFriendB12.vcd"  //See - all good.
+	scene "scenes/Gambler/ReviveFriendB13.vcd"  //Good as new.
+	scene "scenes/Gambler/ReviveFriendB14.vcd"  //Let's go kill some zombies.
+}
+Rule iMT_PlayerReviveFriendBGambler
+{
+	criteria ConceptReviveFriendDownFinal IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	ApplyContext "ReviveTalk:1:5,Talk:1:1"
+	forceweight 1000
+	Response iMT_PlayerReviveFriendBGambler
+}
+
+Response iMT_PlayerGrabbedByJockeyGambler
+{
+	scene "scenes/Gambler/GrabbedByJockey01.vcd"  //Jockey's got me. (disgusted)
+	scene "scenes/Gambler/GrabbedByJockey02.vcd"  //Shoot this thing on my back!
+	scene "scenes/Gambler/GrabbedByJockey03.vcd"  //Kill this jockey on me!
+	scene "scenes/Gambler/GrabbedByJockey04.vcd"  //Jockey on me!
+	scene "scenes/Gambler/GrabbedByJockey05.vcd"  //Jockey! Jockey!
+	scene "scenes/Gambler/GrabbedByJockey06.vcd"  //Shoot this thing off my back!
+}
+Rule iMT_PlayerGrabbedByJockeyGambler
+{
+	criteria ConceptSurvivorJockeyed IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler
+	ApplyContext "_auto_NoSpotting:1:4"
+	applycontexttoworld
+	forceweight 900
+	Response iMT_PlayerGrabbedByJockeyGambler
+}
+
+Response iMT_PlayerGrabbedByJockeyC1Gambler
+{
+	scene "scenes/Gambler/GrabbedByJockey02.vcd"  //Shoot this thing on my back!
+	scene "scenes/Gambler/GrabbedByJockey06.vcd"  //Shoot this thing off my back!
+}
+Rule iMT_PlayerGrabbedByJockeyC1Gambler
+{
+	criteria ConceptSurvivorJockeyed IsNotCoughing IsGambler IsTalk IsTalkGambler IsWorldTalkGambler C1M1orC1M2
+	ApplyContext "_auto_NoSpotting:1:4"
+	applycontexttoworld
+	forceweight 1000
+	Response iMT_PlayerGrabbedByJockeyC1Gambler
+}
+
+//--------------------------------------------------------------------------------------------------------------
+// Character-Specific Fixes
+//--------------------------------------------------------------------------------------------------------------
+
+Response iMT_C2M3SafeIntro013Gambler
+{
+	scene "scenes/Gambler/WorldC2M3B01.vcd"  //I think we should clarify what constitutes "close".
+}
+Rule iMT_C2M3SafeIntro013Gambler
+{
+	criteria ConceptC2M3SafeIntro013 IsGambler IsNotInStartArea
+	Response iMT_C2M3SafeIntro013Gambler
+}
+
+Response iMT_DLC1_C6M3_SafeRoomConvo05dGambler
+{
+	scene "scenes/Gambler/DLC1_C6M3_SafeRoomConvo12.vcd"  //What? I'm a handsome man.
+	scene "scenes/Gambler/DLC1_C6M3_SafeRoomConvo13.vcd"  //What? I'm a closer.
+	scene "scenes/Gambler/DLC1_C6M3_SafeRoomConvo14.vcd"  //What? I'm a handsome man, what can I tell ya?
+	scene "scenes/Gambler/DLC1_C6M3_SafeRoomConvo15.vcd"  //A-B-C. A;ways be closing.
+}
+Rule iMT_DLC1_C6M3_SafeRoomConvo05dGambler
+{
+	criteria ConceptDLC1_C6M3_SafeRoomConvo05d IsGambler IsNotInStartArea
+	Response iMT_DLC1_C6M3_SafeRoomConvo05dGambler
+}
+
+Response iMT_DLC1_C6M3_SafeRoomConvo02dGambler
+{
+	scene "scenes/Gambler/DLC1_C6M3_SafeRoomConvo03.vcd" then Any DLC1_C6M3_SafeRoomConvo02e foo:0 -3.014  //You got a good feeling about every scumbag that lives on a bridge.
+}
+Rule iMT_DLC1_C6M3_SafeRoomConvo02dGambler
+{
+	criteria ConceptDLC1_C6M3_SafeRoomConvo02d IsGambler IsNotInStartArea
+	Response iMT_DLC1_C6M3_SafeRoomConvo02dGambler
+}
+
+Response iMT_C2M3SafeIntro001Gambler
+{
+	scene "scenes/Gambler/WorldC2M2B22.vcd"  //This is the most RELAXING safe room I've ever been in.
+}
+Rule iMT_C2M3SafeIntro001Gambler
+{
+	criteria ConceptC2M3SafeIntro001 IsGambler IsNotInStartArea
+	Response iMT_C2M3SafeIntro001Gambler
+}
+
+Response iMT_C2M3SafeIntro007Gambler
+{
+	scene "scenes/Gambler/WorldC2M303.vcd"  //Did you see the sign out front?  Cousins only day today.
+}
+Rule iMT_C2M3SafeIntro007Gambler
+{
+	criteria ConceptC2M3SafeIntro007 IsGambler IsNotInStartArea
+	Response iMT_C2M3SafeIntro007Gambler
+}
+
+Response iMT_C5M5_saferoom003Gambler
+{
+	scene "scenes/Gambler/WorldC5M5B04.vcd"  //[chuckles] Okay, allright, let's go.
+}
+Rule iMT_C5M5_saferoom003Gambler
+{
+	criteria ConceptC5M5_saferoom003 IsGambler IsNotInStartArea
+	Response iMT_C5M5_saferoom003Gambler
+}
+
+Response iMT_C2M3SafeIntro012Gambler
+{
+	scene "scenes/Gambler/WorldC2M3B04.vcd"  //Psh! Huh. Several. Easily.
+}
+Rule iMT_C2M3SafeIntro012Gambler
+{
+	criteria ConceptC2M3SafeIntro012 IsGambler IsNotInStartArea
+	Response iMT_C2M3SafeIntro012Gambler
+}
+
+Response iMT_DLC1_C6M3_SafeRoomConvo03dGambler
+{
+	scene "scenes/Gambler/DLC1_C6M3_SafeRoomConvo06.vcd"  //I'm not even going to look.
+	scene "scenes/Gambler/DLC1_C6M3_SafeRoomConvo07.vcd"  //I'm not even going to look, Ellis.
+}
+Rule iMT_DLC1_C6M3_SafeRoomConvo03dGambler
+{
+	criteria ConceptDLC1_C6M3_SafeRoomConvo03d IsGambler IsNotInStartArea
+	Response iMT_DLC1_C6M3_SafeRoomConvo03dGambler
+}
