@@ -1,0 +1,2951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L4D2 Radial Studio</title>
+<style>
+  :root {
+    --bg-0: #0b0d10;
+    --bg-1: #0f1114;
+    --bg-2: #16191e;
+    --bg-3: #1f242c;
+    --bg-4: #272d37;
+    --border: #2c333e;
+    --border-bright: #3e4756;
+    --text-1: #e5e9f0;
+    --text-2: #9aa5b5;
+    --text-3: #647082;
+    --amber: #f59e0b;
+    --amber-dim: rgba(245, 158, 11, 0.14);
+    --green: #22c55e;
+    --green-dim: rgba(34, 197, 94, 0.14);
+    --red: #ef4444;
+    --red-dim: rgba(239, 68, 68, 0.14);
+    --cyan: #38bdf8;
+    --cyan-dim: rgba(56, 189, 248, 0.14);
+    --purple: #a78bfa;
+    --purple-dim: rgba(167, 139, 250, 0.16);
+    --font-display: "Bahnschrift", "DIN Condensed", "Arial Narrow", "Impact", "Segoe UI", system-ui, sans-serif;
+    --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+    --radius: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg-1); color: var(--text-1); font-family: var(--font-sans); font-size: 13px; overflow: hidden; }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+  button { cursor: pointer; background: transparent; border: none; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 1px solid var(--amber); outline-offset: 1px; }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: var(--bg-1); }
+  ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+  /* App Shell */
+  #app { display: flex; flex-direction: column; height: 100vh; width: 100vw; overflow: hidden; }
+
+  /* Header Bar */
+  .studio-header {
+    display: flex; align-items: center; gap: 10px; flex-wrap: nowrap;
+    padding: 0 12px; height: 50px; min-height: 50px;
+    background: var(--bg-0); border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 8px; flex-shrink: 0; padding-right: 10px; border-right: 1px solid var(--border); }
+  .logo-title { font-family: var(--font-display); font-weight: 800; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-1); white-space: nowrap; }
+  .logo-title span { color: var(--amber); }
+
+  /* Slot Bar */
+  .slot-bar { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .slot-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 9px; border-radius: var(--radius);
+    background: var(--bg-2); border: 1px solid var(--border);
+    color: var(--text-2); font-size: 12px; font-weight: 600; white-space: nowrap;
+    transition: all 0.12s;
+  }
+  .slot-pill:hover { border-color: var(--border-bright); color: var(--text-1); }
+  .slot-pill.active { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); }
+  .slot-badge { font-size: 9px; font-weight: 800; letter-spacing: 0.05em; padding: 1px 4px; border-radius: 3px; background: var(--bg-3); color: var(--cyan); border: 1px solid rgba(56,189,248,0.3); }
+
+  .hdr-spacer { flex: 1; min-width: 8px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 5px 10px; border-radius: var(--radius); font-size: 12px; font-weight: 600;
+    background: var(--bg-3); border: 1px solid var(--border); color: var(--text-1);
+    white-space: nowrap; transition: all 0.12s;
+  }
+  .btn:hover:not(:disabled) { background: var(--bg-4); border-color: var(--border-bright); }
+  .btn-amber { background: var(--amber); border-color: var(--amber); color: #0b0d10; font-weight: 700; }
+  .btn-amber:hover:not(:disabled) { background: #fbbf24; border-color: #fbbf24; }
+  .btn-green { background: var(--green-dim); border-color: var(--green); color: var(--green); }
+  .btn-red { background: var(--red-dim); border-color: var(--red); color: var(--red); }
+  .btn-cyan { background: var(--cyan-dim); border-color: var(--cyan); color: var(--cyan); }
+  .btn-dashed { border-style: dashed; border-color: var(--amber); color: var(--amber); background: transparent; }
+  .btn-dashed.active { background: var(--amber-dim); }
+  .btn-sm { padding: 3px 7px; font-size: 11px; }
+  .btn-icon { padding: 4px 6px; }
+
+  /* View Tabs Bar */
+  .sub-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 12px; height: 36px; min-height: 36px;
+    background: var(--bg-2); border-bottom: 1px solid var(--border);
+  }
+  .nav-tabs { display: flex; align-items: center; gap: 2px; height: 100%; }
+  .nav-tab {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 100%; padding: 0 13px;
+    font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-2); border-bottom: 2px solid transparent; transition: all 0.12s;
+  }
+  .nav-tab:hover { color: var(--text-1); }
+  .nav-tab.active { color: var(--amber); border-bottom-color: var(--amber); background: rgba(245,158,11,0.06); }
+  .tab-count { font-family: var(--font-mono); font-size: 10px; padding: 1px 5px; border-radius: 10px; background: var(--bg-3); color: var(--text-2); }
+  .tab-count.err { background: var(--red-dim); color: var(--red); }
+  .tab-count.ok { background: var(--green-dim); color: var(--green); }
+
+  /* Ephemeral Banner */
+  .ephemeral-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 6px 14px; background: repeating-linear-gradient(-45deg, rgba(245,158,11,0.14), rgba(245,158,11,0.14) 10px, rgba(245,158,11,0.06) 10px, rgba(245,158,11,0.06) 20px);
+    border-bottom: 2px dashed var(--amber); color: var(--amber); font-weight: 700; font-size: 12px; letter-spacing: 0.04em;
+  }
+
+  /* Main View Container */
+  .main-area { flex: 1; display: flex; overflow: hidden; min-height: 0; }
+  .view-panel { display: none; flex: 1; width: 100%; height: 100%; overflow: hidden; }
+  .view-panel.active { display: flex; }
+
+  /* 3-Panel Wheel Studio */
+  .panel-left { width: 290px; min-width: 240px; max-width: 340px; background: var(--bg-2); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+  .panel-center { flex: 1; background: var(--bg-1); display: flex; flex-direction: column; overflow: hidden; position: relative; min-width: 0; }
+  .panel-right { width: 320px; min-width: 260px; max-width: 380px; background: var(--bg-2); border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; }
+
+  .panel-tabs { display: flex; border-bottom: 1px solid var(--border); background: var(--bg-1); }
+  .panel-tab { flex: 1; padding: 8px; font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); border-bottom: 2px solid transparent; }
+  .panel-tab.active { color: var(--amber); border-bottom-color: var(--amber); background: var(--bg-2); }
+
+  .panel-controls { padding: 8px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+  .input, .select, .textarea {
+    width: 100%; padding: 6px 8px; border-radius: var(--radius);
+    background: var(--bg-1); border: 1px solid var(--border); color: var(--text-1);
+  }
+  .input:hover, .select:hover, .textarea:hover { border-color: var(--border-bright); }
+  .textarea { font-family: var(--font-mono); font-size: 12px; resize: vertical; line-height: 1.45; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip {
+    padding: 2px 7px; border-radius: 12px; font-size: 11px; font-weight: 600;
+    background: var(--bg-3); border: 1px solid var(--border); color: var(--text-2); cursor: pointer;
+  }
+  .chip:hover { color: var(--text-1); border-color: var(--border-bright); }
+  .chip.active { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); }
+
+  /* Menu List & Folders */
+  .scroll-list { flex: 1; overflow-y: auto; padding: 6px; }
+  .folder-group { margin-bottom: 6px; }
+  .folder-hdr {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 6px; border-radius: 4px; cursor: pointer;
+    font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-2); background: var(--bg-1); border: 1px solid var(--border);
+  }
+  .folder-hdr:hover { color: var(--text-1); }
+  .folder-items { padding: 3px 0 0 6px; display: flex; flex-direction: column; gap: 2px; }
+  .folder-items.collapsed { display: none; }
+
+  .menu-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 5px 8px; border-radius: 4px; cursor: pointer; border: 1px solid transparent;
+    color: var(--text-1); font-size: 12px;
+  }
+  .menu-item:hover { background: var(--bg-3); }
+  .menu-item.active { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); font-weight: 600; }
+  .menu-item-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mini-badges { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .dot-green { background: var(--green); }
+  .dot-cyan { background: var(--cyan); }
+  .dot-red { background: var(--red); }
+  .dot-amber { background: var(--amber); }
+
+  /* Preset Item */
+  .preset-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 6px 8px; border-radius: 4px; background: var(--bg-1); border: 1px solid var(--border);
+    margin-bottom: 4px; cursor: grab;
+  }
+  .preset-item:hover { border-color: var(--amber); }
+  .preset-meta { min-width: 0; }
+  .preset-label { font-weight: 600; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .preset-cmd { font-family: var(--font-mono); font-size: 10px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Center Toolbar & Wheel */
+  .center-toolbar {
+    padding: 8px 12px; background: var(--bg-2); border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .variant-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .alias-bar {
+    padding: 5px 12px; background: rgba(56,189,248,0.06); border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11px;
+  }
+  .alias-pill {
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 4px;
+    background: var(--bg-2); border: 1px solid rgba(56,189,248,0.35); color: var(--cyan); font-family: var(--font-mono); font-size: 11px;
+  }
+  .wheel-stage {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 10px; overflow: hidden; position: relative; gap: 8px;
+    background: radial-gradient(circle at center, rgba(245,158,11,0.04) 0%, transparent 60%);
+  }
+  .wheel-svg-wrap { width: 100%; flex: 1; min-height: 0; max-width: 490px; max-height: 490px; display: flex; align-items: center; justify-content: center; }
+  #radial-svg { width: 100%; height: 100%; user-select: none; }
+  .wedge-shape { fill: #1b2028; stroke: #2c333e; stroke-width: 2; cursor: pointer; transition: fill 0.1s, stroke 0.1s; }
+  .wedge-shape:hover { filter: brightness(1.18); stroke: var(--border-bright); }
+  .wedge-group.cat-voc .wedge-shape { fill: rgba(167,139,250,0.16); stroke: #a78bfa; }
+  .wedge-group.cat-client .wedge-shape { fill: rgba(56,189,248,0.15); stroke: #38bdf8; }
+  .wedge-group.cat-cheat .wedge-shape { fill: rgba(239,68,68,0.16); stroke: #ef4444; }
+  .wedge-group.cat-chat .wedge-shape { fill: rgba(245,158,11,0.16); stroke: #f59e0b; }
+  .wedge-group.cat-util .wedge-shape { fill: rgba(34,197,94,0.16); stroke: #22c55e; }
+  .wedge-group.cat-empty .wedge-shape { fill: #1b2028; stroke: #2c333e; }
+
+  .wedge-group.selected .wedge-shape { stroke: #f59e0b; stroke-width: 3.2; filter: brightness(1.22); }
+  .wedge-group.drag-over .wedge-shape { fill: rgba(56,189,248,0.22); stroke: var(--cyan); stroke-width: 2.5; stroke-dasharray: 5 3; }
+  .wedge-group.flick-active .wedge-shape { fill: rgba(245,158,11,0.28); stroke: var(--amber); stroke-width: 3.2; }
+  .wedge-text { fill: #e5e9f0; font-family: var(--font-sans); font-size: 13px; font-weight: 700; pointer-events: none; text-anchor: middle; dominant-baseline: middle; }
+  .wedge-dir { fill: #647082; font-family: var(--font-mono); font-size: 9px; font-weight: 700; pointer-events: none; text-anchor: middle; letter-spacing: 0.06em; }
+  .wedge-group.selected .wedge-dir, .wedge-group.flick-active .wedge-dir { fill: var(--amber); }
+
+  /* Color Legend */
+  .wheel-legend {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+    padding: 5px 12px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--border);
+    font-size: 11px; color: var(--text-2); flex-shrink: 0;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .legend-swatch { width: 9px; height: 9px; border-radius: 2px; border: 1px solid transparent; }
+
+  /* Simulated Ticker */
+  .sim-ticker {
+    padding: 7px 12px; background: var(--bg-0); border-top: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-2);
+    display: flex; align-items: center; gap: 10px; min-height: 32px;
+  }
+  .sim-ticker strong { color: var(--amber); }
+
+  /* Right Inspector */
+  .insp-section { padding: 11px 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+  .insp-title {
+    font-family: var(--font-display); font-size: 12px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--text-2); display: flex; align-items: center; justify-content: space-between;
+  }
+  .field-label { font-size: 11px; font-weight: 600; color: var(--text-2); margin-bottom: 3px; display: flex; justify-content: space-between; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cmd-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cmd-pill {
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px;
+    font-family: var(--font-mono); font-size: 10px; background: var(--bg-1); border: 1px solid var(--border); color: var(--text-2);
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .cmd-pill.is-menu { border-color: var(--green); color: var(--green); background: var(--green-dim); cursor: pointer; }
+  .cmd-pill.is-alias { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); cursor: pointer; }
+  .cmd-pill.is-client { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); }
+  .cmd-pill.is-cheat { border-color: var(--red); color: #fca5a5; background: var(--red-dim); }
+  .cmd-pill.is-say { border-color: var(--amber); color: var(--amber); background: var(--amber-dim); }
+  .cmd-pill.is-voc { border-color: #a78bfa; color: #c4b5fd; background: rgba(167,139,250,0.12); }
+
+  .warn-box {
+    padding: 7px 9px; border-radius: var(--radius); background: var(--red-dim); border: 1px solid var(--red);
+    color: #fca5a5; font-size: 11px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .warn-box.amber { background: var(--amber-dim); border-color: var(--amber); color: #fcd34d; }
+
+  /* Full View Layouts (kb_act, diagnostics, export) */
+  .split-view { display: flex; flex: 1; width: 100%; height: 100%; overflow: hidden; }
+  .split-main { flex: 1; overflow-y: auto; padding: 14px 18px; }
+  .split-side { width: 300px; min-width: 260px; background: var(--bg-2); border-left: 1px solid var(--border); overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+
+  /* Cards & Tables */
+  .card { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 12px; }
+  .card-hdr { padding: 8px 12px; background: var(--bg-3); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; }
+  .card-body { padding: 10px 12px; }
+  .kb-table { width: 100%; border-collapse: collapse; }
+  .kb-table th { text-align: left; padding: 6px 8px; font-size: 11px; color: var(--text-3); border-bottom: 1px solid var(--border); font-weight: 700; text-transform: uppercase; }
+  .kb-table td { padding: 5px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .kb-table tr:last-child td { border-bottom: none; }
+  .kb-section-row td { background: var(--bg-1); font-family: var(--font-display); font-weight: 800; letter-spacing: 0.07em; color: var(--amber); font-size: 12px; text-transform: uppercase; }
+
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.03em; white-space: nowrap; }
+  .badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(34,197,94,0.4); }
+  .badge-cyan { background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(56,189,248,0.4); }
+  .badge-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(239,68,68,0.4); }
+  .badge-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,0.4); }
+  .badge-muted { background: var(--bg-3); color: var(--text-2); border: 1px solid var(--border); }
+
+  /* Code Preview */
+  .code-wrap { background: var(--bg-0); border: 1px solid var(--border); border-radius: var(--radius); overflow: auto; max-height: calc(100vh - 230px); padding: 10px; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; white-space: pre; }
+  .kv-comment { color: #5c6773; font-style: italic; }
+  .kv-key { color: #38bdf8; }
+  .kv-val { color: #fbbf24; }
+  .kv-brace { color: #94a3b8; }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 100;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--bg-2); border: 1px solid var(--border-bright); border-radius: 8px;
+    width: 100%; max-width: 680px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  }
+  /* Fixed position for Loadout Slot Manager so it never jumps when adding/removing slots */
+  #modal-slots .modal {
+    position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+    width: min(680px, calc(100vw - 32px)); max-height: 75vh;
+  }
+  #modal-slots .modal-body { overflow-y: auto; flex: 1; }
+  .modal-hdr { padding: 12px 16px; background: var(--bg-0); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-family: var(--font-display); font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .modal-ftr { padding: 10px 16px; background: var(--bg-1); border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+
+  /* Dropzone */
+  .dropzone {
+    border: 2px dashed var(--border-bright); border-radius: var(--radius); padding: 20px; text-align: center;
+    background: var(--bg-1); color: var(--text-2); cursor: pointer; transition: all 0.15s;
+  }
+  .dropzone:hover, .dropzone.dragover { border-color: var(--amber); background: var(--amber-dim); color: var(--text-1); }
+
+  /* Global Drop Overlay */
+  .global-drop-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(15,17,20,0.88); z-index: 200;
+    align-items: center; justify-content: center; border: 4px dashed var(--amber);
+    font-family: var(--font-display); font-size: 28px; font-weight: 800; letter-spacing: 0.08em; color: var(--amber);
+  }
+  .global-drop-overlay.show { display: flex; }
+
+  /* Toast */
+  .toast-container { position: fixed; bottom: 16px; right: 16px; z-index: 300; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+  .toast {
+    padding: 8px 12px; border-radius: var(--radius); background: var(--bg-3); border: 1px solid var(--amber);
+    color: var(--text-1); font-size: 12px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    animation: toastIn 0.18s ease-out;
+  }
+  .toast.green { border-color: var(--green); }
+  .toast.red { border-color: var(--red); }
+  .toast.cyan { border-color: var(--cyan); }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .radio-card {
+    display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: var(--radius);
+    background: var(--bg-1); border: 1px solid var(--border); cursor: pointer;
+  }
+  .radio-card.selected { border-color: var(--amber); background: var(--amber-dim); }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-box { background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; }
+  .stat-val { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--amber); }
+  .stat-lbl { font-size: 10px; color: var(--text-3); text-transform: uppercase; font-weight: 700; }
+
+  @media (max-width: 980px) {
+    .panel-left { width: 220px; min-width: 190px; }
+    .panel-right { width: 260px; min-width: 220px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- TOP STUDIO HEADER -->
+  <header class="studio-header">
+    <div class="logo-wrap">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" stroke="#f59e0b" stroke-width="2" fill="#16191e"/>
+        <circle cx="12" cy="12" r="3" fill="#f59e0b"/>
+        <line x1="12" y1="2" x2="12" y2="8" stroke="#f59e0b" stroke-width="1.8"/>
+        <line x1="12" y1="16" x2="12" y2="22" stroke="#f59e0b" stroke-width="1.8"/>
+        <line x1="2" y1="12" x2="8" y2="12" stroke="#f59e0b" stroke-width="1.8"/>
+        <line x1="16" y1="12" x2="22" y2="12" stroke="#f59e0b" stroke-width="1.8"/>
+      </svg>
+      <div class="logo-title">L4D2 <span>RADIAL</span> STUDIO</div>
+    </div>
+
+    <!-- Isolated Loadout Slots -->
+    <div class="slot-bar" id="slot-bar"></div>
+    <button class="btn btn-sm" id="btn-slot-mgr" title="Manage & Rename Loadout Slots">Slots ▾</button>
+
+    <div class="hdr-spacer"></div>
+
+    <!-- Undo / Redo Buttons -->
+    <button class="btn btn-sm" id="btn-undo" title="Undo (Ctrl+Z)" disabled>↩ Undo</button>
+    <button class="btn btn-sm" id="btn-redo" title="Redo (Ctrl+Y / Ctrl+Shift+Z)" disabled>↪ Redo</button>
+
+    <button class="btn btn-sm btn-icon" id="btn-open-help" title="Help &amp; Shortcuts (?)" style="font-weight:800; min-width:28px;">?</button>
+    <button class="btn btn-dashed btn-sm" id="btn-ephemeral" title="Open unsaved in-memory scratchpad">Scratchpad</button>
+    <button class="btn btn-amber btn-sm" id="btn-open-import">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Import Files
+    </button>
+  </header>
+
+  <!-- EPHEMERAL SCRATCHPAD BANNER -->
+  <div class="ephemeral-banner" id="ephemeral-banner" style="display:none;">
+    <span>⚠ EPHEMERAL MODE — YOUR SAVED SLOTS ARE UNTOUCHED (NOTHING WRITTEN TO LOCALSTORAGE)</span>
+    <div style="display:flex; gap:6px;">
+      <button class="btn btn-amber btn-sm" id="btn-save-scratchpad">Save Scratchpad as New Slot</button>
+      <button class="btn btn-sm" id="btn-exit-scratchpad">Exit</button>
+    </div>
+  </div>
+
+  <!-- VIEW TABS -->
+  <nav class="sub-header">
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-view="studio">Wheel Studio <span class="tab-count" id="cnt-menus">0</span></button>
+      <button class="nav-tab" data-view="kbact">kb_act.lst Reader <span class="tab-count" id="cnt-kb">0</span></button>
+      <button class="nav-tab" data-view="diag">Diagnostics <span class="tab-count" id="cnt-diag">0</span></button>
+      <button class="nav-tab" data-view="export">Export &amp; Binds</button>
+    </div>
+    <div style="font-size:11px; color:var(--text-3);" id="save-status">Isolated LocalStorage Active</div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-area">
+    <!-- 1. WHEEL STUDIO VIEW -->
+    <section class="view-panel active" id="view-studio">
+      <!-- Left Panel -->
+      <aside class="panel-left">
+        <div class="panel-tabs">
+          <button class="panel-tab active" data-ltab="menus">Menus</button>
+          <button class="panel-tab" data-ltab="presets">Presets</button>
+        </div>
+
+        <!-- Menus Tab -->
+        <div id="ltab-menus" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+          <div class="panel-controls">
+            <input class="input" id="menu-search" placeholder="Search menu, label, or command...">
+            <div class="chip-row" id="menu-filter-chips">
+              <span class="chip active" data-filter="all">All</span>
+              <span class="chip" data-filter="linked">kb_act</span>
+              <span class="chip" data-filter="sub">Submenus</span>
+              <span class="chip" data-filter="tags">Filtered</span>
+              <span class="chip" data-filter="warn">Warnings</span>
+            </div>
+            <div style="display:flex; gap:4px; align-items:center; justify-content:space-between;">
+              <span style="font-size:11px; color:var(--text-3);" id="menu-count-label">0 menus</span>
+              <div style="display:flex; gap:4px;">
+                <button class="btn btn-sm" id="btn-new-menu">+ New</button>
+                <button class="btn btn-sm" id="btn-dup-menu" title="Duplicate Menu">Dup</button>
+                <button class="btn btn-sm btn-red" id="btn-del-menu" title="Delete Menu">Del</button>
+              </div>
+            </div>
+          </div>
+          <div class="scroll-list" id="menu-list"></div>
+        </div>
+
+        <!-- Presets Tab -->
+        <div id="ltab-presets" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+          <div class="panel-controls">
+            <input class="input" id="preset-search" placeholder="Search vocalize / utility presets...">
+            <div class="chip-row" id="preset-cat-chips">
+              <span class="chip active" data-pcat="all">All</span>
+              <span class="chip" data-pcat="vocalize">Vocalize</span>
+              <span class="chip" data-pcat="chat">Chat</span>
+              <span class="chip" data-pcat="util">Utility</span>
+              <span class="chip" data-pcat="sub">Submenu</span>
+              <span class="chip" data-pcat="practice">Practice</span>
+            </div>
+          </div>
+          <div class="scroll-list" id="preset-list"></div>
+        </div>
+      </aside>
+
+      <!-- Center Wheel Canvas -->
+      <div class="panel-center">
+        <div class="center-toolbar">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="active-menu-title" style="font-family:var(--font-display); font-weight:800; font-size:16px; letter-spacing:0.05em;">—</span>
+            <div class="variant-pills" id="variant-pills"></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <div style="display:flex; background:var(--bg-1); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;">
+              <button class="btn btn-sm" id="btn-mode-edit" style="border:none; border-radius:0; background:var(--amber-dim); color:var(--amber);">Edit Mode</button>
+              <button class="btn btn-sm" id="btn-mode-flick" title="Toggle Test Mode (Shortcut: T)" style="border:none; border-radius:0;">Test</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breadcrumb & Live Alias Bar -->
+        <div class="alias-bar" id="breadcrumb-bar" style="display:none; background:rgba(245,158,11,0.06);">
+          <button class="btn btn-sm" id="btn-nav-back">← Back</button>
+          <span id="breadcrumb-trail" style="font-family:var(--font-mono); color:var(--amber);"></span>
+          <button class="btn btn-sm" id="btn-nav-reset" style="margin-left:auto;">Reset</button>
+        </div>
+        <div class="alias-bar" id="alias-bar" style="display:none;"></div>
+
+        <!-- SVG Wheel Stage -->
+        <div class="wheel-stage" id="wheel-stage">
+          <div class="wheel-svg-wrap">
+            <svg id="radial-svg" viewBox="-260 -260 520 520"></svg>
+          </div>
+          <!-- Category Color Legend -->
+          <div class="wheel-legend" aria-label="Command category color legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:rgba(167,139,250,0.45); border-color:#a78bfa;"></span>Vocalize</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:rgba(56,189,248,0.45); border-color:#38bdf8;"></span>Client / Settings</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:rgba(239,68,68,0.45); border-color:#ef4444;"></span>Cheat / Debug</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:rgba(245,158,11,0.45); border-color:#f59e0b;"></span>Chat</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:rgba(34,197,94,0.45); border-color:#22c55e;"></span>Utility / Submenu</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#1b2028; border-color:#2c333e;"></span>Empty</span>
+          </div>
+        </div>
+
+        <!-- Sim Ticker -->
+        <div class="sim-ticker" id="sim-ticker">
+          <span>READY</span>
+          <span id="sim-ticker-text" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Select a wedge to edit, drag to swap, or press T for Test mode (C to clear wedge).</span>
+        </div>
+      </div>
+
+      <!-- Right Inspector -->
+      <aside class="panel-right">
+        <div class="insp-section">
+          <div class="insp-title">
+            <span>Menu Properties</span>
+            <span class="badge badge-muted" id="insp-raw-header">—</span>
+          </div>
+          <div class="field-label">Base Name</div>
+          <input class="input" id="insp-base-name" placeholder="e.g. Orders or Orders*">
+          <div class="grid-2">
+            <div>
+              <div class="field-label">Team Filter</div>
+              <select class="select" id="insp-team">
+                <option value="">None (Any)</option>
+                <option value="Survivor">Survivor</option>
+                <option value="Infected">Infected</option>
+                <option value="Spectator">Spectator</option>
+              </select>
+            </div>
+            <div>
+              <div class="field-label">Life State</div>
+              <select class="select" id="insp-state">
+                <option value="">None (Any)</option>
+                <option value="Alive">Alive</option>
+                <option value="Dead">Dead</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="insp-section" style="flex:1;">
+          <div class="insp-title">
+            <span>Wedge: <span id="insp-dir-label" style="color:var(--amber);">CENTER</span></span>
+            <div style="display:flex; gap:3px;">
+              <button class="btn btn-sm btn-icon" id="btn-w-prev" title="Previous wedge">◀</button>
+              <button class="btn btn-sm btn-icon" id="btn-w-next" title="Next wedge">▶</button>
+              <button class="btn btn-sm btn-icon" id="btn-w-copy" title="Copy wedge">Copy</button>
+              <button class="btn btn-sm btn-icon" id="btn-w-paste" title="Paste wedge">Paste</button>
+              <button class="btn btn-sm btn-red btn-icon" id="btn-w-clear" title="Clear wedge (Shortcut: C)">Clr</button>
+            </div>
+          </div>
+
+          <div id="insp-warn-area"></div>
+
+          <div>
+            <div class="field-label"><span>Display Text</span><span id="insp-text-len" style="font-family:var(--font-mono); color:var(--text-3);">0 chars</span></div>
+            <input class="input" id="insp-text" placeholder="Short label shown on wheel">
+          </div>
+
+          <div>
+            <div class="field-label">Raw Console Command</div>
+            <textarea class="textarea" id="insp-cmd" rows="4" placeholder="vocalize SmartLook"></textarea>
+          </div>
+
+          <div>
+            <div class="field-label">Quick Insert</div>
+            <div class="chip-row">
+              <button class="chip" id="qi-smartlook">+ ;vocalize SmartLook</button>
+              <button class="chip" id="qi-sayteam">+ say_team </button>
+              <button class="chip" id="qi-submenu">+ +mouse_menu </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label">Parsed Command Breakdown</div>
+            <div class="cmd-pills" id="insp-cmd-pills"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 2. kb_act.lst READER VIEW -->
+    <section class="view-panel" id="view-kbact">
+      <div class="split-view">
+        <div class="split-main">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+            <h2 style="font-family:var(--font-display); font-size:20px; letter-spacing:0.06em; text-transform:uppercase;">kb_act.lst Reader &amp; Editor</h2>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm btn-cyan" id="btn-kb-restore-vanilla" title="Merge missing default L4D2 kb_act.lst entries into this slot">Restore Vanilla Base</button>
+              <button class="btn btn-sm" id="btn-kb-add-sec">+ Add Section</button>
+              <button class="btn btn-sm" id="btn-kb-add-row">+ Add Entry</button>
+              <button class="btn btn-amber btn-sm" id="btn-kb-add-menu">+ Add Custom Menu Entry</button>
+            </div>
+          </div>
+          <div id="kb-vanilla-warn" style="display:none; margin-bottom:10px;"></div>
+          <div id="kb-table-wrap"></div>
+        </div>
+        <aside class="split-side">
+          <div class="insp-title">Summary Stats</div>
+          <div class="stat-grid" id="kb-stats"></div>
+          <div class="insp-title" style="margin-top:6px;">Unlisted Root Menus</div>
+          <p style="font-size:11px; color:var(--text-2);">Menus in <code>radialmenu.txt</code> not directly referenced in <code>kb_act.lst</code>:</p>
+          <div id="kb-unlisted" style="display:flex; flex-direction:column; gap:4px; max-height:360px; overflow-y:auto;"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. DIAGNOSTICS VIEW -->
+    <section class="view-panel" id="view-diag">
+      <div class="split-view">
+        <div class="split-main">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+            <h2 style="font-family:var(--font-display); font-size:20px; letter-spacing:0.06em; text-transform:uppercase;">Diagnostics &amp; Validator</h2>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input class="input" id="diag-search" placeholder="Filter issues..." style="width:180px;">
+              <button class="btn btn-green btn-sm" id="btn-fix-safe">Fix All Safe Issues</button>
+            </div>
+          </div>
+          <div class="chip-row" id="diag-chips" style="margin-bottom:12px;">
+            <span class="chip active" data-dsev="all">All</span>
+            <span class="chip" data-dsev="error">Errors</span>
+            <span class="chip" data-dsev="warn">Warnings</span>
+            <span class="chip" data-dsev="info">Info</span>
+          </div>
+          <div id="diag-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+        <aside class="split-side">
+          <div class="insp-title">Health Breakdown</div>
+          <div class="stat-grid" id="diag-stats"></div>
+          <p style="font-size:11px; color:var(--text-2); line-height:1.5;">
+            Safe auto-fix removes duplicate <code>vocalize vocalize</code> keywords and repairs stray inner quotes around numeric values (e.g. <code>"110"</code> → <code>110</code>) in the <strong>active slot only</strong>.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. EXPORT & BINDS VIEW -->
+    <section class="view-panel" id="view-export">
+      <div class="split-view">
+        <div class="split-main">
+          <div class="chip-row" id="export-tabs" style="margin-bottom:12px;">
+            <button class="chip active" data-etab="radial">radialmenu.txt</button>
+            <button class="chip" data-etab="kbact">kb_act.lst</button>
+            <button class="chip" data-etab="binds">autoexec.cfg Keybind Generator</button>
+            <button class="chip" data-etab="vpk">Build .vpk</button>
+            <button class="chip" data-etab="guide">Install Guide</button>
+          </div>
+          <div id="export-content"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- GLOBAL DRAG OVERLAY -->
+<div class="global-drop-overlay" id="global-drop-overlay">DROP radialmenu.txt / kb_act.lst TO IMPORT</div>
+
+<!-- IMPORT MODAL -->
+<div class="modal-backdrop" id="modal-import">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span>Import radialmenu.txt / kb_act.lst</span>
+      <button class="btn btn-sm" data-close="modal-import">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="dropzone" id="import-dropzone">
+        <strong>Drag &amp; Drop files here</strong> or click to browse (.txt, .lst, .cfg)
+        <div style="font-size:11px; margin-top:4px;">Supports importing <code>radialmenu.txt</code> and <code>kb_act.lst</code> simultaneously.</div>
+        <input type="file" id="import-file-input" multiple accept=".txt,.lst,.cfg" style="display:none;">
+      </div>
+      <div>
+        <div class="field-label">Or Paste Raw File Content</div>
+        <textarea class="textarea" id="import-paste" rows="5" placeholder='Paste radialmenu.txt or kb_act.lst text here...'></textarea>
+        <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+          <button class="btn btn-sm" id="btn-parse-paste">Detect &amp; Preview Pasted Text</button>
+        </div>
+      </div>
+      <div id="import-preview" style="display:none;"></div>
+      <div>
+        <div class="field-label">Destination (Protects your existing slots)</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;" id="import-dest-group">
+          <label class="radio-card selected"><input type="radio" name="impdest" value="new" checked><div><strong>New Isolated Test Slot</strong><div style="font-size:10px; color:var(--text-2);">Safe default. Never overwrites.</div></div></label>
+          <label class="radio-card"><input type="radio" name="impdest" value="scratchpad"><div><strong>Ephemeral Scratchpad</strong><div style="font-size:10px; color:var(--text-2);">In-memory only, unsaved.</div></div></label>
+          <label class="radio-card"><input type="radio" name="impdest" value="merge"><div><strong>Merge into Current Slot</strong><div style="font-size:10px; color:var(--text-2);">Adds/updates parsed menus.</div></div></label>
+          <label class="radio-card"><input type="radio" name="impdest" value="replace"><div><strong>Replace Current Slot</strong><div style="font-size:10px; color:var(--red);">Overwrites active slot data.</div></div></label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn" data-close="modal-import">Cancel</button>
+      <button class="btn btn-amber" id="btn-confirm-import" disabled>Confirm Import</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLOT MANAGER MODAL -->
+<div class="modal-backdrop" id="modal-slots">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span>Loadout Slot Manager</span>
+      <button class="btn btn-sm" data-close="modal-slots">✕</button>
+    </div>
+    <div class="modal-body" id="slot-mgr-body"></div>
+    <div class="modal-ftr">
+      <button class="btn btn-sm" id="btn-sm-import-json">Import Slot (.json)</button>
+      <input type="file" id="json-import-input" accept=".json" style="display:none;">
+      <button class="btn btn-amber btn-sm" id="btn-sm-new">+ New Blank Slot</button>
+      <button class="btn btn-sm" data-close="modal-slots">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- HELP & SHORTCUTS MODAL -->
+<div class="modal-backdrop" id="modal-help">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-hdr">
+      <span>Help &amp; Keyboard Shortcuts</span>
+      <button class="btn btn-sm" data-close="modal-help">✕</button>
+    </div>
+    <div class="modal-body" style="font-size:12px; line-height:1.6;">
+      <div>
+        <div class="insp-title" style="margin-bottom:6px;">Keyboard Shortcuts</div>
+        <table class="kb-table">
+          <tbody>
+            <tr><td><span class="badge badge-amber">T</span></td><td>Toggle <strong>Test</strong> mode on/off</td></tr>
+            <tr><td><span class="badge badge-amber">C</span></td><td>Clear the currently selected wedge</td></tr>
+            <tr><td><span class="badge badge-cyan">Ctrl + Z</span></td><td>Undo last change (up to 50 steps)</td></tr>
+            <tr><td><span class="badge badge-cyan">Ctrl + Y</span> / <span class="badge badge-cyan">Ctrl + Shift + Z</span></td><td>Redo undone change</td></tr>
+            <tr><td><span class="badge badge-muted">Esc</span></td><td>Close any open modal</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="insp-title" style="margin-bottom:6px;">Command Color Coding</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <span class="badge" style="background:rgba(167,139,250,0.2); border:1px solid #a78bfa; color:#c4b5fd;">Vanilla Vocalize</span>
+          <span class="badge badge-cyan">Client / Settings</span>
+          <span class="badge badge-red">Cheat / Debug</span>
+          <span class="badge badge-amber">Chat</span>
+          <span class="badge badge-green">Utility / Submenu</span>
+          <span class="badge badge-muted">Empty</span>
+        </div>
+      </div>
+      <div>
+        <div class="insp-title" style="margin-bottom:4px;">VPK &amp; Addon Image Specs</div>
+        <p style="color:var(--text-2);">Use <strong>Export &amp; Binds → Build .vpk</strong> to compile a Valve VPK v1 archive containing <code>scripts/radialmenu.txt</code>, <code>scripts/kb_act.lst</code>, and <code>addoninfo.txt</code>. Any uploaded image is automatically center-cropped and resized to <strong>128×128 JPEG</strong> (<code>addonimage.jpg</code>) as required by Left 4 Dead 2.</p>
+      </div>
+      <div>
+        <div class="insp-title" style="margin-bottom:4px;">Tips</div>
+        <ul style="padding-left:18px; color:var(--text-2);">
+          <li>Double-click any slot pill in the top header bar (or open <strong>Slots ▾</strong>) to rename a slot.</li>
+          <li>Drag wedges onto each other in <strong>Edit Mode</strong> to swap positions.</li>
+          <li>Wedges using <code>iMT_</code> vocalize tokens will display a warning because they require iMT talker files from ion's Vocalizer or Vox's.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="modal-ftr">
+      <button class="btn btn-amber btn-sm" data-close="modal-help">Got it</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const DIRS = ['Center','North','NorthEast','East','SouthEast','South','SouthWest','West','NorthWest'];
+  const DIR_LABELS = { Center:'CTR', North:'N', NorthEast:'NE', East:'E', SouthEast:'SE', South:'S', SouthWest:'SW', West:'W', NorthWest:'NW' };
+  const STORAGE_INDEX_KEY = 'l4d2_rs_slot_index_v1';
+  const STORAGE_SLOT_PREFIX = 'l4d2_rs_slot_';
+  const IMT_WARNING_MSG = "This vocalize uses iMT — you may need iMT files (from the talker folder) from ion's Vocalizer or Vox's to make it work.";
+  const GITHUB_REPO_URL = 'https://github.com/aimbutter/l4d2-radial-studio/';
+  const DEMO_SOURCES = [
+    { id: 'demo_0', name: 'Demo: OMGOT', rad: 'demos/radialmenu.txt', kb: 'demos/kb_act_2.lst', fallbackKb: 'demos/kb_act.lst' },
+    { id: 'demo_1', name: "Demo 1: ion's Vocalizer", rad: 'demos/radialmenu (1).txt', kb: 'demos/kb_act (1).lst' },
+    { id: 'demo_2', name: 'Demo 2: Survival', rad: 'demos/radialmenu (2).txt', kb: 'demos/kb_act (2).lst' },
+    { id: 'demo_3', name: 'Demo 3: Tank Callouts', rad: 'demos/radialmenu (3).txt', kb: 'demos/kb_act (3).lst' },
+    { id: 'demo_4', name: 'Demo 4: Auu Menu', rad: 'demos/radialmenu (4).txt', kb: 'demos/kb_act (4).lst' }
+  ];
+
+  // State
+  let slotMeta = []; // [{id, name, isTest}]
+  let activeSlotId = null;
+  let activeSlotData = null; // { headerComment, menus: [], kbAct: [], quirks: [], binds: {} }
+  let ephemeralMode = false;
+  let ephemeralData = null;
+
+  let currentView = 'studio';
+  let activeMenuIdx = 0;
+  let selectedDir = 'Center';
+  let menuFilter = 'all';
+  let presetCat = 'all';
+  let diagFilter = 'all';
+  let exportTab = 'radial';
+  let flickMode = false;
+  let flickActiveDir = null;
+  let clipboardWedge = null;
+  let navHistory = [];
+  let aliasTable = {}; // { "+yuyan1": "Orders*", ... }
+  let pendingImport = null;
+
+  // Undo / Redo History (up to 50 snapshots per session)
+  const MAX_HISTORY = 50;
+  let undoStack = [];
+  let redoStack = [];
+  let inputUndoArmed = false;
+
+  // VPK Builder State (no default/sample image)
+  let vpkConfig = {
+    title: 'My Custom Radial Menu',
+    version: '1.0',
+    author: 'L4D2 Player',
+    description: 'Custom radial menu built with L4D2 Radial Studio.',
+    filename: 'custom_radial_menu.vpk'
+  };
+  let vpkAddonImageBytes = null; // Uint8Array | null
+  let vpkAddonImageName = '';
+  let vpkAddonImagePreviewUrl = '';
+
+  // Helpers
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const toast = (msg, cls='') => {
+    const el = document.createElement('div');
+    el.className = 'toast ' + cls;
+    el.textContent = msg;
+    $('toast-container').appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  };
+
+  function copyToClipboard(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast(okMsg, 'green')).catch(() => fallbackCopy(text, okMsg));
+    } else {
+      fallbackCopy(text, okMsg);
+    }
+  }
+  function fallbackCopy(text, okMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast(okMsg, 'green'); } catch { toast('Copy failed', 'red'); }
+    ta.remove();
+  }
+
+  // Command Category Classifier (for SVG wheel & inspector pills)
+  function classifyCommandCategory(cmdRaw) {
+    const cmd = (cmdRaw || '').trim();
+    if (!cmd) return 'empty';
+    const low = cmd.toLowerCase();
+    // Cheat / Debug
+    if (/\b(sv_cheats|god|noclip|ent_|sm_|z_spawn)\b/.test(low) || /\bgive\s+/.test(low)) return 'cheat';
+    // Utility / Submenu
+    if (/\+mouse_menu\b/.test(low) || /\b(go_away_from_keyboard|radialmenu)\b/.test(low)) return 'util';
+    // Chat
+    if (/(^|;\s*)(say|say_team)\s+/.test(low)) return 'chat';
+    // Client Commands / Gameplay Settings
+    if (/\b(cl_|thirdpersonshoulder|bind|alias|crosshair|interp)\b/.test(low)) return 'client';
+    // Vanilla Vocalize
+    if (/\bvocalize\b/.test(low)) return 'voc';
+    return 'client';
+  }
+
+  // Undo / Redo helpers
+  function updateUndoRedoButtons() {
+    $('btn-undo').disabled = undoStack.length === 0;
+    $('btn-redo').disabled = redoStack.length === 0;
+  }
+
+  function clearHistory() {
+    undoStack = [];
+    redoStack = [];
+    updateUndoRedoButtons();
+  }
+
+  function pushUndo() {
+    const d = curData();
+    if (!d) return;
+    undoStack.push(JSON.stringify(d));
+    if (undoStack.length > MAX_HISTORY) undoStack.shift();
+    redoStack = [];
+    updateUndoRedoButtons();
+  }
+
+  function applySnapshot(snapshotStr) {
+    const parsed = JSON.parse(snapshotStr);
+    if (ephemeralMode) ephemeralData = parsed;
+    else activeSlotData = parsed;
+    if (activeMenuIdx >= parsed.menus.length) activeMenuIdx = Math.max(0, parsed.menus.length - 1);
+    saveActiveSlot();
+    rebuildAliasTable();
+    renderAll();
+  }
+
+  function performUndo() {
+    if (!undoStack.length) return;
+    const d = curData();
+    redoStack.push(JSON.stringify(d));
+    const prev = undoStack.pop();
+    applySnapshot(prev);
+    updateUndoRedoButtons();
+    toast('Undid last change', 'cyan');
+  }
+
+  function performRedo() {
+    if (!redoStack.length) return;
+    const d = curData();
+    undoStack.push(JSON.stringify(d));
+    const next = redoStack.pop();
+    applySnapshot(next);
+    updateUndoRedoButtons();
+    toast('Redid change', 'cyan');
+  }
+
+  // Menu Header & Factory Helpers
+  function parseMenuHeader(rawHeader) {
+    const parts = rawHeader.split(',').map(p => p.trim());
+    const baseName = parts[0] || 'Menu';
+    let team = '', state = '';
+    parts.slice(1).forEach(tag => {
+      const low = tag.toLowerCase();
+      if (low === 'survivor') team = 'Survivor';
+      else if (low === 'infected') team = 'Infected';
+      else if (low === 'spectator') team = 'Spectator';
+      else if (low === 'alive') state = 'Alive';
+      else if (low === 'dead') state = 'Dead';
+    });
+    return { rawHeader, baseName, team, state };
+  }
+
+  function buildRawHeader(m) {
+    const parts = [m.baseName];
+    if (m.team) parts.push(m.team);
+    if (m.state) parts.push(m.state);
+    return parts.join(',');
+  }
+
+  function makeMenu(rawHeader, presetSlots) {
+    const h = parseMenuHeader(rawHeader);
+    const slots = {};
+    DIRS.forEach(dir => {
+      slots[dir] = (presetSlots && presetSlots[dir])
+        ? { command: presetSlots[dir].command || '', text: presetSlots[dir].text || '' }
+        : { command: '', text: '' };
+    });
+    return { ...h, slots };
+  }
+
+  const PRESETS = [
+    { cat:'vocalize', label:'SmartLook', cmd:'vocalize SmartLook' },
+    { cat:'vocalize', label:'Move On', cmd:'vocalize PlayerMoveOn' },
+    { cat:'vocalize', label:'Lead On', cmd:'vocalize PlayerLeadOn' },
+    { cat:'vocalize', label:'Hurry Up', cmd:'vocalize PlayerHurryUp' },
+    { cat:'vocalize', label:'Wait Here', cmd:'vocalize PlayerWaitHere' },
+    { cat:'vocalize', label:'Follow Me', cmd:'vocalize PlayerFollowMe' },
+    { cat:'vocalize', label:'Stay Together', cmd:'vocalize PlayerStayTogether' },
+    { cat:'vocalize', label:'Help!', cmd:'vocalize PlayerHelp' },
+    { cat:'vocalize', label:'Sorry', cmd:'vocalize PlayerSorry' },
+    { cat:'vocalize', label:'Thanks', cmd:'vocalize PlayerThanks' },
+    { cat:'vocalize', label:'Yes', cmd:'vocalize PlayerYes' },
+    { cat:'vocalize', label:'No', cmd:'vocalize PlayerNo' },
+    { cat:'vocalize', label:'Laugh', cmd:'vocalize PlayerLaugh' },
+    { cat:'vocalize', label:'Taunt', cmd:'vocalize PlayerTaunt' },
+    { cat:'vocalize', label:'Warn Tank', cmd:'vocalize PlayerAlsoWarnTank' },
+    { cat:'vocalize', label:'Warn Witch', cmd:'vocalize PlayerAlsoWarnWitch' },
+    { cat:'vocalize', label:'Warn Boomer', cmd:'vocalize PlayerAlsoWarnBoomer' },
+    { cat:'vocalize', label:'Warn Hunter', cmd:'vocalize PlayerAlsoWarnHunter' },
+    { cat:'vocalize', label:'Warn Smoker', cmd:'vocalize PlayerAlsoWarnSmoker' },
+    { cat:'chat', label:'Pill here', cmd:'say_team Pill here!;vocalize SmartLook' },
+    { cat:'chat', label:'Kit here', cmd:'say_team Kit here!;vocalize SmartLook' },
+    { cat:'chat', label:'Molotov here', cmd:'say_team Molotov here!;vocalize SmartLook' },
+    { cat:'chat', label:'Pipe here', cmd:'say_team Pipe bomb here!;vocalize SmartLook' },
+    { cat:'chat', label:'Bile here', cmd:'say_team Bile here!;vocalize SmartLook' },
+    { cat:'util', label:'Go AFK', cmd:'go_away_from_keyboard; radialmenu none' },
+    { cat:'util', label:'FOV 90', cmd:'cl_viewmodelfovsurvivor 90;' },
+    { cat:'util', label:'FOV 110', cmd:'cl_viewmodelfovsurvivor 110;' },
+    { cat:'practice', label:'Thirdperson', cmd:'thirdpersonshoulder' },
+    { cat:'practice', label:'Spawn Tank', cmd:'z_spawn tank' }
+  ];
+
+  const LOC_MAP = {
+    '#Valve_Movement_Title': 'Movement',
+    '#Valve_Move_Forward': 'Move forward',
+    '#Valve_Move_Back': 'Move back',
+    '#Valve_Move_Left': 'Move left',
+    '#Valve_Move_Right': 'Move right',
+    '#L4D_Walk': 'Walk',
+    '#Valve_Jump': 'Jump',
+    '#Valve_Duck': 'Crouch',
+    '#Cstrike_Combat_Title': 'Combat',
+    '#Cstrike_Fire': 'Fire',
+    '#L4D_melee_ability': 'Shove / Melee',
+    '#L4D_zoom': 'Zoom',
+    '#Valve_Reload_Weapon': 'Reload',
+    '#Valve_Previous_Weapon': 'Previous weapon',
+    '#Valve_Next_Weapon': 'Next weapon',
+    '#Valve_Last_Weapon_Used': 'Last weapon',
+    '#Valve_Communication_Title': 'Communication',
+    '#Valve_Use_Voice_Communication': 'Use mic',
+    '#L4D_vote_yes': 'Vote Yes',
+    '#L4D_vote_no': 'Vote No',
+    '#L4D_orders': 'Orders',
+    '#L4D_questions': 'Questions & Answers',
+    '#Valve_Chat_Message': 'Chat message',
+    '#Valve_Team_Message': 'Team message',
+    '#Cstrike_Menu_Title': 'Menus',
+    '#Cstrike_Select_Team': 'Change team',
+    '#Valve_Display_Scores': 'Scoreboard',
+    '#Valve_Miscellaneous_Title': 'Miscellaneous',
+    '#Valve_Use_Items': 'Use',
+    '#Valve_Flashlight': 'Flashlight',
+    '#Valve_Spray_Logo': 'Spray logo',
+    '#Valve_Take_Screen_Shot': 'Screenshot',
+    '#Valve_Quit_Game': 'Quit'
+  };
+
+  const DEFAULT_CONFLICT_KEYS = new Set(['w','a','s','d','r','e','f','q','space','ctrl','shift','mouse1','mouse2','1','2','3','4','5','tab','y','u','t','escape']);
+
+  function hasImtVocalize(data) {
+    const d = data || curData();
+    if (!d || !Array.isArray(d.menus)) return false;
+    return d.menus.some(m => DIRS.some(dir => /\bvocalize\s+[^\s;"]*imt_/i.test(m.slots[dir]?.command || '')));
+  }
+
+  function hasVanillaKbActBase(data) {
+    const d = data || curData();
+    if (!d || !Array.isArray(d.kbAct)) return false;
+    const cmds = new Set(d.kbAct.filter(r => r.type === 'bind').map(r => (r.command || '').trim().toLowerCase()));
+    const required = ['+forward', '+back', '+attack', '+jump', '+use'];
+    return required.every(k => cmds.has(k));
+  }
+
+  async function tryLoadRemoteDemos() {
+    // Only auto-fetch on http/https (e.g., Vercel deployment)
+    if (!/^https?:$/i.test(window.location.protocol)) return;
+    if (localStorage.getItem('l4d2_rs_demos_loaded_v1')) return;
+    const loaded = [];
+    for (const demo of DEMO_SOURCES) {
+      try {
+        const radRes = await fetch(encodeURI(demo.rad));
+        if (!radRes.ok) continue;
+        const radText = await radRes.text();
+        const parsedRad = parseRadialMenuTxt(radText);
+        let kbAct = [];
+        let kbRes = await fetch(encodeURI(demo.kb));
+        if (!kbRes.ok && demo.fallbackKb) kbRes = await fetch(encodeURI(demo.fallbackKb));
+        if (kbRes.ok) kbAct = parseKbActLst(await kbRes.text());
+        else kbAct = getVanillaKbAct();
+        loaded.push({
+          id: demo.id,
+          name: demo.name,
+          isTest: true,
+          data: {
+            headerComment: parsedRad.headerComment || `// Loaded from ${demo.rad}`,
+            quirks: parsedRad.quirks || [],
+            binds: {},
+            menus: parsedRad.menus || [],
+            kbAct
+          }
+        });
+      } catch (e) {
+        // Ignore missing demo files silently
+      }
+    }
+    if (loaded.length) {
+      loaded.forEach(item => {
+        if (!slotMeta.some(s => s.id === item.id)) {
+          slotMeta.push({ id: item.id, name: item.name, isTest: true });
+        }
+        localStorage.setItem(STORAGE_SLOT_PREFIX + item.id, JSON.stringify(item.data));
+      });
+      saveIndex();
+      localStorage.setItem('l4d2_rs_demos_loaded_v1', '1');
+      renderSlotBar();
+      toast(`Loaded ${loaded.length} demo slot(s) from demos/`, 'cyan');
+    }
+  }
+
+  // Diagnostics Engine
+  function runDiagnostics() {
+    const d = curData();
+    const issues = [];
+    if (!d) return issues;
+    const seenHeaders = new Map();
+    const allBaseLower = new Set(d.menus.map(m => m.baseName.toLowerCase()));
+    const allRawLower = new Set(d.menus.map(m => m.rawHeader.toLowerCase()));
+
+    (d.quirks || []).forEach(q => issues.push({ sev:'error', title:'Import Syntax Quirk', desc:q, menuIdx:-1, dir:'' }));
+
+    if (!hasVanillaKbActBase(d)) {
+      issues.push({
+        sev: 'warn',
+        title: 'Missing Vanilla kb_act.lst Base',
+        desc: 'Without the default L4D2 keybind base (+forward, +back, +attack, +jump, +use), the "Edit/Change keyboard buttons" screen will not show properly in Settings. Click "Restore Vanilla Base" in the kb_act.lst Reader tab.',
+        menuIdx: -1,
+        dir: ''
+      });
+    }
+    return { ...h, slots };
+  }
+
+  // Starter Slots
+  function createSlot1Data() {
+    return {
+      headerComment: '// L4D2 Radial Studio — Main Setup',
+      quirks: [],
+      binds: { Orders: 'z', QA: 'x', Enemies: 'c', Here: 'v' },
+      menus: [
+        makeMenu('Orders', {
+          Center:{command:'vocalize SmartLook', text:'Look'}, North:{command:'vocalize PlayerMoveOn', text:"Let's go"},
+          NorthEast:{command:'vocalize PlayerLeadOn', text:'Lead'}, East:{command:'vocalize PlayerHurryUp', text:'Hurry'},
+          SouthEast:{command:'vocalize PlayerYellRun', text:'Run'}, South:{command:'vocalize PlayerWaitHere', text:'Wait'},
+          SouthWest:{command:'vocalize PlayerFollowMe', text:'Follow'}, West:{command:'vocalize PlayerAlertGiveItem', text:'Take'},
+          NorthWest:{command:'vocalize PlayerStayTogether', text:'Together'}
+        }),
+        makeMenu('QA', {
+          Center:{command:'vocalize PlayerAskReady', text:'Ready?'}, North:{command:'vocalize PlayerLaugh', text:'Laugh'},
+          NorthEast:{command:'vocalize PlayerTaunt', text:'Taunt'}, East:{command:'vocalize PlayerFriendlyFire', text:'Stop FF'},
+          SouthEast:{command:'vocalize PlayerNo', text:'No'}, South:{command:'vocalize PlayerSorry', text:'Sorry'},
+          SouthWest:{command:'vocalize PlayerYes', text:'Yes'}, West:{command:'vocalize PlayerHurrah', text:'Hurrah'},
+          NorthWest:{command:'vocalize PlayerThanks', text:'Thanks'}
+        }),
+        makeMenu('Enemies', {
+          Center:{command:'vocalize PlayerHelp', text:'Help'}, North:{command:'vocalize PlayerAlsoWarnTank', text:'Tank'},
+          NorthEast:{command:'vocalize PlayerAlsoWarnBoomer', text:'Boomer'}, East:{command:'vocalize PlayerAlsoWarnHunter', text:'Hunter'},
+          SouthEast:{command:'vocalize PlayerAlsoWarnSmoker', text:'Smoker'}, South:{command:'vocalize PlayerAlsoWarnWitch', text:'Witch'},
+          SouthWest:{command:'vocalize iMT_PlayerAlsoWarnJockey', text:'Jockey'}, West:{command:'vocalize iMT_PlayerAlsoWarnSpitter', text:'Spitter'},
+          NorthWest:{command:'vocalize iMT_PlayerAlsoWarnCharger', text:'Charger'}
+        }),
+        makeMenu('Here', {
+          Center:{command:'say_team Pill here!;vocalize SmartLook', text:'Pill'}, North:{command:'say_team Pipe bomb here!;vocalize SmartLook', text:'Pipe'},
+          NorthEast:{command:'say_team Bile here!;vocalize SmartLook', text:'Bile'}, East:{command:'say_team Adrenaline here!;vocalize SmartLook', text:'Adren'},
+          SouthEast:{command:'say_team Molotov here!;vocalize SmartLook', text:'Molly'}, South:{command:'say_team Kit here!;vocalize SmartLook', text:'Kit'},
+          SouthWest:{command:'say_team Laser sight here!;vocalize SmartLook', text:'Laser'}, West:{command:'say_team Alarm car!;vocalize SmartLook', text:'Alarm'},
+          NorthWest:{command:'say_team Defib here!;vocalize SmartLook', text:'Defib'}
+        })
+      ],
+      kbAct: [
+        { type:'section', command:'blank', label:'#Valve_Movement_Title' },
+        { type:'bind', command:'+forward', label:'#Valve_Move_Forward' },
+        { type:'bind', command:'+back', label:'#Valve_Move_Back' },
+        { type:'bind', command:'+use', label:'#Valve_Use_Items' },
+        { type:'section', command:'blank', label:'VOCALIZER RADIAL MENUS' },
+        { type:'bind', command:'+mouse_menu Orders', label:'Orders' },
+        { type:'bind', command:'+mouse_menu QA', label:'Questions & Answers' },
+        { type:'bind', command:'+mouse_menu Enemies', label:'Enemies' },
+        { type:'bind', command:'+mouse_menu Here', label:'Item Callouts' }
+      ]
+    };
+  }
+
+  function createSlot2Data() {
+    return {
+      headerComment: '// Oranges QwQ — Alias Demo',
+      quirks: [],
+      binds: { Characters: 'h', '+yuyan1': 'z', '+yuyan2': 'x', '+yuyan3': 'c', '+yuyan4': 'v' },
+      menus: [
+        makeMenu('Orders***', { Center:{command:'vocalize SmartLook', text:'Look'}, North:{command:'vocalize PlayerMoveOn', text:"Let's go"}, East:{command:'vocalize PlayerHurryUp', text:'Hurry'}, South:{command:'vocalize PlayerWaitHere', text:'Wait'}, West:{command:'vocalize PlayerAlertGiveItem', text:'Take'} }),
+        makeMenu('Orders', { Center:{command:'say_team look!;vocalize SmartLook', text:'Look'}, North:{command:'say_team What?;', text:'What?'}, East:{command:'say_team Hurry up!φ(-ω-*);vocalize PlayerHurryUp', text:'Hurry'}, South:{command:'say_team Wait!ฅ’ω’ฅ;vocalize PlayerWaitHere', text:'Wait'}, SouthWest:{command:'say_team Follow me;vocalize PlayerFollowMe', text:'Follow'} }),
+        makeMenu('Orders*', { Center:{command:'say_team 看这里!;vocalize SmartLook', text:'看这里'}, North:{command:'say_team 什么?;', text:'什么?'}, East:{command:'say_team 快点!φ(-ω-*);vocalize PlayerHurryUp', text:'快点'}, South:{command:'say_team 等一下!ฅ’ω’ฅ;vocalize PlayerWaitHere', text:'等一下'} }),
+        makeMenu('Orders**', { Center:{command:'say_team look!;vocalize SmartLook', text:'Look'}, North:{command:'say_team Back Back!;vocalize PlayerBackUp', text:'Back'}, East:{command:'say_team Hurry up;vocalize PlayerHurryUp', text:'Hurry'} }),
+        makeMenu('QA', { Center:{command:'say_team Everyone ready?;vocalize PlayerAskReady', text:'Ready?'}, North:{command:'vocalize PlayerLaugh', text:'Laugh'}, South:{command:'say_team sorry!!;vocalize PlayerSorry', text:'Sorry'}, West:{command:'say_team Thanks!;vocalize PlayerThanks', text:'Thanks'} }),
+        makeMenu('QA*', { Center:{command:'say_team 都准备好了吗?;vocalize PlayerAskReady', text:'准备好了?'}, South:{command:'say_team 对不起!;vocalize PlayerSorry', text:'对不起'}, West:{command:'say_team 谢谢!;vocalize PlayerThanks', text:'谢谢'} }),
+        makeMenu('xuanzeyuyan', {
+          Center:{command:'go_away_from_keyboard; radialmenu none', text:'IDLE'},
+          NorthEast:{command:'alias +yuyan1 +mouse_menu orders***;alias +yuyan2 +mouse_menu QA***;alias +yuyan3 +mouse_menu Reactions***;alias +yuyan4 +mouse_menu Enemies***;', text:'Remove'},
+          East:{command:'alias +yuyan1 +mouse_menu orders*;alias +yuyan2 +mouse_menu QA*;alias +yuyan3 +mouse_menu Reactions*;alias +yuyan4 +mouse_menu Enemies*;', text:'中文'},
+          South:{command:'+mouse_menu zhunxing', text:'Change colour'},
+          West:{command:'alias +yuyan1 +mouse_menu orders;alias +yuyan2 +mouse_menu QA;alias +yuyan3 +mouse_menu Reactions;alias +yuyan4 +mouse_menu Enemies;', text:'English'},
+          NorthWest:{command:'alias +yuyan1 +mouse_menu orders**;alias +yuyan2 +mouse_menu QA**;', text:'For Versus'}
+        }),
+        makeMenu('Characters', {
+          Center:{command:'+mouse_menu xuanzeyuyan', text:'Choose'},
+          North:{command:'alias +ch1 +mouse_menu Z1; alias +ch2 +mouse_menu Z2;', text:'Zoey'},
+          NorthEast:{command:'alias +ch1 +mouse_menu E1; alias +ch2 +mouse_menu E2;', text:'Ellis'}
+        }),
+        makeMenu('Z1,Survivor,Alive', { Center:{command:'vocalize ConceptBlock035', text:'What?'}, North:{command:'vocalize ConceptBlock585', text:'Hello'}, SouthEast:{command:'vocalize TakeShotgunGroovyZoey', text:'Groovy'} }),
+        makeMenu('E1,Survivor,Alive', { Center:{command:'vocalize C6M2_OpenGate1b', text:'Hey'}, North:{command:'vocalize _c2m3_coaster03', text:'Christmas'}, SouthEast:{command:'vocalize _c2m3_coollight01', text:'Awesome'} }),
+        makeMenu('allvoice', { North:{command:'+ch1; alias -ch1 -mouse_menu', text:'1'}, NorthEast:{command:'+ch2; alias -ch2 -mouse_menu', text:'2'} }),
+        makeMenu('Tank,Survivor', { Center:{command:'say_team Tank Climbing!;vocalize PlayerAlsoWarnTank', text:'Tank Climbing'}, North:{command:'say_team Tank above!;vocalize PlayerAlsoWarnTank', text:'Tank above!'}, East:{command:'say_team Tank right!;vocalize PlayerAlsoWarnTank', text:'Tank right'} }),
+        makeMenu('Eventss', { NorthEast:{command:'+yuyan1;alias -yuyan1 -mouse_menu', text:'Orders'}, South:{command:'+mouse_menu Tank', text:'Tank'} }),
+        makeMenu('zhunxing', { Center:{command:'cl_crosshair_red 138;cl_crosshair_green 43;cl_crosshair_blue 226;', text:'Violet'}, North:{command:'cl_crosshair_red 65;cl_crosshair_green 105;cl_crosshair_blue 225;', text:'Blue'}, East:{command:'cl_crosshair_red 0;cl_crosshair_green 0;cl_crosshair_blue 0;', text:'Black'} }),
+        makeMenu('shoubichangdu', { Center:{command:'cl_viewmodelfovsurvivor 65;', text:'65'}, North:{command:'cl_viewmodelfovsurvivor 70;', text:'75'}, NorthWest:{command:'cl_viewmodelfovsurvivor "110";', text:'110'} })
+      ],
+      kbAct: [
+        { type:'section', command:'blank', label:'#Valve_Movement_Title' },
+        { type:'bind', command:'+forward', label:'#Valve_Move_Forward' },
+        { type:'bind', command:'+back', label:'#Valve_Move_Back' },
+        { type:'section', command:'blank', label:'#Cstrike_Combat_Title' },
+        { type:'bind', command:'+attack', label:'#Cstrike_Fire' },
+        { type:'bind', command:'+reload', label:'#Valve_Reload_Weapon' },
+        { type:'section', command:'blank', label:'VOCALIZER RADIAL MENUS' },
+        { type:'bind', command:'+mouse_menu Characters', label:'Character selection' },
+        { type:'bind', command:'+yuyan1; alias -yuyan1 -mouse_menu', label:'Orders' },
+        { type:'bind', command:'+yuyan2; alias -yuyan2 -mouse_menu', label:'Questions and answers' },
+        { type:'bind', command:'+mouse_menu Eventss', label:'all' },
+        { type:'bind', command:'+mouse_menu allvoice', label:'all Character-specific' }
+      ]
+    };
+  }
+
+  function createBlankSlotData() {
+    return { headerComment: '// Blank Sandbox Slot', quirks: [], binds: {}, menus: [], kbAct: getVanillaKbAct() };
+  }
+
+  function getVanillaKbAct() {
+    return [
+      { type:'section', command:'blank', label:'#Valve_Movement_Title' },
+      { type:'bind', command:'+forward', label:'#Valve_Move_Forward' },
+      { type:'bind', command:'+back', label:'#Valve_Move_Back' },
+      { type:'bind', command:'+moveleft', label:'#Valve_Move_Left' },
+      { type:'bind', command:'+moveright', label:'#Valve_Move_Right' },
+      { type:'bind', command:'+speed', label:'#L4D_Walk' },
+      { type:'bind', command:'+jump', label:'#Valve_Jump' },
+      { type:'bind', command:'+duck', label:'#Valve_Duck' },
+      { type:'section', command:'blank', label:'#Cstrike_Combat_Title' },
+      { type:'bind', command:'+attack', label:'#Cstrike_Fire' },
+      { type:'bind', command:'+attack2', label:'#L4D_melee_ability' },
+      { type:'bind', command:'+zoom', label:'#L4D_zoom' },
+      { type:'bind', command:'+reload', label:'#Valve_Reload_Weapon' },
+      { type:'bind', command:'invprev', label:'#Valve_Previous_Weapon' },
+      { type:'bind', command:'invnext', label:'#Valve_Next_Weapon' },
+      { type:'bind', command:'lastinv', label:'#Valve_Last_Weapon_Used' },
+      { type:'section', command:'blank', label:'#Valve_Communication_Title' },
+      { type:'bind', command:'+voicerecord', label:'#Valve_Use_Voice_Communication' },
+      { type:'bind', command:'Vote Yes', label:'#L4D_vote_yes' },
+      { type:'bind', command:'Vote No', label:'#L4D_vote_no' },
+      { type:'bind', command:'+mouse_menu Orders', label:'#L4D_orders' },
+      { type:'bind', command:'+mouse_menu QA', label:'#L4D_questions' },
+      { type:'bind', command:'messagemode', label:'#Valve_Chat_Message' },
+      { type:'bind', command:'messagemode2', label:'#Valve_Team_Message' },
+      { type:'section', command:'blank', label:'#Cstrike_Menu_Title' },
+      { type:'bind', command:'chooseteam', label:'#Cstrike_Select_Team' },
+      { type:'bind', command:'+showscores', label:'#Valve_Display_Scores' },
+      { type:'bind', command:'slot1', label:'#L4D360UI_Controller_Primary' },
+      { type:'bind', command:'slot2', label:'#L4D360UI_Controller_Secondary' },
+      { type:'bind', command:'slot3', label:'#L4D360UI_Controller_Grenade' },
+      { type:'bind', command:'slot4', label:'#L4D360UI_Controller_Healthpack' },
+      { type:'bind', command:'slot5', label:'#L4D360UI_Controller_Pills' },
+      { type:'bind', command:'motd', label:'#L4D_MOTD' },
+      { type:'section', command:'blank', label:'#Valve_Miscellaneous_Title' },
+      { type:'bind', command:'+use', label:'#Valve_Use_Items' },
+      { type:'bind', command:'impulse 100', label:'#Valve_Flashlight' },
+      { type:'bind', command:'impulse 201', label:'#Valve_Spray_Logo' },
+      { type:'bind', command:'jpeg', label:'#Valve_Take_Screen_Shot' },
+      { type:'bind', command:'quit', label:'#Valve_Quit_Game' }
+    ];
+  }
+
+  // Storage
+  function loadSlots() {
+    try {
+      const idx = JSON.parse(localStorage.getItem(STORAGE_INDEX_KEY) || 'null');
+      if (Array.isArray(idx) && idx.length) {
+        slotMeta = idx;
+      } else {
+        slotMeta = [
+          { id:'slot_1', name:'Main Setup', isTest:false },
+          { id:'slot_2', name:'Alias Demo', isTest:false },
+          { id:'slot_3', name:'Sandbox A (Blank)', isTest:true }
+        ];
+        localStorage.setItem(STORAGE_INDEX_KEY, JSON.stringify(slotMeta));
+        localStorage.setItem(STORAGE_SLOT_PREFIX + 'slot_1', JSON.stringify(createSlot1Data()));
+        localStorage.setItem(STORAGE_SLOT_PREFIX + 'slot_2', JSON.stringify(createSlot2Data()));
+        localStorage.setItem(STORAGE_SLOT_PREFIX + 'slot_3', JSON.stringify(createBlankSlotData()));
+      }
+      selectSlot(slotMeta[0].id);
+    } catch (e) {
+      slotMeta = [{ id:'slot_1', name:'Main Setup', isTest:false }];
+      activeSlotId = 'slot_1';
+      activeSlotData = createSlot1Data();
+    }
+  }
+
+  function saveIndex() {
+    localStorage.setItem(STORAGE_INDEX_KEY, JSON.stringify(slotMeta));
+  }
+
+  function saveActiveSlot() {
+    if (ephemeralMode) {
+      $('save-status').textContent = 'Ephemeral Scratchpad (Unsaved)';
+      return;
+    }
+    if (!activeSlotId) return;
+    try {
+      localStorage.setItem(STORAGE_SLOT_PREFIX + activeSlotId, JSON.stringify(activeSlotData));
+      $('save-status').textContent = 'Saved to ' + (slotMeta.find(s => s.id === activeSlotId)?.name || activeSlotId);
+    } catch (e) {
+      toast('LocalStorage save failed (quota full?)', 'red');
+    }
+  }
+
+  function selectSlot(id) {
+    ephemeralMode = false;
+    $('ephemeral-banner').style.display = 'none';
+    $('btn-ephemeral').classList.remove('active');
+    activeSlotId = id;
+    try {
+      activeSlotData = JSON.parse(localStorage.getItem(STORAGE_SLOT_PREFIX + id) || 'null') || createBlankSlotData();
+    } catch (e) {
+      activeSlotData = createBlankSlotData();
+    }
+    activeMenuIdx = 0;
+    selectedDir = 'Center';
+    navHistory = [];
+    clearHistory();
+    rebuildAliasTable();
+    renderAll();
+  }
+
+  function renameSlot(id, newName) {
+    const clean = (newName || '').trim();
+    if (!clean) return;
+    const s = slotMeta.find(x => x.id === id);
+    if (!s) return;
+    s.name = clean;
+    saveIndex();
+    renderSlotBar();
+    if (activeSlotId === id && !ephemeralMode) {
+      $('save-status').textContent = 'Saved to ' + s.name;
+    }
+  }
+
+  function curData() {
+    return ephemeralMode ? ephemeralData : activeSlotData;
+  }
+
+  // FAULT-TOLERANT PARSERS
+  function stripInlineComment(line) {
+    let inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (c === '"') inQ = !inQ;
+      else if (!inQ && c === '/' && line[i+1] === '/') return line.slice(0, i);
+    }
+    return line;
+  }
+
+  function extractKeyValue(line) {
+    const q1 = line.indexOf('"');
+    if (q1 === -1) return null;
+    const q2 = line.indexOf('"', q1 + 1);
+    if (q2 === -1) return null;
+    const key = line.slice(q1 + 1, q2);
+    const q3 = line.indexOf('"', q2 + 1);
+    if (q3 === -1) return null;
+    const cleanTail = stripInlineComment(line.slice(q3 + 1));
+    const lastOffset = cleanTail.lastIndexOf('"');
+    if (lastOffset === -1) return null;
+    const val = cleanTail.slice(0, lastOffset);
+    const hasInnerQuote = val.includes('"');
+    return { key, val, hasInnerQuote };
+  }
+
+  function parseRadialMenuTxt(raw) {
+    const text = raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+    const lines = text.split('\n');
+    const quirks = [];
+    const menus = [];
+    let headerComments = [];
+    let sawRoot = false;
+    let depth = 0;
+    let curMenu = null;
+    let curDir = null;
+
+    for (let i = 0; i < lines.length; i++) {
+      const orig = lines[i];
+      const trimmed = orig.trim();
+      if (!trimmed) continue;
+      if (trimmed.startsWith('//')) {
+        if (!sawRoot && depth === 0 && headerComments.length < 3 && !/^\/\/-+/.test(trimmed)) headerComments.push(trimmed);
+        continue;
+      }
+      const noCom = stripInlineComment(trimmed).trim();
+      if (!noCom) continue;
+
+      if (noCom === '{') { depth++; continue; }
+      if (noCom === '}') {
+        if (depth === 3) curDir = null;
+        else if (depth === 2) { if (curMenu) { menus.push(curMenu); curMenu = null; } }
+        depth = Math.max(0, depth - 1);
+        continue;
+      }
+
+      if (depth === 0 && /^"RadialMenu"$/i.test(noCom)) { sawRoot = true; continue; }
+
+      if (depth === 1 && noCom.startsWith('"') && noCom.endsWith('"')) {
+        const rawHeader = noCom.slice(1, -1);
+        curMenu = makeMenu(rawHeader);
+        continue;
+      }
+
+      if (depth === 2 && noCom.startsWith('"') && noCom.endsWith('"')) {
+        const dirName = noCom.slice(1, -1);
+        curDir = DIRS.find(d => d.toLowerCase() === dirName.toLowerCase()) || dirName;
+        if (curMenu && !curMenu.slots[curDir]) curMenu.slots[curDir] = { command:'', text:'' };
+        continue;
+      }
+
+      if (depth === 3 && curMenu && curDir) {
+        const kv = extractKeyValue(trimmed);
+        if (kv) {
+          const k = kv.key.toLowerCase();
+          if (k === 'command' || k === 'text') {
+            curMenu.slots[curDir][k] = kv.val;
+            if (kv.hasInnerQuote) {
+              quirks.push(`Line ${i+1}: Unescaped inner quote in ${curMenu.rawHeader} > ${curDir} (${k})`);
+            }
+          }
+        }
+      }
+    }
+    if (curMenu) menus.push(curMenu);
+    return { menus, headerComment: headerComments.join('\n'), quirks };
+  }
+
+  function parseKbActLst(raw) {
+    const text = raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+    const lines = text.split('\n');
+    const entries = [];
+    for (let i = 0; i < lines.length; i++) {
+      const trimmed = lines[i].trim();
+      if (!trimmed || trimmed.startsWith('//')) continue;
+      const kv = extractKeyValue(trimmed);
+      if (!kv) continue;
+      if (kv.key.toLowerCase() === 'blank') {
+        if (/^=+$/.test(kv.val.trim())) continue;
+        entries.push({ type:'section', command:'blank', label: kv.val });
+      } else {
+        entries.push({ type:'bind', command: kv.key, label: kv.val });
+      }
+    }
+    return entries;
+  }
+
+  function detectFileType(raw) {
+    if (/"RadialMenu"/i.test(raw) || (/"Center"/.test(raw) && /"command"/i.test(raw))) return 'radial';
+    if (/"blank"/i.test(raw) || /#Valve_|#L4D_|#Cstrike_/.test(raw) || /"\+mouse_menu/.test(raw)) return 'kbact';
+    return 'unknown';
+  }
+
+  // Alias Table Builder
+  function rebuildAliasTable() {
+    aliasTable = {};
+    const d = curData();
+    if (!d) return;
+    d.menus.forEach(m => {
+      DIRS.forEach(dir => {
+        const cmd = m.slots[dir]?.command || '';
+        const re = /alias\s+(\+[a-zA-Z0-9_]+)\s+\+mouse_menu\s+([^\s;"]+)/gi;
+        let match;
+        while ((match = re.exec(cmd)) !== null) {
+          const a = match[1].toLowerCase();
+          if (!aliasTable[a]) aliasTable[a] = match[2];
+        }
+      });
+    });
+  }
+
+  function findMenuIndexByName(name, preferTeam, preferState) {
+    const d = curData();
+    const target = name.trim().toLowerCase();
+    let best = -1, bestScore = -1;
+    for (let i = 0; i < d.menus.length; i++) {
+      const m = d.menus[i];
+      if (m.rawHeader.toLowerCase() === target || m.baseName.toLowerCase() === target) {
+        let score = 1;
+        if (m.rawHeader.toLowerCase() === target) score += 2;
+        if (preferTeam && preferTeam !== 'Any') {
+          if (m.team && m.team.toLowerCase() === preferTeam.toLowerCase()) score += 10;
+          else if (m.team) score -= 5;
+        }
+        if (preferState) {
+          if (m.state && m.state.toLowerCase() === preferState.toLowerCase()) score += 5;
+          else if (m.state) score -= 2;
+        }
+        if (score > bestScore) { bestScore = score; best = i; }
+      }
+    }
+    return best;
+  }
+
+  function getKbLinkedSet() {
+    const set = new Set();
+    const d = curData();
+    if (!d) return set;
+    d.kbAct.forEach(e => {
+      if (e.type !== 'bind') return;
+      const m = /\+mouse_menu\s+([^\s;"]+)/i.exec(e.command);
+      if (m) set.add(m[1].toLowerCase());
+    });
+    return set;
+  }
+
+  // Diagnostics Engine
+  function runDiagnostics() {
+    const d = curData();
+    const issues = [];
+    if (!d) return issues;
+    const seenHeaders = new Map();
+    const allBaseLower = new Set(d.menus.map(m => m.baseName.toLowerCase()));
+    const allRawLower = new Set(d.menus.map(m => m.rawHeader.toLowerCase()));
+
+    (d.quirks || []).forEach(q => issues.push({ sev:'error', title:'Import Syntax Quirk', desc:q, menuIdx:-1, dir:'' }));
+
+    d.menus.forEach((m, mi) => {
+      const rk = m.rawHeader.toLowerCase();
+      if (seenHeaders.has(rk)) {
+        issues.push({ sev:'error', title:'Duplicate Menu Header', desc:`"${m.rawHeader}" appears more than once.`, menuIdx:mi, dir:'Center' });
+      }
+      seenHeaders.set(rk, mi);
+
+      DIRS.forEach(dir => {
+        const s = m.slots[dir];
+        if (!s) return;
+        const cmd = s.command || '';
+        const txt = s.text || '';
+
+        if (cmd.includes('"')) {
+          issues.push({ sev:'error', title:'Unescaped Inner Quote', desc:`${m.rawHeader} > ${dir}: "${cmd}"`, menuIdx:mi, dir, fixable:'quote' });
+        }
+        if (/vocalize\s+vocalize\b/i.test(cmd)) {
+          issues.push({ sev:'warn', title:'Duplicate "vocalize vocalize"', desc:`${m.rawHeader} > ${dir}`, menuIdx:mi, dir, fixable:'dupvoc' });
+        }
+        if (/\bvocalize\s+PlayerChok\b/i.test(cmd)) {
+          issues.push({ sev:'warn', title:'Vocalize Typo (PlayerChok)', desc:`${m.rawHeader} > ${dir}: should be PlayerChoke`, menuIdx:mi, dir, fixable:'chok' });
+        }
+        // iMT vocalize warning
+        if (/\bvocalize\s+[^\s;"]*imt_/i.test(cmd)) {
+          issues.push({ sev:'warn', title:'iMT Vocalize Dependency', desc: IMT_WARNING_MSG, menuIdx:mi, dir });
+        }
+        const mm = /\+mouse_menu\s+([^\s;"]+)/ig;
+        let match;
+        while ((match = mm.exec(cmd)) !== null) {
+          const tgt = match[1].toLowerCase();
+          if (!allBaseLower.has(tgt) && !allRawLower.has(tgt)) {
+            issues.push({ sev:'warn', title:'Broken Submenu Reference', desc:`${m.rawHeader} > ${dir} calls missing "${match[1]}"`, menuIdx:mi, dir });
+          }
+        }
+        const fovM = /cl_viewmodelfovsurvivor\s+(\d+)/i.exec(cmd);
+        if (fovM && /^\d+$/.test(txt.trim()) && txt.trim() !== fovM[1]) {
+          issues.push({ sev:'warn', title:'Label / Value Mismatch', desc:`${m.rawHeader} > ${dir}: label "${txt}" vs FOV ${fovM[1]}`, menuIdx:mi, dir });
+        }
+        if (!cmd && txt) issues.push({ sev:'info', title:'Empty Command', desc:`${m.rawHeader} > ${dir} has label "${txt}" but no command.`, menuIdx:mi, dir });
+        if (cmd && !txt) issues.push({ sev:'info', title:'Empty Label', desc:`${m.rawHeader} > ${dir} has command but no display label.`, menuIdx:mi, dir });
+      });
+    });
+
+    d.kbAct.forEach(e => {
+      if (e.type !== 'bind') return;
+      const m = /\+mouse_menu\s+([^\s;"]+)/i.exec(e.command);
+      if (m) {
+        const tgt = m[1].toLowerCase();
+        if (!allBaseLower.has(tgt) && !allRawLower.has(tgt)) {
+          issues.push({ sev:'info', title:'kb_act.lst Missing Menu', desc:`kb_act "${e.label}" calls missing menu "${m[1]}"`, menuIdx:-1, dir:'' });
+        }
+      }
+    });
+
+    return issues;
+  }
+
+  function applySafeFixToWedge(menu, dir) {
+    const s = menu.slots[dir];
+    let changed = false;
+    if (/vocalize\s+vocalize\b/i.test(s.command)) {
+      s.command = s.command.replace(/vocalize\s+vocalize\b/ig, 'vocalize');
+      changed = true;
+    }
+    if (/\bvocalize\s+PlayerChok\b/i.test(s.command)) {
+      s.command = s.command.replace(/\bvocalize\s+PlayerChok\b/ig, 'vocalize PlayerChoke');
+      changed = true;
+    }
+    if (/"(\d+(\.\d+)?)"/.test(s.command)) {
+      s.command = s.command.replace(/"(\d+(\.\d+)?)"/g, '$1');
+      changed = true;
+    }
+    return changed;
+  }
+
+  // Folder Grouping
+  function classifyMenu(m, kbSet) {
+    const b = m.baseName;
+    if (kbSet.has(b.toLowerCase()) || kbSet.has(m.rawHeader.toLowerCase())) return 'kb_act Linked';
+    if (/^[ZFLBRNCE][1-8]$/i.test(b)) return 'Characters & Dialogue';
+    if (/^(Funny\d*\*?|yanwenzi|xiaobenben)/i.test(b)) return 'Kaomoji / Funny';
+    if (/^(admin|zhunxing|shoubichangdu|lerp|gongju|xuanzeyuyan)/i.test(b)) return 'Utilities & Admin';
+    if (/^(Orders|QA|Reactions|Enemies|Tank|Misc|Here|Events|daily|allvoice|Characters)/i.test(b)) return 'Core / Multi-Variant';
+    return 'Other';
+  }
+
+  // RENDERING
+  function renderSlotBar() {
+    const bar = $('slot-bar');
+    bar.innerHTML = '';
+    slotMeta.forEach(s => {
+      const btn = document.createElement('button');
+      btn.className = 'slot-pill' + (!ephemeralMode && s.id === activeSlotId ? ' active' : '');
+      btn.title = 'Click to switch · Double-click to rename';
+      btn.innerHTML = esc(s.name) + (s.isTest ? ' <span class="slot-badge">TEST</span>' : '');
+      btn.onclick = () => selectSlot(s.id);
+      btn.ondblclick = e => {
+        e.stopPropagation();
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.value = s.name;
+        inp.className = 'input';
+        inp.style.cssText = 'padding:2px 6px; font-size:12px; width:130px;';
+        const finish = (save) => {
+          if (save && inp.value.trim()) renameSlot(s.id, inp.value.trim());
+          else renderSlotBar();
+        };
+        inp.onkeydown = ev => {
+          ev.stopPropagation();
+          if (ev.key === 'Enter') finish(true);
+          else if (ev.key === 'Escape') finish(false);
+        };
+        inp.onblur = () => finish(true);
+        btn.replaceWith(inp);
+        inp.focus();
+        inp.select();
+      };
+      bar.appendChild(btn);
+    });
+  }
+
+  function renderAll() {
+    const d = curData();
+    renderSlotBar();
+    const diags = runDiagnostics();
+    $('cnt-menus').textContent = d.menus.length;
+    $('cnt-kb').textContent = d.kbAct.length;
+    const errCnt = diags.filter(x => x.sev === 'error').length;
+    const cd = $('cnt-diag');
+    cd.textContent = diags.length;
+    cd.className = 'tab-count ' + (errCnt > 0 ? 'err' : (diags.length === 0 ? 'ok' : ''));
+
+    renderMenuList(diags);
+    renderPresets();
+    renderWheelArea(diags);
+    renderInspector(diags);
+    if (currentView === 'kbact') renderKbAct();
+    if (currentView === 'diag') renderDiagnostics(diags);
+    if (currentView === 'export') renderExport();
+  }
+
+  function renderMenuList(diags) {
+    const d = curData();
+    const q = $('menu-search').value.trim().toLowerCase();
+    const kbSet = getKbLinkedSet();
+    const warnMenus = new Set(diags.filter(x => x.menuIdx >= 0 && (x.sev === 'error' || x.sev === 'warn')).map(x => x.menuIdx));
+
+    const groups = {};
+    let totalShown = 0;
+
+    d.menus.forEach((m, idx) => {
+      const hasSub = DIRS.some(dir => /\+mouse_menu|\+[a-z]+\d*/i.test(m.slots[dir]?.command || ''));
+      const isLinked = kbSet.has(m.baseName.toLowerCase()) || kbSet.has(m.rawHeader.toLowerCase());
+      const hasWarn = warnMenus.has(idx);
+      const hasTags = !!(m.team || m.state);
+
+      if (menuFilter === 'linked' && !isLinked) return;
+      if (menuFilter === 'sub' && !hasSub) return;
+      if (menuFilter === 'tags' && !hasTags) return;
+      if (menuFilter === 'warn' && !hasWarn) return;
+
+      if (q) {
+        const hay = [m.rawHeader, m.baseName, ...DIRS.map(dir => (m.slots[dir].text||'')+' '+(m.slots[dir].command||''))].join(' ').toLowerCase();
+        if (!hay.includes(q)) return;
+      }
+
+      const g = classifyMenu(m, kbSet);
+      if (!groups[g]) groups[g] = [];
+      groups[g].push({ m, idx, isLinked, hasSub, hasWarn });
+      totalShown++;
+    });
+
+    $('menu-count-label').textContent = `${totalShown} / ${d.menus.length} menus`;
+    const list = $('menu-list');
+    list.innerHTML = '';
+
+    const order = ['kb_act Linked','Core / Multi-Variant','Characters & Dialogue','Utilities & Admin','Kaomoji / Funny','Other'];
+    order.forEach(gName => {
+      const items = groups[gName];
+      if (!items || !items.length) return;
+      const gDiv = document.createElement('div');
+      gDiv.className = 'folder-group';
+      const hdr = document.createElement('div');
+      hdr.className = 'folder-hdr';
+      hdr.innerHTML = `<span>▾ ${esc(gName)}</span><span>${items.length}</span>`;
+      const body = document.createElement('div');
+      body.className = 'folder-items';
+      hdr.onclick = () => body.classList.toggle('collapsed');
+
+      items.forEach(({ m, idx, isLinked, hasSub, hasWarn }) => {
+        const row = document.createElement('div');
+        row.className = 'menu-item' + (idx === activeMenuIdx ? ' active' : '');
+        row.innerHTML = `<span class="menu-item-name" title="${esc(m.rawHeader)}">${esc(m.rawHeader)}</span>
+          <span class="mini-badges">
+            ${isLinked ? '<span class="dot dot-green" title="Linked in kb_act.lst"></span>' : ''}
+            ${hasSub ? '<span class="dot dot-cyan" title="Has submenu/alias"></span>' : ''}
+            ${hasWarn ? '<span class="dot dot-red" title="Has warning/error"></span>' : ''}
+          </span>`;
+        row.onclick = () => { activeMenuIdx = idx; navHistory = []; renderAll(); };
+        body.appendChild(row);
+      });
+
+      gDiv.appendChild(hdr);
+      gDiv.appendChild(body);
+      list.appendChild(gDiv);
+    });
+
+    if (!totalShown) {
+      list.innerHTML = '<div style="padding:14px; color:var(--text-3); text-align:center;">No menus match filter.</div>';
+    }
+  }
+
+  function renderPresets() {
+    const q = $('preset-search').value.trim().toLowerCase();
+    const d = curData();
+    let pool = [...PRESETS];
+    if (presetCat === 'all' || presetCat === 'sub') {
+      d.menus.slice(0, 25).forEach(m => pool.push({ cat:'sub', label:`Open: ${m.baseName}`, cmd:`+mouse_menu ${m.baseName}` }));
+    }
+    const list = $('preset-list');
+    list.innerHTML = '';
+    pool.filter(p => (presetCat === 'all' || p.cat === presetCat) && (!q || p.label.toLowerCase().includes(q) || p.cmd.toLowerCase().includes(q))).forEach(p => {
+      const el = document.createElement('div');
+      el.className = 'preset-item';
+      el.draggable = true;
+      el.innerHTML = `<div class="preset-meta"><div class="preset-label">${esc(p.label)}</div><div class="preset-cmd">${esc(p.cmd)}</div></div>
+        <button class="btn btn-sm btn-icon" title="Apply to selected wedge">+</button>`;
+      el.addEventListener('dragstart', e => {
+        e.dataTransfer.setData('application/x-l4d2-preset', JSON.stringify(p));
+      });
+      el.querySelector('button').onclick = () => applyPresetToSelected(p);
+      list.appendChild(el);
+    });
+  }
+
+  function applyPresetToSelected(p) {
+    const d = curData();
+    const m = d.menus[activeMenuIdx];
+    if (!m) return toast('Create or select a menu first', 'red');
+    pushUndo();
+    m.slots[selectedDir] = { text: p.label.replace(/^Open:\s*/,''), command: p.cmd };
+    saveActiveSlot();
+    rebuildAliasTable();
+    renderAll();
+    toast(`Applied "${p.label}" to ${selectedDir}`, 'green');
+  }
+
+  // SVG RADIAL WHEEL
+  function renderWheelArea(diags) {
+    const d = curData();
+    const m = d.menus[activeMenuIdx];
+    $('active-menu-title').textContent = m ? m.rawHeader : 'No Menus in Slot';
+
+    // Variant pills
+    const vp = $('variant-pills');
+    vp.innerHTML = '';
+    if (m) {
+      const root = m.baseName.replace(/\*+$/, '').toLowerCase();
+      const variants = d.menus.map((x,i)=>({x,i})).filter(({x}) => x.baseName.replace(/\*+$/,'').toLowerCase() === root);
+      if (variants.length > 1) {
+        variants.forEach(({x, i}) => {
+          const pill = document.createElement('button');
+          pill.className = 'chip' + (i === activeMenuIdx ? ' active' : '');
+          pill.textContent = x.rawHeader;
+          pill.onclick = () => { activeMenuIdx = i; renderAll(); };
+          vp.appendChild(pill);
+        });
+      }
+    }
+
+    // Breadcrumbs
+    const bb = $('breadcrumb-bar');
+    if (navHistory.length) {
+      bb.style.display = 'flex';
+      $('breadcrumb-trail').textContent = [...navHistory.map(i => d.menus[i]?.baseName || '?'), m?.baseName || '?'].join(' > ');
+    } else {
+      bb.style.display = 'none';
+    }
+
+    // Live Alias Bar
+    const ab = $('alias-bar');
+    const aKeys = Object.keys(aliasTable);
+    if (aKeys.length) {
+      ab.style.display = 'flex';
+      ab.innerHTML = '<span style="color:var(--text-3); font-weight:700;">LIVE ALIASES:</span>' +
+        aKeys.map(k => `<span class="alias-pill" title="Click to jump">${esc(k)} → ${esc(aliasTable[k])}</span>`).join('');
+    } else {
+      ab.style.display = 'none';
+    }
+
+    // SVG Geometry
+    const svg = $('radial-svg');
+    svg.innerHTML = '';
+    if (!m) {
+      svg.innerHTML = `<text x="0" y="0" text-anchor="middle" fill="#647082" font-size="15">Click "+ New" or "Import Files" to add menus</text>`;
+      return;
+    }
+
+    const wedgeWarn = new Set(diags.filter(x => x.menuIdx === activeMenuIdx && (x.sev === 'error' || x.sev === 'warn')).map(x => x.dir));
+    const outerDirs = ['North','NorthEast','East','SouthEast','South','SouthWest','West','NorthWest'];
+    const rIn = 66, rOut = 235;
+
+    outerDirs.forEach((dir, idx) => {
+      const centerDeg = -90 + idx * 45;
+      const a1 = (centerDeg - 21.5) * Math.PI / 180;
+      const a2 = (centerDeg + 21.5) * Math.PI / 180;
+      const x1 = Math.cos(a1) * rIn, y1 = Math.sin(a1) * rIn;
+      const x2 = Math.cos(a1) * rOut, y2 = Math.sin(a1) * rOut;
+      const x3 = Math.cos(a2) * rOut, y3 = Math.sin(a2) * rOut;
+      const x4 = Math.cos(a2) * rIn, y4 = Math.sin(a2) * rIn;
+      const pathD = `M ${x1} ${y1} L ${x2} ${y2} A ${rOut} ${rOut} 0 0 1 ${x3} ${y3} L ${x4} ${y4} A ${rIn} ${rIn} 0 0 0 ${x1} ${y1} Z`;
+
+      const rad = centerDeg * Math.PI / 180;
+      const tx = Math.cos(rad) * 155, ty = Math.sin(rad) * 155;
+      const lx = Math.cos(rad) * 90, ly = Math.sin(rad) * 90;
+      const slot = m.slots[dir] || { text:'', command:'' };
+      const cat = classifyCommandCategory(slot.command);
+      const lbl = slot.text.length > 13 ? slot.text.slice(0, 12) + '…' : slot.text;
+
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', `wedge-group cat-${cat}` + (selectedDir === dir ? ' selected' : '') + (flickMode && flickActiveDir === dir ? ' flick-active' : ''));
+      g.setAttribute('data-dir', dir);
+      g.innerHTML = `<path class="wedge-shape" d="${pathD}"/>
+        <text class="wedge-dir" x="${lx}" y="${ly}">${DIR_LABELS[dir]}</text>
+        <text class="wedge-text" x="${tx}" y="${ty}">${esc(lbl || '—')}</text>
+        ${wedgeWarn.has(dir) ? `<circle cx="${Math.cos(rad)*215}" cy="${Math.sin(rad)*215}" r="5" fill="#ef4444"/>` : ''}
+        ${/\+mouse_menu/i.test(slot.command) ? `<circle cx="${Math.cos(rad)*200}" cy="${Math.sin(rad)*200}" r="4" fill="#22c55e"/>` : ''}
+        ${/alias\s+\+|\+[a-z]+\d*/i.test(slot.command) && !/\+mouse_menu/i.test(slot.command) ? `<circle cx="${Math.cos(rad)*200}" cy="${Math.sin(rad)*200}" r="4" fill="#38bdf8"/>` : ''}`;
+      bindWedgeEvents(g, dir);
+      svg.appendChild(g);
+    });
+
+    // Center Circle
+    const cSlot = m.slots.Center || { text:'', command:'' };
+    const cCat = classifyCommandCategory(cSlot.command);
+    const cLbl = cSlot.text.length > 11 ? cSlot.text.slice(0, 10) + '…' : cSlot.text;
+    const cg = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    cg.setAttribute('class', `wedge-group cat-${cCat}` + (selectedDir === 'Center' ? ' selected' : '') + (flickMode && flickActiveDir === 'Center' ? ' flick-active' : ''));
+    cg.setAttribute('data-dir', 'Center');
+    cg.innerHTML = `<circle class="wedge-shape" cx="0" cy="0" r="${rIn - 4}"/>
+      <text class="wedge-dir" x="0" y="-22">CTR</text>
+      <text class="wedge-text" x="0" y="6">${esc(cLbl || '—')}</text>
+      ${wedgeWarn.has('Center') ? `<circle cx="0" cy="36" r="5" fill="#ef4444"/>` : ''}`;
+    bindWedgeEvents(cg, 'Center');
+    svg.appendChild(cg);
+
+    // Test indicator line
+    if (flickMode) {
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('id', 'flick-line');
+      line.setAttribute('x1', '0'); line.setAttribute('y1', '0');
+      line.setAttribute('x2', '0'); line.setAttribute('y2', '0');
+      line.setAttribute('stroke', '#f59e0b'); line.setAttribute('stroke-width', '2');
+      line.setAttribute('stroke-dasharray', '4 3'); line.setAttribute('pointer-events', 'none');
+      svg.appendChild(line);
+    }
+  }
+
+  let dragSourceDir = null;
+  function bindWedgeEvents(g, dir) {
+    g.addEventListener('click', () => {
+      if (flickMode) { executeFlickAction(dir); return; }
+      selectedDir = dir;
+      renderWheelArea(runDiagnostics());
+      renderInspector(runDiagnostics());
+    });
+    g.addEventListener('mousedown', () => { if (!flickMode) dragSourceDir = dir; });
+    g.addEventListener('mouseup', () => {
+      if (!flickMode && dragSourceDir && dragSourceDir !== dir) {
+        pushUndo();
+        const m = curData().menus[activeMenuIdx];
+        const tmp = m.slots[dir];
+        m.slots[dir] = m.slots[dragSourceDir];
+        m.slots[dragSourceDir] = tmp;
+        selectedDir = dir;
+        saveActiveSlot();
+        toast(`Swapped ${dragSourceDir} ↔ ${dir}`, 'cyan');
+        renderAll();
+      }
+      dragSourceDir = null;
+    });
+    g.addEventListener('dragover', e => { e.preventDefault(); g.classList.add('drag-over'); });
+    g.addEventListener('dragleave', () => g.classList.remove('drag-over'));
+    g.addEventListener('drop', e => {
+      e.preventDefault(); g.classList.remove('drag-over');
+      const raw = e.dataTransfer.getData('application/x-l4d2-preset');
+      if (raw) {
+        selectedDir = dir;
+        applyPresetToSelected(JSON.parse(raw));
+      }
+    });
+  }
+
+  function executeFlickAction(dir) {
+    const d = curData();
+    const m = d.menus[activeMenuIdx];
+    if (!m) return;
+    const cmd = (m.slots[dir]?.command || '').trim();
+    if (!cmd) return $('sim-ticker-text').textContent = `[EMPTY] ${m.rawHeader} > ${dir}`;
+
+    // Check alias assignments first
+    const reAlias = /alias\s+(\+[a-zA-Z0-9_]+)\s+\+mouse_menu\s+([^\s;"]+)/gi;
+    let am, updatedAliases = [];
+    while ((am = reAlias.exec(cmd)) !== null) {
+      aliasTable[am[1].toLowerCase()] = am[2];
+      updatedAliases.push(`${am[1]}→${am[2]}`);
+    }
+    if (updatedAliases.length) {
+      toast(`Alias updated: ${updatedAliases.slice(0,3).join(', ')}${updatedAliases.length>3?'...':''}`, 'cyan');
+      $('sim-ticker-text').textContent = `[ALIAS] Updated ${updatedAliases.join(', ')}`;
+      renderWheelArea(runDiagnostics());
+      return;
+    }
+
+    // Check submenu navigation (default team: 'Any', state: 'Alive')
+    const mm = /\+mouse_menu\s+([^\s;"]+)/i.exec(cmd);
+    if (mm) {
+      const idx = findMenuIndexByName(mm[1], 'Any', 'Alive');
+      if (idx >= 0) {
+        navHistory.push(activeMenuIdx);
+        activeMenuIdx = idx;
+        $('sim-ticker-text').textContent = `[NAV] Opened menu "${d.menus[idx].rawHeader}"`;
+        renderAll();
+      } else {
+        toast(`Missing menu target: ${mm[1]}`, 'red');
+      }
+      return;
+    }
+
+    // Check dynamic alias trigger (default team: 'Any', state: 'Alive')
+    const al = /(\+[a-zA-Z0-9_]+)/.exec(cmd);
+    if (al && aliasTable[al[1].toLowerCase()]) {
+      const targetName = aliasTable[al[1].toLowerCase()];
+      const idx = findMenuIndexByName(targetName, 'Any', 'Alive');
+      if (idx >= 0) {
+        navHistory.push(activeMenuIdx);
+        activeMenuIdx = idx;
+        $('sim-ticker-text').textContent = `[ALIAS EXEC] ${al[1]} → "${d.menus[idx].rawHeader}"`;
+        renderAll();
+        return;
+      }
+    }
+
+    $('sim-ticker-text').textContent = `[EXEC] ${cmd}`;
+    toast(`Executed: ${m.slots[dir].text || dir}`, 'green');
+  }
+
+  // Test mouse move tracking (default deadzone: 38)
+  $('radial-svg').addEventListener('mousemove', e => {
+    if (!flickMode) return;
+    const svg = $('radial-svg');
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    const cur = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const dist = Math.hypot(cur.x, cur.y);
+    const dz = 38;
+    const line = $('flick-line');
+    if (line) { line.setAttribute('x2', cur.x); line.setAttribute('y2', cur.y); }
+    let nextDir = 'Center';
+    if (dist > dz) {
+      let deg = Math.atan2(cur.y, cur.x) * 180 / Math.PI;
+      deg = (deg + 90 + 360) % 360;
+      const outer = ['North','NorthEast','East','SouthEast','South','SouthWest','West','NorthWest'];
+      nextDir = outer[Math.floor((deg + 22.5) / 45) % 8];
+    }
+    if (nextDir !== flickActiveDir) {
+      flickActiveDir = nextDir;
+      svg.querySelectorAll('.wedge-group').forEach(g => g.classList.toggle('flick-active', g.getAttribute('data-dir') === flickActiveDir));
+      const m = curData().menus[activeMenuIdx];
+      $('sim-ticker-text').textContent = m ? `[${flickActiveDir}] ${m.slots[flickActiveDir]?.command || '(empty)'}` : '';
+    }
+  });
+
+  // Inspector
+  function renderInspector(diags) {
+    const m = curData().menus[activeMenuIdx];
+    const dis = !m;
+    ['insp-base-name','insp-team','insp-state','insp-text','insp-cmd'].forEach(id => $(id).disabled = dis);
+    if (!m) {
+      $('insp-raw-header').textContent = '—';
+      $('insp-cmd-pills').innerHTML = '';
+      $('insp-warn-area').innerHTML = '';
+      return;
+    }
+    $('insp-raw-header').textContent = m.rawHeader;
+    $('insp-base-name').value = m.baseName;
+    $('insp-team').value = m.team || '';
+    $('insp-state').value = m.state || '';
+    $('insp-dir-label').textContent = selectedDir.toUpperCase();
+
+    const s = m.slots[selectedDir] || { text:'', command:'' };
+    $('insp-text').value = s.text;
+    $('insp-text-len').textContent = `${s.text.length} chars`;
+    $('insp-cmd').value = s.command;
+
+    // Warnings for this wedge
+    const wDiv = $('insp-warn-area');
+    wDiv.innerHTML = '';
+    const myDiags = diags.filter(x => x.menuIdx === activeMenuIdx && x.dir === selectedDir);
+    if (myDiags.length) {
+      const box = document.createElement('div');
+      const onlyWarn = myDiags.every(x => x.sev === 'warn');
+      box.className = 'warn-box' + (onlyWarn ? ' amber' : '');
+      box.innerHTML = myDiags.map(x => `<div><strong>${esc(x.title)}</strong>: ${esc(x.desc)}</div>`).join('') +
+        (myDiags.some(x => x.fixable) ? `<button class="btn btn-green btn-sm" id="btn-fix-wedge" style="margin-top:4px; align-self:flex-start;">Auto-Fix Wedge</button>` : '');
+      wDiv.appendChild(box);
+      const fb = $('btn-fix-wedge');
+      if (fb) fb.onclick = () => { pushUndo(); applySafeFixToWedge(m, selectedDir); saveActiveSlot(); renderAll(); toast('Wedge fixed', 'green'); };
+    }
+
+    // Breakdown pills with category color coding
+    const pills = $('insp-cmd-pills');
+    pills.innerHTML = '';
+    s.command.split(';').map(x => x.trim()).filter(Boolean).forEach(part => {
+      const p = document.createElement('span');
+      p.className = 'cmd-pill';
+      p.textContent = part;
+      const mm = /\+mouse_menu\s+([^\s;"]+)/i.exec(part);
+      const pLow = part.toLowerCase();
+      if (mm) {
+        p.classList.add('is-menu');
+        p.title = `Jump to ${mm[1]}`;
+        p.onclick = () => {
+          const idx = findMenuIndexByName(mm[1], 'Any', 'Alive');
+          if (idx >= 0) { activeMenuIdx = idx; renderAll(); } else toast(`Menu "${mm[1]}" not found`, 'red');
+        };
+      } else if (/\b(sv_cheats|god|noclip|ent_|sm_|z_spawn)\b/.test(pLow) || /\bgive\s+/.test(pLow)) {
+        p.classList.add('is-cheat');
+      } else if (/\b(go_away_from_keyboard|radialmenu)\b/.test(pLow)) {
+        p.classList.add('is-menu');
+      } else if (/^say(_team)?\s/i.test(part)) {
+        p.classList.add('is-say');
+      } else if (/^vocalize\s/i.test(part)) {
+        p.classList.add('is-voc');
+      } else if (/alias\s+\+|\+[a-z]+\d*/i.test(part)) {
+        p.classList.add('is-alias');
+      } else if (/\b(cl_|thirdpersonshoulder|bind|crosshair|interp)\b/.test(pLow)) {
+        p.classList.add('is-client');
+      }
+      pills.appendChild(p);
+    });
+  }
+
+  // kb_act.lst VIEW
+  function renderKbAct() {
+    const d = curData();
+    const vWarn = $('kb-vanilla-warn');
+    if (vWarn) {
+      if (!hasVanillaKbActBase(d)) {
+        vWarn.style.display = 'block';
+        vWarn.innerHTML = `<div class="warn-box amber" style="flex-direction:row; align-items:center; justify-content:space-between; gap:10px;">
+          <div><strong>Missing Vanilla kb_act.lst Base:</strong> The "Edit/Change keyboard buttons" menu will not show properly in L4D2 Settings without the vanilla base entries.</div>
+          <button class="btn btn-sm btn-cyan" id="btn-kb-warn-restore">Restore Vanilla Base</button>
+        </div>`;
+        const rb = $('btn-kb-warn-restore');
+        if (rb) rb.onclick = () => $('btn-kb-restore-vanilla').click();
+      } else {
+        vWarn.style.display = 'none';
+        vWarn.innerHTML = '';
+      }
+    }
+    const wrap = $('kb-table-wrap');
+    const tbl = document.createElement('table');
+    tbl.className = 'kb-table';
+    tbl.innerHTML = `<thead><tr><th style="width:34%;">Command</th><th style="width:34%;">Label</th><th style="width:20%;">Link Status</th><th style="width:12%;">Actions</th></tr></thead><tbody></tbody>`;
+    const tb = tbl.querySelector('tbody');
+
+    let linkedCount = 0, brokenCount = 0, secCount = 0;
+    const listedMenus = new Set();
+
+    d.kbAct.forEach((row, idx) => {
+      const tr = document.createElement('tr');
+      if (row.type === 'section') {
+        secCount++;
+        tr.className = 'kb-section-row';
+        tr.innerHTML = `<td colspan="3"><input class="input" style="background:transparent; border:none; color:var(--amber); font-weight:800; padding:0;" value="${esc(row.label)}" data-kbidx="${idx}" data-kbfield="label"> ${LOC_MAP[row.label] ? `<span style="color:var(--text-3); font-size:10px;">(${LOC_MAP[row.label]})</span>`:''}</td>
+          <td><button class="btn btn-sm btn-red btn-icon" data-kbdel="${idx}">✕</button></td>`;
+      } else {
+        let status = `<span class="badge badge-muted">Standard</span>`;
+        const mm = /\+mouse_menu\s+([^\s;"]+)/i.exec(row.command);
+        const al = /^(\+[a-zA-Z0-9_]+)/.exec(row.command);
+        if (mm) {
+          listedMenus.add(mm[1].toLowerCase());
+          const mIdx = findMenuIndexByName(mm[1], 'Any', 'Alive');
+          if (mIdx >= 0) {
+            linkedCount++;
+            status = `<button class="badge badge-green" data-openmenu="${mIdx}" style="cursor:pointer;">Linked →</button>`;
+          } else {
+            brokenCount++;
+            status = `<span class="badge badge-red">Missing</span>`;
+          }
+        } else if (al && aliasTable[al[1].toLowerCase()]) {
+          linkedCount++;
+          status = `<span class="badge badge-cyan">Alias: ${esc(aliasTable[al[1].toLowerCase()])}</span>`;
+        }
+        tr.innerHTML = `<td><input class="input" style="font-family:var(--font-mono); font-size:11px;" value="${esc(row.command)}" data-kbidx="${idx}" data-kbfield="command"></td>
+          <td><input class="input" value="${esc(row.label)}" data-kbidx="${idx}" data-kbfield="label">${LOC_MAP[row.label] ? `<div style="font-size:10px; color:var(--text-3); margin-top:2px;">→ ${LOC_MAP[row.label]}</div>`:''}</td>
+          <td>${status}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-sm btn-icon" data-kbup="${idx}">↑</button>
+            <button class="btn btn-sm btn-icon" data-kbdn="${idx}">↓</button>
+            <button class="btn btn-sm btn-red btn-icon" data-kbdel="${idx}">✕</button>
+          </td>`;
+      }
+      tb.appendChild(tr);
+    });
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.appendChild(tbl);
+    wrap.innerHTML = '';
+    wrap.appendChild(card);
+
+    wrap.querySelectorAll('input[data-kbidx]').forEach(inp => {
+      inp.onchange = () => {
+        pushUndo();
+        const i = +inp.dataset.kbidx;
+        d.kbAct[i][inp.dataset.kbfield] = inp.value;
+        saveActiveSlot(); renderAll();
+      };
+    });
+    wrap.querySelectorAll('[data-kbdel]').forEach(b => b.onclick = () => { pushUndo(); d.kbAct.splice(+b.dataset.kbdel, 1); saveActiveSlot(); renderAll(); });
+    wrap.querySelectorAll('[data-kbup]').forEach(b => b.onclick = () => { const i = +b.dataset.kbup; if (i > 0) { pushUndo(); [d.kbAct[i-1], d.kbAct[i]] = [d.kbAct[i], d.kbAct[i-1]]; saveActiveSlot(); renderKbAct(); } });
+    wrap.querySelectorAll('[data-kbdn]').forEach(b => b.onclick = () => { const i = +b.dataset.kbdn; if (i < d.kbAct.length-1) { pushUndo(); [d.kbAct[i+1], d.kbAct[i]] = [d.kbAct[i], d.kbAct[i+1]]; saveActiveSlot(); renderKbAct(); } });
+    wrap.querySelectorAll('[data-openmenu]').forEach(b => b.onclick = () => { activeMenuIdx = +b.dataset.openmenu; switchView('studio'); });
+
+    $('kb-stats').innerHTML = `
+      <div class="stat-box"><div class="stat-val">${d.kbAct.filter(x=>x.type==='bind').length}</div><div class="stat-lbl">Bindings</div></div>
+      <div class="stat-box"><div class="stat-val">${secCount}</div><div class="stat-lbl">Sections</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:var(--green);">${linkedCount}</div><div class="stat-lbl">Radial Links</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:var(--red);">${brokenCount}</div><div class="stat-lbl">Broken Links</div></div>`;
+
+    const un = $('kb-unlisted');
+    un.innerHTML = '';
+    const uniqueBases = [...new Set(d.menus.map(m => m.baseName))].filter(b => !listedMenus.has(b.toLowerCase()));
+    uniqueBases.slice(0, 60).forEach(b => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:4px 6px; background:var(--bg-1); border:1px solid var(--border); border-radius:4px; font-size:11px;';
+      row.innerHTML = `<span>${esc(b)}</span><button class="btn btn-sm">+ Add</button>`;
+      row.querySelector('button').onclick = () => {
+        pushUndo();
+        d.kbAct.push({ type:'bind', command:`+mouse_menu ${b}`, label:b });
+        saveActiveSlot(); renderAll(); toast(`Added "${b}" to kb_act.lst`, 'green');
+      };
+      un.appendChild(row);
+    });
+  }
+
+  // DIAGNOSTICS VIEW
+  function renderDiagnostics(diags) {
+    const q = $('diag-search').value.trim().toLowerCase();
+    const errs = diags.filter(x => x.sev === 'error').length;
+    const warns = diags.filter(x => x.sev === 'warn').length;
+    const infos = diags.filter(x => x.sev === 'info').length;
+    $('diag-stats').innerHTML = `
+      <div class="stat-box"><div class="stat-val" style="color:var(--red);">${errs}</div><div class="stat-lbl">Errors</div></div>
+      <div class="stat-box"><div class="stat-val">${warns}</div><div class="stat-lbl">Warnings</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:var(--cyan);">${infos}</div><div class="stat-lbl">Info</div></div>
+      <div class="stat-box"><div class="stat-val" style="color:var(--green);">${diags.filter(x=>x.fixable).length}</div><div class="stat-lbl">Auto-Fixable</div></div>`;
+
+    const list = $('diag-list');
+    list.innerHTML = '';
+    const filtered = diags.filter(x => (diagFilter === 'all' || x.sev === diagFilter) && (!q || x.title.toLowerCase().includes(q) || x.desc.toLowerCase().includes(q)));
+    if (!filtered.length) {
+      list.innerHTML = `<div class="card"><div class="card-body" style="color:var(--green);">✓ No issues found matching current filter.</div></div>`;
+      return;
+    }
+    filtered.forEach(x => {
+      const card = document.createElement('div');
+      card.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 12px; background:var(--bg-2); border:1px solid var(--border); border-radius:6px;';
+      const badgeCls = x.sev === 'error' ? 'badge-red' : x.sev === 'warn' ? 'badge-amber' : 'badge-cyan';
+      card.innerHTML = `<div><span class="badge ${badgeCls}">${x.sev.toUpperCase()}</span> <strong style="margin-left:6px;">${esc(x.title)}</strong><div style="font-size:11px; color:var(--text-2); margin-top:3px; font-family:var(--font-mono);">${esc(x.desc)}</div></div>
+        ${x.menuIdx >= 0 ? `<button class="btn btn-sm">Jump →</button>` : ''}`;
+      if (x.menuIdx >= 0) card.querySelector('button').onclick = () => { activeMenuIdx = x.menuIdx; selectedDir = x.dir || 'Center'; switchView('studio'); };
+      list.appendChild(card);
+    });
+  }
+
+  // EXPORTERS & VPK v1 BUILDER
+  function buildRadialTxt() {
+    const d = curData();
+    const lines = [];
+    if (d.headerComment) lines.push(d.headerComment);
+    lines.push('"RadialMenu"', '{');
+    d.menus.forEach(m => {
+      lines.push(`\t"${m.rawHeader}"`, '\t{');
+      DIRS.forEach(dir => {
+        const s = m.slots[dir] || { command:'', text:'' };
+        lines.push(`\t\t"${dir}"`, '\t\t{', `\t\t\t"command"\t\t"${s.command}"`, `\t\t\t"text"\t\t"${s.text}"`, '\t\t}');
+      });
+      lines.push('\t}', '\t//--------------------------------------------------------------');
+    });
+    lines.push('}');
+    return lines.join('\n');
+  }
+
+  function buildKbActTxt() {
+    const d = curData();
+    const lines = [];
+    d.kbAct.forEach(r => {
+      if (r.type === 'section') {
+        lines.push('"blank"\t\t"=========================="');
+        lines.push(`"blank"\t\t"${r.label}"`);
+        lines.push('"blank"\t\t"=========================="');
+      } else {
+        lines.push(`"${r.command}"\t\t"${r.label}"`);
+      }
+    });
+    return lines.join('\n');
+  }
+
+  function buildAutoexecTxt() {
+    const d = curData();
+    if (!d.binds) d.binds = {};
+    const lines = ['// L4D2 Radial Studio — autoexec.cfg Keybinds'];
+    Object.entries(d.binds).forEach(([target, key]) => {
+      if (!key) return;
+      if (target.startsWith('+')) {
+        const minus = '-' + target.slice(1);
+        const mapped = aliasTable[target.toLowerCase()] || 'Orders';
+        lines.push(`alias ${target} "+mouse_menu ${mapped}"`);
+        lines.push(`alias ${minus} "-mouse_menu"`);
+        lines.push(`bind "${key}" "${target}"`);
+      } else {
+        lines.push(`bind "${key}" "+mouse_menu ${target}"`);
+      }
+    });
+    return lines.join('\n');
+  }
+
+  function buildAddonInfoTxt() {
+    const clean = s => String(s || '').replace(/"/g, "'");
+    return [
+      '"AddonInfo"',
+      '{',
+      '\taddonSteamAppID\t\t550',
+      `\taddontitle\t\t"${clean(vpkConfig.title)}"`,
+      `\taddonversion\t\t"${clean(vpkConfig.version)}"`,
+      `\taddonauthor\t\t"${clean(vpkConfig.author)}"`,
+      `\taddonDescription\t"${clean(vpkConfig.description)}"`,
+      '}'
+    ].join('\n');
+  }
+
+  // Standard CRC32 table for Valve VPK v1 entries
+  const CRC32_TABLE = (() => {
+    const table = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let j = 0; j < 8; j++) {
+        c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      table[i] = c >>> 0;
+    }
+    return table;
+  })();
+
+  function crc32(bytes) {
+    let crc = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) {
+      crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function buildVpkV1(files) {
+    // files: [{ path: 'scripts/radialmenu.txt', data: Uint8Array }]
+    const enc = new TextEncoder();
+    const groups = new Map(); // ext -> Map(dir -> [{ name, data, crc }])
+
+    files.forEach(f => {
+      const normalized = f.path.replace(/\\/g, '/').replace(/^\/+/, '');
+      const lastSlash = normalized.lastIndexOf('/');
+      const dir = lastSlash === -1 ? ' ' : normalized.slice(0, lastSlash);
+      const base = lastSlash === -1 ? normalized : normalized.slice(lastSlash + 1);
+      const lastDot = base.lastIndexOf('.');
+      const name = lastDot === -1 ? base : base.slice(0, lastDot);
+      const ext = lastDot === -1 ? ' ' : base.slice(lastDot + 1);
+
+      if (!groups.has(ext)) groups.set(ext, new Map());
+      const extMap = groups.get(ext);
+      if (!extMap.has(dir)) extMap.set(dir, []);
+      extMap.get(dir).push({ name, data: f.data, crc: crc32(f.data) });
+    });
+
+    const treeChunks = [];
+    const dataChunks = [];
+    let currentOffset = 0;
+
+    const pushBytes = (arr, u8) => arr.push(u8);
+    const pushStrZ = (arr, str) => {
+      arr.push(enc.encode(str));
+      arr.push(new Uint8Array([0]));
+    };
+
+    for (const [ext, dirMap] of groups.entries()) {
+      pushStrZ(treeChunks, ext);
+      for (const [dir, entries] of dirMap.entries()) {
+        pushStrZ(treeChunks, dir);
+        for (const entry of entries) {
+          pushStrZ(treeChunks, entry.name);
+          const meta = new Uint8Array(18);
+          const dv = new DataView(meta.buffer);
+          dv.setUint32(0, entry.crc, true);            // CRC
+          dv.setUint16(4, 0, true);                    // PreloadBytes
+          dv.setUint16(6, 0x7FFF, true);               // ArchiveIndex (same file)
+          dv.setUint32(8, currentOffset, true);        // EntryOffset
+          dv.setUint32(12, entry.data.length, true);   // EntryLength
+          dv.setUint16(16, 0xFFFF, true);              // Terminator
+          pushBytes(treeChunks, meta);
+
+          dataChunks.push(entry.data);
+          currentOffset += entry.data.length;
+        }
+        pushBytes(treeChunks, new Uint8Array([0])); // end of dir
+      }
+      pushBytes(treeChunks, new Uint8Array([0])); // end of ext
+    }
+    pushBytes(treeChunks, new Uint8Array([0])); // end of tree
+
+    const treeSize = treeChunks.reduce((sum, c) => sum + c.length, 0);
+    const dataSize = dataChunks.reduce((sum, c) => sum + c.length, 0);
+
+    // VPK v1 header: signature (4) + version (4) + treeSize (4) = 12 bytes
+    const out = new Uint8Array(12 + treeSize + dataSize);
+    const hdr = new DataView(out.buffer);
+    hdr.setUint32(0, 0x55aa1234, true);
+    hdr.setUint32(4, 1, true);
+    hdr.setUint32(8, treeSize, true);
+
+    let pos = 12;
+    for (const c of treeChunks) { out.set(c, pos); pos += c.length; }
+    for (const c of dataChunks) { out.set(c, pos); pos += c.length; }
+    return out;
+  }
+
+  function highlightKV(txt) {
+    return esc(txt).split('\n').map(line => {
+      if (/^\s*\/\//.test(line)) return `<span class="kv-comment">${line}</span>`;
+      return line.replace(/&quot;([^&]*)&quot;(\s*)&quot;([^&]*)&quot;/g, `<span class="kv-key">&quot;$1&quot;</span>$2<span class="kv-val">&quot;$3&quot;</span>`);
+    }).join('\n');
+  }
+
+  function downloadFile(name, content) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type:'text/plain;charset=utf-8' }));
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast(`Downloaded ${name}`, 'green');
+  }
+
+  function downloadBinary(name, bytes) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([bytes], { type:'application/octet-stream' }));
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast(`Downloaded ${name} (${(bytes.length / 1024).toFixed(1)} KB)`, 'green');
+  }
+
+  function renderExport() {
+    const wrap = $('export-content');
+    if (exportTab === 'radial') {
+      const txt = buildRadialTxt();
+      wrap.innerHTML = `<div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+        <strong>radialmenu.txt</strong>
+        <div style="display:flex; gap:6px;"><button class="btn btn-sm" id="btn-cp-rad">Copy</button><button class="btn btn-amber btn-sm" id="btn-dl-rad">Download .txt</button></div>
+      </div><div class="code-wrap">${highlightKV(txt)}</div>`;
+      $('btn-cp-rad').onclick = () => copyToClipboard(txt, 'Copied radialmenu.txt');
+      $('btn-dl-rad').onclick = () => downloadFile('radialmenu.txt', txt);
+    } else if (exportTab === 'kbact') {
+      const txt = buildKbActTxt();
+      wrap.innerHTML = `<div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+        <strong>kb_act.lst</strong>
+        <div style="display:flex; gap:6px;"><button class="btn btn-sm" id="btn-cp-kb">Copy</button><button class="btn btn-amber btn-sm" id="btn-dl-kb">Download .lst</button></div>
+      </div><div class="code-wrap">${highlightKV(txt)}</div>`;
+      $('btn-cp-kb').onclick = () => copyToClipboard(txt, 'Copied kb_act.lst');
+      $('btn-dl-kb').onclick = () => downloadFile('kb_act.lst', txt);
+    } else if (exportTab === 'binds') {
+      const d = curData();
+      if (!d.binds) d.binds = {};
+      const targets = [...new Set([...d.menus.slice(0, 20).map(m => m.baseName), ...Object.keys(aliasTable)])];
+      const rows = targets.map(t => {
+        const k = (d.binds[t] || '').toLowerCase();
+        const conflict = k && DEFAULT_CONFLICT_KEYS.has(k);
+        return `<tr><td style="font-family:var(--font-mono);">${esc(t)}</td>
+          <td><input class="input bind-inp" data-btarget="${esc(t)}" value="${esc(d.binds[t] || '')}" placeholder="e.g. z, x, mouse4" style="width:120px;"></td>
+          <td>${conflict ? '<span class="badge badge-red">Default L4D2 Key!</span>' : (k ? '<span class="badge badge-green">OK</span>' : '')}</td></tr>`;
+      }).join('');
+      const cfg = buildAutoexecTxt();
+      wrap.innerHTML = `<div class="card"><div class="card-hdr"><span>Keybind Assignments</span></div><div class="card-body"><table class="kb-table"><thead><tr><th>Menu / Alias</th><th>Key</th><th>Conflict</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><strong>autoexec.cfg Snippet</strong><div><button class="btn btn-sm" id="btn-cp-cfg">Copy</button> <button class="btn btn-amber btn-sm" id="btn-dl-cfg">Download autoexec.cfg</button></div></div>
+        <div class="code-wrap">${esc(cfg)}</div>`;
+      wrap.querySelectorAll('.bind-inp').forEach(inp => inp.onchange = () => { pushUndo(); d.binds[inp.dataset.btarget] = inp.value.trim(); saveActiveSlot(); renderExport(); });
+      $('btn-cp-cfg').onclick = () => copyToClipboard(cfg, 'Copied autoexec.cfg');
+      $('btn-dl-cfg').onclick = () => downloadFile('autoexec.cfg', cfg);
+    } else if (exportTab === 'vpk') {
+      const addonInfoPreview = buildAddonInfoTxt();
+      const usesImt = hasImtVocalize();
+      const imtBanner = usesImt ? `
+        <div class="warn-box" style="margin-bottom:12px;">
+          <div><strong>⚠ iMT Vocalize Detected — Our .vpk Will Not Work Alone</strong></div>
+          <div>This radial menu contains <code>iMT_</code> vocalize commands that require the talker files. Please download the iMT files from <a href="${GITHUB_REPO_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--amber); text-decoration:underline; font-weight:700;">${GITHUB_REPO_URL}</a> and compile your <code>.vpk</code> on your own.</div>
+        </div>` : '';
+      wrap.innerHTML = `${imtBanner}
+        <div class="card">
+          <div class="card-hdr"><span>Build L4D2 Addon (.vpk v1)</span><span class="badge badge-cyan">Valve VPK v1</span></div>
+          <div class="card-body" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="grid-2">
+              <div>
+                <div class="field-label">addontitle</div>
+                <input class="input" id="vpk-title" value="${esc(vpkConfig.title)}" placeholder="My Custom Radial Menu">
+              </div>
+              <div>
+                <div class="field-label">addonversion</div>
+                <input class="input" id="vpk-version" value="${esc(vpkConfig.version)}" placeholder="1.0">
+              </div>
+            </div>
+            <div class="grid-2">
+              <div>
+                <div class="field-label">addonauthor</div>
+                <input class="input" id="vpk-author" value="${esc(vpkConfig.author)}" placeholder="Your name">
+              </div>
+              <div>
+                <div class="field-label">Output .vpk Filename</div>
+                <input class="input" id="vpk-filename" value="${esc(vpkConfig.filename)}" placeholder="custom_radial_menu.vpk">
+              </div>
+            </div>
+            <div>
+              <div class="field-label">addonDescription</div>
+              <textarea class="textarea" id="vpk-desc" rows="2" placeholder="Describe your radial menu addon...">${esc(vpkConfig.description)}</textarea>
+            </div>
+            <div>
+              <div class="field-label">
+                <span>addonimage.jpg (Auto center-cropped &amp; resized to 128×128 JPEG — optional)</span>
+                ${vpkAddonImageBytes ? `<button class="btn btn-sm btn-red" id="btn-vpk-clear-img">Clear Image</button>` : ''}
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <input type="file" id="vpk-img-input" accept=".jpg,.jpeg,.png,.webp,.gif,.bmp" class="input" style="max-width:340px;">
+                ${vpkAddonImageBytes
+                  ? `<span class="badge badge-green">${esc(vpkAddonImageName)} → 128×128 JPG (${(vpkAddonImageBytes.length / 1024).toFixed(1)} KB)</span>`
+                  : `<span style="font-size:11px; color:var(--text-3);">No image uploaded — addonimage.jpg will be omitted from the .vpk.</span>`}
+              </div>
+              ${vpkAddonImagePreviewUrl ? `<div style="margin-top:8px;"><img src="${vpkAddonImagePreviewUrl}" alt="128x128 addonimage.jpg preview" style="width:128px; height:128px; border-radius:6px; border:1px solid var(--border);"></div>` : ''}
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:11px; color:var(--text-2);">Packs <code>scripts/radialmenu.txt</code>, <code>scripts/kb_act.lst</code>, <code>addoninfo.txt</code>${vpkAddonImageBytes ? ', and <code>addonimage.jpg</code>' : ''}.</span>
+              <button class="btn btn-amber" id="btn-build-vpk">Compile &amp; Download .vpk</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr"><span>addoninfo.txt Preview</span></div>
+          <div class="card-body"><div class="code-wrap" id="vpk-addoninfo-preview" style="max-height:200px;">${highlightKV(addonInfoPreview)}</div></div>
+        </div>`;
+
+      const syncVpk = () => {
+        vpkConfig.title = $('vpk-title').value;
+        vpkConfig.version = $('vpk-version').value;
+        vpkConfig.author = $('vpk-author').value;
+        vpkConfig.filename = $('vpk-filename').value;
+        vpkConfig.description = $('vpk-desc').value;
+        $('vpk-addoninfo-preview').innerHTML = highlightKV(buildAddonInfoTxt());
+      };
+      ['vpk-title','vpk-version','vpk-author','vpk-filename','vpk-desc'].forEach(id => $(id).oninput = syncVpk);
+
+      $('vpk-img-input').onchange = e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const size = 128;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            // Center-crop square region before scaling to 128x128
+            const side = Math.min(img.width, img.height);
+            const sx = (img.width - side) / 2;
+            const sy = (img.height - side) / 2;
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, size, size);
+            ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+            canvas.toBlob(async blob => {
+              if (!blob) return toast('Failed to convert image to JPEG', 'red');
+              vpkAddonImageBytes = new Uint8Array(await blob.arrayBuffer());
+              vpkAddonImageName = file.name;
+              if (vpkAddonImagePreviewUrl) URL.revokeObjectURL(vpkAddonImagePreviewUrl);
+              vpkAddonImagePreviewUrl = URL.createObjectURL(blob);
+              renderExport();
+              toast(`Cropped & converted ${file.name} to 128×128 addonimage.jpg`, 'cyan');
+            }, 'image/jpeg', 0.92);
+          };
+          img.onerror = () => toast('Could not decode image file', 'red');
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      };
+      const clrBtn = $('btn-vpk-clear-img');
+      if (clrBtn) clrBtn.onclick = () => {
+        vpkAddonImageBytes = null;
+        vpkAddonImageName = '';
+        if (vpkAddonImagePreviewUrl) URL.revokeObjectURL(vpkAddonImagePreviewUrl);
+        vpkAddonImagePreviewUrl = '';
+        renderExport();
+        toast('Cleared addonimage.jpg', 'cyan');
+      };
+
+      $('btn-build-vpk').onclick = () => {
+        if (hasImtVocalize()) {
+          toast('iMT detected: download iMT files from GitHub & compile your own .vpk', 'red');
+        }
+        const enc = new TextEncoder();
+        const files = [
+          { path: 'scripts/radialmenu.txt', data: enc.encode(buildRadialTxt()) },
+          { path: 'scripts/kb_act.lst', data: enc.encode(buildKbActTxt()) },
+          { path: 'addoninfo.txt', data: enc.encode(buildAddonInfoTxt()) }
+        ];
+        if (vpkAddonImageBytes && vpkAddonImageBytes.length) {
+          files.push({ path: 'addonimage.jpg', data: vpkAddonImageBytes });
+        }
+        const vpkBytes = buildVpkV1(files);
+        let outName = (vpkConfig.filename || 'custom_radial_menu.vpk').trim();
+        if (!outName.toLowerCase().endsWith('.vpk')) outName += '.vpk';
+        downloadBinary(outName, vpkBytes);
+      };
+    } else {
+      wrap.innerHTML = `<div class="card"><div class="card-hdr">Quick Install Guide</div><div class="card-body" style="line-height:1.7;">
+        <p><strong>1. .vpk Addon (Recommended)</strong> → <code>.../Left 4 Dead 2/left4dead2/addons/your_addon.vpk</code></p>
+        <p><strong>2. radialmenu.txt</strong> → <code>.../Left 4 Dead 2/left4dead2/scripts/radialmenu.txt</code></p>
+        <p><strong>3. kb_act.lst</strong> → <code>.../Left 4 Dead 2/left4dead2/scripts/kb_act.lst</code> (adds custom rows under Options → Keyboard/Mouse → Edit Keys)</p>
+        <p><strong>4. autoexec.cfg</strong> → <code>.../Left 4 Dead 2/left4dead2/cfg/autoexec.cfg</code></p>
+        <p style="margin-top:8px; color:var(--text-2);">Note: On strict <code>sv_pure 2</code> servers, custom scripts may be restricted; local/community servers allow them freely.</p>
+      </div></div>`;
+    }
+  }
+
+  // NAVIGATION & EVENTS
+  function switchView(v) {
+    currentView = v;
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === v));
+    document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === 'view-' + v));
+    renderAll();
+  }
+
+  document.querySelectorAll('.nav-tab').forEach(t => t.onclick = () => switchView(t.dataset.view));
+  document.querySelectorAll('.panel-tab').forEach(t => t.onclick = () => {
+    document.querySelectorAll('.panel-tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    $('ltab-menus').style.display = t.dataset.ltab === 'menus' ? 'flex' : 'none';
+    $('ltab-presets').style.display = t.dataset.ltab === 'presets' ? 'flex' : 'none';
+  });
+
+  $('menu-search').oninput = () => renderMenuList(runDiagnostics());
+  $('preset-search').oninput = renderPresets;
+  $('diag-search').oninput = () => renderDiagnostics(runDiagnostics());
+
+  $('menu-filter-chips').querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    $('menu-filter-chips').querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active'); menuFilter = c.dataset.filter; renderMenuList(runDiagnostics());
+  });
+  $('preset-cat-chips').querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    $('preset-cat-chips').querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active'); presetCat = c.dataset.pcat; renderPresets();
+  });
+  $('diag-chips').querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    $('diag-chips').querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active'); diagFilter = c.dataset.dsev; renderDiagnostics(runDiagnostics());
+  });
+  $('export-tabs').querySelectorAll('.chip').forEach(c => c.onclick = () => {
+    $('export-tabs').querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
+    c.classList.add('active'); exportTab = c.dataset.etab; renderExport();
+  });
+
+  // Undo / Redo Buttons
+  $('btn-undo').onclick = performUndo;
+  $('btn-redo').onclick = performRedo;
+  $('btn-open-help').onclick = () => $('modal-help').classList.add('open');
+
+  // Modes (Edit / Test)
+  function setTestMode(enabled) {
+    flickMode = enabled;
+    if (!enabled) flickActiveDir = null;
+    if (enabled) {
+      $('btn-mode-flick').style.background = 'var(--amber-dim)'; $('btn-mode-flick').style.color = 'var(--amber)';
+      $('btn-mode-edit').style.background = ''; $('btn-mode-edit').style.color = '';
+      $('sim-ticker-text').textContent = 'Test mode active — move cursor over wheel and click a wedge to execute.';
+    } else {
+      $('btn-mode-edit').style.background = 'var(--amber-dim)'; $('btn-mode-edit').style.color = 'var(--amber)';
+      $('btn-mode-flick').style.background = ''; $('btn-mode-flick').style.color = '';
+      $('sim-ticker-text').textContent = 'Select a wedge to edit, drag to swap, or press T for Test mode (C to clear wedge).';
+    }
+    renderWheelArea(runDiagnostics());
+  }
+  $('btn-mode-edit').onclick = () => setTestMode(false);
+  $('btn-mode-flick').onclick = () => setTestMode(true);
+  $('btn-nav-back').onclick = () => { if (navHistory.length) { activeMenuIdx = navHistory.pop(); renderAll(); } };
+  $('btn-nav-reset').onclick = () => { navHistory = []; activeMenuIdx = 0; renderAll(); };
+
+  // Inspector Edits
+  function syncMenuHeader() {
+    const m = curData().menus[activeMenuIdx];
+    if (!m) return;
+    pushUndo();
+    m.baseName = $('insp-base-name').value.trim() || 'Menu';
+    m.team = $('insp-team').value;
+    m.state = $('insp-state').value;
+    m.rawHeader = buildRawHeader(m);
+    saveActiveSlot(); renderAll();
+  }
+  $('insp-base-name').onchange = syncMenuHeader;
+  $('insp-team').onchange = syncMenuHeader;
+  $('insp-state').onchange = syncMenuHeader;
+
+  ['insp-text','insp-cmd'].forEach(id => {
+    $(id).addEventListener('focus', () => { inputUndoArmed = true; });
+  });
+  $('insp-text').oninput = () => {
+    const m = curData().menus[activeMenuIdx]; if (!m) return;
+    if (inputUndoArmed) { pushUndo(); inputUndoArmed = false; }
+    m.slots[selectedDir].text = $('insp-text').value;
+    $('insp-text-len').textContent = `${$('insp-text').value.length} chars`;
+    saveActiveSlot(); renderWheelArea(runDiagnostics());
+  };
+  $('insp-cmd').oninput = () => {
+    const m = curData().menus[activeMenuIdx]; if (!m) return;
+    if (inputUndoArmed) { pushUndo(); inputUndoArmed = false; }
+    m.slots[selectedDir].command = $('insp-cmd').value;
+    saveActiveSlot(); rebuildAliasTable(); renderWheelArea(runDiagnostics()); renderInspector(runDiagnostics());
+  };
+
+  function clearSelectedWedge() {
+    const m = curData().menus[activeMenuIdx];
+    if (!m) return;
+    pushUndo();
+    m.slots[selectedDir] = { command:'', text:'' };
+    saveActiveSlot();
+    renderAll();
+    toast(`Cleared ${selectedDir}`, 'cyan');
+  }
+
+  $('btn-w-prev').onclick = () => { selectedDir = DIRS[(DIRS.indexOf(selectedDir)+8)%9]; renderAll(); };
+  $('btn-w-next').onclick = () => { selectedDir = DIRS[(DIRS.indexOf(selectedDir)+1)%9]; renderAll(); };
+  $('btn-w-copy').onclick = () => { const m = curData().menus[activeMenuIdx]; if (m) { clipboardWedge = { ...m.slots[selectedDir] }; toast(`Copied ${selectedDir}`, 'cyan'); } };
+  $('btn-w-paste').onclick = () => { const m = curData().menus[activeMenuIdx]; if (m && clipboardWedge) { pushUndo(); m.slots[selectedDir] = { ...clipboardWedge }; saveActiveSlot(); renderAll(); toast(`Pasted to ${selectedDir}`, 'green'); } };
+  $('btn-w-clear').onclick = clearSelectedWedge;
+
+  $('qi-smartlook').onclick = () => { pushUndo(); $('insp-cmd').value += ';vocalize SmartLook'; $('insp-cmd').dispatchEvent(new Event('input')); };
+  $('qi-sayteam').onclick = () => { pushUndo(); $('insp-cmd').value = 'say_team ' + $('insp-cmd').value; $('insp-cmd').dispatchEvent(new Event('input')); };
+  $('qi-submenu').onclick = () => { pushUndo(); $('insp-cmd').value = '+mouse_menu '; $('insp-cmd').focus(); };
+
+  // Menu CRUD
+  $('btn-new-menu').onclick = () => {
+    const d = curData();
+    pushUndo();
+    d.menus.push(makeMenu(`CustomMenu${d.menus.length+1}`));
+    activeMenuIdx = d.menus.length - 1;
+    saveActiveSlot(); renderAll(); toast('Created new menu', 'green');
+  };
+  $('btn-dup-menu').onclick = () => {
+    const d = curData(), m = d.menus[activeMenuIdx]; if (!m) return;
+    pushUndo();
+    const copy = JSON.parse(JSON.stringify(m));
+    copy.baseName += '_Copy'; copy.rawHeader = buildRawHeader(copy);
+    d.menus.push(copy); activeMenuIdx = d.menus.length - 1;
+    saveActiveSlot(); renderAll(); toast('Duplicated menu', 'green');
+  };
+  $('btn-del-menu').onclick = () => {
+    const d = curData(); if (!d.menus.length) return;
+    pushUndo();
+    d.menus.splice(activeMenuIdx, 1); activeMenuIdx = Math.max(0, activeMenuIdx - 1);
+    saveActiveSlot(); renderAll(); toast('Deleted menu', 'red');
+  };
+
+  // kb_act CRUD
+  $('btn-kb-restore-vanilla').onclick = () => {
+    const d = curData();
+    pushUndo();
+    const existing = new Set(d.kbAct.map(r => (r.type === 'section' ? 'SEC:' + r.label : r.command).toLowerCase()));
+    let added = 0;
+    getVanillaKbAct().forEach(r => {
+      const key = (r.type === 'section' ? 'SEC:' + r.label : r.command).toLowerCase();
+      if (!existing.has(key)) { d.kbAct.push(r); existing.add(key); added++; }
+    });
+    saveActiveSlot();
+    renderAll();
+    toast(added ? `Merged ${added} vanilla kb_act.lst entries` : 'All vanilla entries are already present', added ? 'green' : 'cyan');
+  };
+  $('btn-kb-add-sec').onclick = () => { pushUndo(); curData().kbAct.push({ type:'section', command:'blank', label:'NEW SECTION' }); saveActiveSlot(); renderAll(); };
+  $('btn-kb-add-row').onclick = () => { pushUndo(); curData().kbAct.push({ type:'bind', command:'echo Hello', label:'New Bind' }); saveActiveSlot(); renderAll(); };
+  $('btn-kb-add-menu').onclick = () => {
+    const d = curData();
+    pushUndo();
+    const first = d.menus[activeMenuIdx]?.baseName || 'Orders';
+    d.kbAct.push({ type:'bind', command:`+mouse_menu ${first}`, label:first });
+    saveActiveSlot(); renderAll(); toast(`Linked ${first}`, 'green');
+  };
+
+  // Diagnostics Fix All
+  $('btn-fix-safe').onclick = () => {
+    pushUndo();
+    let fixed = 0;
+    curData().menus.forEach(m => DIRS.forEach(dir => { if (applySafeFixToWedge(m, dir)) fixed++; }));
+    if (!fixed) undoStack.pop();
+    updateUndoRedoButtons();
+    saveActiveSlot(); renderAll();
+    toast(fixed ? `Auto-fixed ${fixed} wedge(s) in active slot` : 'No safe auto-fixes needed', fixed ? 'green' : 'cyan');
+  };
+
+  // Ephemeral Scratchpad
+  $('btn-ephemeral').onclick = () => {
+    ephemeralMode = true;
+    ephemeralData = createBlankSlotData();
+    $('ephemeral-banner').style.display = 'flex';
+    $('btn-ephemeral').classList.add('active');
+    activeMenuIdx = 0; navHistory = [];
+    clearHistory();
+    rebuildAliasTable(); renderAll();
+    toast('Entered Ephemeral Scratchpad (unsaved)', 'cyan');
+  };
+  $('btn-exit-scratchpad').onclick = () => selectSlot(activeSlotId || slotMeta[0].id);
+  $('btn-save-scratchpad').onclick = () => {
+    const id = 'slot_' + Date.now();
+    const name = 'Scratchpad ' + (slotMeta.length + 1);
+    slotMeta.push({ id, name, isTest:true });
+    saveIndex();
+    localStorage.setItem(STORAGE_SLOT_PREFIX + id, JSON.stringify(ephemeralData));
+    selectSlot(id);
+    toast(`Saved as "${name}"`, 'green');
+  };
+
+  // Import Modal
+  $('btn-open-import').onclick = () => { pendingImport = null; $('import-preview').style.display = 'none'; $('btn-confirm-import').disabled = true; $('modal-import').classList.add('open'); };
+  document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $(b.dataset.close).classList.remove('open'));
+  document.querySelectorAll('#import-dest-group .radio-card').forEach(rc => rc.onclick = () => {
+    document.querySelectorAll('#import-dest-group .radio-card').forEach(x => x.classList.remove('selected'));
+    rc.classList.add('selected'); rc.querySelector('input').checked = true;
+  });
+
+  function stageImportText(entries) {
+    let menus = [], kbAct = [], quirks = [], headerComment = '', detected = [];
+    entries.forEach(({ name, text }) => {
+      const t = detectFileType(text);
+      if (t === 'radial' || /radialmenu/i.test(name)) {
+        const res = parseRadialMenuTxt(text);
+        menus = menus.concat(res.menus);
+        quirks = quirks.concat(res.quirks);
+        if (!headerComment) headerComment = res.headerComment;
+        detected.push(`radialmenu.txt (${res.menus.length} menus)`);
+      } else if (t === 'kbact' || /kb_act/i.test(name)) {
+        const kb = parseKbActLst(text);
+        kbAct = kbAct.concat(kb);
+        detected.push(`kb_act.lst (${kb.length} entries)`);
+      }
+    });
+    if (!detected.length) return toast('Could not recognize file format', 'red');
+    pendingImport = { menus, kbAct, quirks, headerComment, label: detected.join(' + ') };
+    $('import-preview').style.display = 'block';
+    $('import-preview').innerHTML = `<div class="warn-box amber"><strong>Detected:</strong> ${esc(pendingImport.label)} | <strong>Quirks auto-recovered:</strong> ${quirks.length}</div>`;
+    $('btn-confirm-import').disabled = false;
+  }
+
+  $('import-dropzone').onclick = () => $('import-file-input').click();
+  $('import-file-input').onchange = async e => {
+    const arr = [];
+    for (const f of e.target.files) arr.push({ name: f.name, text: await f.text() });
+    stageImportText(arr);
+  };
+  $('btn-parse-paste').onclick = () => {
+    const txt = $('import-paste').value.trim();
+    if (!txt) return toast('Paste text first', 'red');
+    stageImportText([{ name: 'pasted.txt', text: txt }]);
+  };
+  $('btn-confirm-import').onclick = () => {
+    if (!pendingImport) return;
+    const dest = document.querySelector('input[name="impdest"]:checked').value;
+    if (dest === 'new') {
+      const id = 'slot_' + Date.now();
+      const name = 'Imported ' + (slotMeta.length + 1);
+      slotMeta.push({ id, name, isTest:true });
+      saveIndex();
+      localStorage.setItem(STORAGE_SLOT_PREFIX + id, JSON.stringify({
+        headerComment: pendingImport.headerComment, quirks: pendingImport.quirks, binds: {},
+        menus: pendingImport.menus, kbAct: pendingImport.kbAct
+      }));
+      selectSlot(id);
+      toast(`Imported into new isolated slot "${name}"`, 'green');
+    } else if (dest === 'scratchpad') {
+      ephemeralMode = true;
+      ephemeralData = { headerComment: pendingImport.headerComment, quirks: pendingImport.quirks, binds: {}, menus: pendingImport.menus, kbAct: pendingImport.kbAct };
+      $('ephemeral-banner').style.display = 'flex';
+      $('btn-ephemeral').classList.add('active');
+      activeMenuIdx = 0; clearHistory(); rebuildAliasTable(); renderAll();
+      toast('Opened in Ephemeral Scratchpad', 'cyan');
+    } else if (dest === 'merge') {
+      pushUndo();
+      const d = curData();
+      if (pendingImport.menus.length) d.menus = d.menus.concat(pendingImport.menus);
+      if (pendingImport.kbAct.length) d.kbAct = d.kbAct.concat(pendingImport.kbAct);
+      d.quirks = (d.quirks || []).concat(pendingImport.quirks);
+      saveActiveSlot(); rebuildAliasTable(); renderAll();
+      toast('Merged into current slot', 'green');
+    } else {
+      pushUndo();
+      const d = curData();
+      d.headerComment = pendingImport.headerComment; d.quirks = pendingImport.quirks;
+      if (pendingImport.menus.length) d.menus = pendingImport.menus;
+      if (pendingImport.kbAct.length) d.kbAct = pendingImport.kbAct;
+      activeMenuIdx = 0; saveActiveSlot(); rebuildAliasTable(); renderAll();
+      toast('Replaced current slot data', 'amber');
+    }
+    $('modal-import').classList.remove('open');
+  };
+
+  // Global drag-and-drop
+  window.addEventListener('dragover', e => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); $('global-drop-overlay').classList.add('show'); } });
+  $('global-drop-overlay').addEventListener('dragleave', () => $('global-drop-overlay').classList.remove('show'));
+  $('global-drop-overlay').addEventListener('drop', async e => {
+    e.preventDefault(); $('global-drop-overlay').classList.remove('show');
+    const arr = [];
+    for (const f of e.dataTransfer.files) arr.push({ name: f.name, text: await f.text() });
+    if (arr.length) { $('modal-import').classList.add('open'); stageImportText(arr); }
+  });
+
+  // Slot Manager (with inline editable slot names)
+  $('btn-slot-mgr').onclick = () => { renderSlotMgr(); $('modal-slots').classList.add('open'); };
+  function renderSlotMgr() {
+    const body = $('slot-mgr-body');
+    body.innerHTML = '';
+    slotMeta.forEach(s => {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_SLOT_PREFIX + s.id) || '{"menus":[],"kbAct":[]}');
+      const card = document.createElement('div');
+      card.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; background:var(--bg-1); border:1px solid var(--border); border-radius:6px;';
+      card.innerHTML = `<div style="flex:1; min-width:0;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input class="input" data-srename="${s.id}" value="${esc(s.name)}" style="padding:3px 6px; font-weight:700; max-width:260px;" aria-label="Rename slot">
+            ${s.isTest?'<span class="slot-badge">TEST</span>':''}
+          </div>
+          <div style="font-size:11px; color:var(--text-2); margin-top:3px;">${raw.menus.length} menus · ${raw.kbAct.length} kb_act entries</div>
+        </div>
+        <div style="display:flex; gap:4px; flex-shrink:0;">
+          <button class="btn btn-sm" data-sdup="${s.id}">Dup</button>
+          <button class="btn btn-sm" data-sexp="${s.id}">JSON</button>
+          ${slotMeta.length > 1 ? `<button class="btn btn-sm btn-red" data-sdel="${s.id}">Del</button>` : ''}
+        </div>`;
+      body.appendChild(card);
+    });
+    body.querySelectorAll('input[data-srename]').forEach(inp => {
+      inp.oninput = () => renameSlot(inp.dataset.srename, inp.value);
+    });
+    body.querySelectorAll('[data-sdup]').forEach(b => b.onclick = () => {
+      const src = slotMeta.find(x => x.id === b.dataset.sdup);
+      const id = 'slot_' + Date.now();
+      slotMeta.push({ id, name: src.name + ' (Copy)', isTest:true });
+      saveIndex();
+      localStorage.setItem(STORAGE_SLOT_PREFIX + id, localStorage.getItem(STORAGE_SLOT_PREFIX + src.id));
+      renderSlotMgr(); renderSlotBar(); toast('Duplicated slot', 'green');
+    });
+    body.querySelectorAll('[data-sexp]').forEach(b => b.onclick = () => {
+      const src = slotMeta.find(x => x.id === b.dataset.sexp);
+      downloadFile(src.name.replace(/\s+/g,'_') + '.json', localStorage.getItem(STORAGE_SLOT_PREFIX + src.id) || '{}');
+    });
+    body.querySelectorAll('[data-sdel]').forEach(b => b.onclick = () => {
+      if (slotMeta.length <= 1) return;
+      const id = b.dataset.sdel;
+      slotMeta = slotMeta.filter(x => x.id !== id);
+      saveIndex(); localStorage.removeItem(STORAGE_SLOT_PREFIX + id);
+      if (activeSlotId === id) selectSlot(slotMeta[0].id);
+      renderSlotMgr(); renderSlotBar(); toast('Deleted slot', 'red');
+    });
+  }
+  $('btn-sm-new').onclick = () => {
+    const id = 'slot_' + Date.now();
+    slotMeta.push({ id, name: 'Test Slot ' + (slotMeta.length+1), isTest:true });
+    saveIndex(); localStorage.setItem(STORAGE_SLOT_PREFIX + id, JSON.stringify(createBlankSlotData()));
+    selectSlot(id); renderSlotMgr(); toast('Created blank slot', 'green');
+  };
+  $('btn-sm-import-json').onclick = () => $('json-import-input').click();
+  $('json-import-input').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const parsed = JSON.parse(await f.text());
+      const id = 'slot_' + Date.now();
+      slotMeta.push({ id, name: f.name.replace(/\.json$/i,''), isTest:true });
+      saveIndex(); localStorage.setItem(STORAGE_SLOT_PREFIX + id, JSON.stringify(parsed));
+      selectSlot(id); renderSlotMgr(); toast('Imported JSON slot', 'green');
+    } catch { toast('Invalid JSON file', 'red'); }
+  };
+
+  // Keyboard shortcuts (Escape, Ctrl+Z/Y/Shift+Z, T for Test, C to clear wedge)
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+      return;
+    }
+
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    const isEditingText = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+
+    // Undo / Redo
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+      if (e.shiftKey) {
+        e.preventDefault(); performRedo();
+      } else if (!isEditingText) {
+        e.preventDefault(); performUndo();
+      }
+      return;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y' && !isEditingText) {
+      e.preventDefault(); performRedo();
+      return;
+    }
+
+    if (isEditingText || e.ctrlKey || e.metaKey || e.altKey) return;
+
+    const k = e.key.toLowerCase();
+    if (k === 't') {
+      e.preventDefault();
+      setTestMode(!flickMode);
+      toast(flickMode ? 'Test mode ON' : 'Edit mode ON', 'cyan');
+    } else if (k === 'c') {
+      e.preventDefault();
+      clearSelectedWedge();
+    }
+  });
+
+  // Boot
+  loadSlots();
+  tryLoadRemoteDemos();
+})();
+</script>
+</body>
+</html>
